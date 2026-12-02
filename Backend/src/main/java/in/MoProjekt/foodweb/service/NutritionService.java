@@ -1,6 +1,5 @@
 package in.MoProjekt.foodweb.service;
 
-import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8,14 +7,15 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import in.MoProjekt.foodweb.io.NutritionRequest;
 import in.MoProjekt.foodweb.io.NutritionResponse;
 
+// KI-Kalorienschätzung mit Claude
 @Service
 public class NutritionService {
 
-    private final ChatClient chatClient;
+    private final ClaudeClient claude;
     private final ObjectMapper mapper = new ObjectMapper();
 
-    public NutritionService(ChatClient.Builder chatClientBuilder) {
-        this.chatClient = chatClientBuilder.build();
+    public NutritionService(ClaudeClient claude) {
+        this.claude = claude;
     }
 
     public NutritionResponse analyze(NutritionRequest req) throws Exception {
@@ -36,15 +36,10 @@ public class NutritionService {
                 }
                 """.formatted(req.getFoodName(), req.getPortion());
 
-        // ---- Anfrage an Spring AI senden ----
-        String output = chatClient
-                .prompt()
-                .user(prompt)
-                .call()
-                .content()
-                .trim();   // Wichtig: Entfernt Whitespaces oder Zeilenumbrüche
+        // ---- Anfrage an Claude senden (Antwort ist bereits getrimmt) ----
+        String output = claude.complete(prompt, 1024);
 
-    
+
         // Falls das AI-Modell Text um das JSON herum hat, extrahieren wir das JSON
         if (!output.startsWith("{")) {
             int start = output.indexOf("{");

@@ -18,6 +18,7 @@ import Home from './pages/Website/Home';
 import About from './pages/Website/About';
 import Contact from './pages/Website/Contact';
 import Ordering from './pages/Website/Ordering';
+import PizzaBuilder from './pages/Website/PizzaBuilder';
 import Legal from './pages/Website/Legal';
 import Orders from './pages/Orders/Orders';
 import Profile from './pages/Profile/Profile';
@@ -27,7 +28,7 @@ import { clearToken, getToken } from './services/api';
 import { getProfile } from './services/authService';
 
 const pageTitleKey = (path) => {
-  const websitePage = path.match(/^\/website\/(general|home|about|contact|ordering|legal)/);
+  const websitePage = path.match(/^\/website\/(general|home|about|contact|ordering|pizza|legal)/);
   if (websitePage) return `website.${websitePage[1]}.title`;
   if (path.startsWith('/website')) return 'nav.websiteSection';
   if (path.startsWith('/foods/new')) return 'form.addTitle';
@@ -118,6 +119,7 @@ const App = () => {
                 <Route path="about" element={<About />} />
                 <Route path="contact" element={<Contact />} />
                 <Route path="ordering" element={<Ordering />} />
+                <Route path="pizza" element={<PizzaBuilder />} />
                 <Route path="legal" element={<Legal />} />
               </Route>
               <Route path="/profile" element={<Profile />} />

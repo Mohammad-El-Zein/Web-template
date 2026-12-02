@@ -1,7 +1,7 @@
 import React, { useContext, useState } from "react";
 import "./PlaceOrder.css";
 import { StoreContext } from "../../context/StoreContext";
-import { calculateCartTotals } from "../../util/cartUtils";
+import { buildCartItems, calculateCartTotals } from "../../util/cartUtils";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import { createOrder } from "../../service/orderService";
@@ -44,7 +44,8 @@ const PlaceOrder = () => {
   const orderType = showTypeChoice ? chosenType : ordering.deliveryEnabled ? "DELIVERY" : "PICKUP";
   const isDelivery = orderType === "DELIVERY";
 
-  const cartItems = foodList.filter((food) => quantities[food.id] > 0);
+  // Normale Gerichte und selbst gebaute Pizzen
+  const cartItems = buildCartItems(foodList, quantities, settings.pizzaBuilder);
 
   const { subtotal, shipping, total, minReached, missing } = calculateCartTotals(
     cartItems,

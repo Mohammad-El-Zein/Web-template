@@ -4,6 +4,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Home from "./pages/Home/Home";
 import Contact from "./pages/Contact/Contact";
 import ExploreFood from "./pages/ExploreFood/ExploreFood";
+import PizzaBuilder from "./pages/PizzaBuilder/PizzaBuilder";
 import FoodDetails from "./pages/FoodDetails/FoodDetails";
 import Cart from "./pages/Cart/Cart";
 import PlaceOrder from "./pages/PlaceOrder/PlaceOrder";
@@ -17,6 +18,7 @@ import MyOrders from "./pages/MyOrders/MyOrders";
 import About from "./pages/About/About";
 import Legal from "./pages/Legal/Legal";
 import Footer from "./components/Footer/Footer";
+import ChatAssistant from "./components/ChatAssistant/ChatAssistant";
 
 const App = () => {
   const { pathname } = useLocation();
@@ -36,6 +38,7 @@ const App = () => {
         <Route path="/" element={<Home />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/explore" element={<ExploreFood />} />
+        <Route path="/pizza" element={<PizzaBuilder />} />
         <Route path="/food/:id" element={<FoodDetails />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/order" element={<PlaceOrder />} />
@@ -52,6 +55,7 @@ const App = () => {
       </Routes>
 
       <Footer />
+      <ChatAssistant />
     </div>
   );
 };

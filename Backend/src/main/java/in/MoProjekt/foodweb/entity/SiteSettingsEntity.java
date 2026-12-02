@@ -54,6 +54,8 @@ public class SiteSettingsEntity {
     private Contact contact;
     private OpeningHours openingHours;
     private Ordering ordering;
+    // Pizza-Baukasten; null = deaktiviert
+    private PizzaBuilder pizzaBuilder;
 
     private List<String> enabledLanguages;
     private String defaultLanguage;
@@ -121,5 +123,33 @@ public class SiteSettingsEntity {
         private boolean deliveryEnabled;
         // Nur wenn true werden Bestellungen außerhalb der Öffnungszeiten abgelehnt
         private boolean ordersOnlyDuringOpeningHours;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class PizzaBuilder {
+        private boolean enabled;
+        // Id des Gerichts, das als Grundpizza dient
+        private String baseFoodId;
+        private int maxToppings;
+        private List<Topping> toppings;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Topping {
+        // Slug, z. B. "salami"; Teil des Warenkorb-Schlüssels
+        private String id;
+        private Map<String, String> name;
+        private double price;
+        // Darstellung auf der Website, z. B. "salami", "mushroom"
+        private String look;
+        // Optionales Foto (von oben, freigestellt); leer = Zeichnung
+        private String imageUrl;
+        private boolean active;
     }
 }

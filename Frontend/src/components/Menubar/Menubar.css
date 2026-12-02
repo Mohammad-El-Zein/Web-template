@@ -20,7 +20,7 @@
   display: flex;
   align-items: center;
   gap: var(--s-2);
-  width: min(1200px, 100% - 2 * var(--fx-gutter));
+  width: min(var(--fx-max), 100% - 2 * var(--fx-gutter));
   height: var(--fx-nav-h);
   margin-inline: auto;
 }

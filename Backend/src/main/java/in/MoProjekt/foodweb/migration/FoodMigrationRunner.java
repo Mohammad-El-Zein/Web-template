@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 // Ergänzt fehlende Übersetzungen (en, ar) aller Gerichte. Läuft nach dem Start im Hintergrund,
-// damit der Server nicht auf OpenAI warten muss.
+// damit der Server nicht auf die KI warten muss.
 @Component
 @RequiredArgsConstructor
 public class FoodMigrationRunner {

@@ -36,6 +36,7 @@ class OrderServiceImplTest {
     @Mock private FoodRepository foodRepository;
     @Mock private UserService userService;
     @Mock private SiteSettingsService siteSettingsService;
+    @Mock private PizzaBuilderService pizzaBuilderService;
     @InjectMocks private OrderServiceImpl orderService;
 
     private SiteSettingsEntity.Ordering ordering;
@@ -164,5 +165,26 @@ class OrderServiceImplTest {
     void unknownOrderTypeIsRejected() {
         assertThrows(ResponseStatusException.class,
                 () -> orderService.createOrderWithPayment(pizzaOrder(1, "DRONE")));
+    }
+
+    @Test
+    void customPizzaUsesServerPriceAndKeepsKey() throws Exception {
+        orderCanBeSaved();
+        FoodEntity base = FoodEntity.builder().id("p1").name(Map.of("de", "Pizza")).price(8.50).category("Pizza").build();
+        when(pizzaBuilderService.isCustom("p1~salami")).thenReturn(true);
+        when(pizzaBuilderService.resolve("p1~salami"))
+                .thenReturn(new PizzaBuilderService.CustomPizza("p1~salami", base, 10.00, "Pizza + Salami"));
+
+        OrderItem item = OrderItem.builder().foodId("p1~salami").quantity(2).price(0.01).build();
+        OrderEntity order = orderService.createOrderWithPayment(
+                OrderRequest.builder().orderedItems(List.of(item)).build());
+
+        OrderItem saved = order.getOrderedItems().get(0);
+        assertEquals("p1~salami", saved.getFoodId());
+        assertEquals(10.00, saved.getPrice(), 0.0001);
+        assertEquals("Pizza + Salami", saved.getName());
+        assertEquals("Pizza", saved.getCategory());
+        assertEquals(23.00, order.getAmount(), 0.0001);
+        verify(foodRepository, never()).findById(any());
     }
 }

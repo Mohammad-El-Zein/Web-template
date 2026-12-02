@@ -2,7 +2,7 @@
 
 export const LANGS = ['de', 'en', 'ar'];
 export const DAYS = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
-export const PAGES = ['general', 'home', 'about', 'contact', 'ordering', 'legal'];
+export const PAGES = ['general', 'home', 'about', 'contact', 'ordering', 'pizza', 'legal'];
 
 // Gleiche Grenzen wie im Backend (SiteSettingsServiceImpl)
 export const LIMITS = { name: 100, short: 200, long: 5000, legal: 20000, url: 500, address: 300, phone: 50 };
@@ -10,6 +10,15 @@ export const MAX_FEATURES = 8;
 export const MAX_SLOTS = 5;
 export const MAX_SOCIAL_LINKS = 10;
 export const MAX_ABOUT_IMAGES = 10;
+export const MAX_TOPPINGS = 40;
+export const MAX_TOPPINGS_PER_PIZZA = 15;
+export const MAX_TOPPING_PRICE = 50;
+export const TOPPING_NAME_LIMIT = 40;
+// Aussehen der Zutat auf der animierten Pizza
+export const TOPPING_LOOKS = [
+  'salami', 'ham', 'mushroom', 'olive', 'pepper', 'onion', 'corn', 'tomato', 'basil', 'chili',
+  'pineapple', 'tuna', 'cheese', 'spinach', 'jalapeno', 'egg', 'shrimp', 'sucuk', 'chicken', 'broccoli',
+];
 // POST /api/admin/translate nimmt höchstens 2000 Zeichen
 export const TRANSLATE_LIMIT = 2000;
 
@@ -24,11 +33,49 @@ const texts = (value) => ({ de: value?.de || '', en: value?.en || '', ar: value?
 export const emptyFeature = () => ({ _key: newKey(), title: texts(), text: texts(), imageUrl: '' });
 export const emptySocialLink = () => ({ _key: newKey(), name: '', url: '' });
 
+// Kennung aus dem deutschen Namen, z. B. "Extra Käse" -> "extra-kaese"; eindeutig gegenüber taken
+export const toppingId = (name, taken = []) => {
+  const base = (name || '').toLowerCase()
+    .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+    .slice(0, 30).replace(/-+$/, '') || 'zutat';
+  let id = base;
+  for (let n = 2; taken.includes(id); n += 1) id = `${base.slice(0, 29 - String(n).length)}-${n}`;
+  return id;
+};
+
+// Neue Zutat; _autoId = Kennung folgt dem deutschen Namen, bis gespeichert wurde
+export const emptyTopping = (taken = [], name = texts(), price = 1, look = 'cheese') => ({
+  _key: newKey(), _autoId: true, id: toppingId(name.de, taken), name: texts(name), price, look, imageUrl: '', active: true,
+});
+
+// Vorschlag für "Standard-Zutaten einfügen": [Name, Preis, Aussehen]
+const DEFAULT_TOPPINGS = [
+  [{ de: 'Salami', en: 'Salami', ar: 'سلامي' }, 1.5, 'salami'],
+  [{ de: 'Schinken', en: 'Ham', ar: 'جامبون' }, 1.5, 'ham'],
+  [{ de: 'Champignons', en: 'Mushrooms', ar: 'فطر' }, 1, 'mushroom'],
+  [{ de: 'Oliven', en: 'Olives', ar: 'زيتون' }, 1, 'olive'],
+  [{ de: 'Paprika', en: 'Bell peppers', ar: 'فلفل حلو' }, 1, 'pepper'],
+  [{ de: 'Zwiebeln', en: 'Onions', ar: 'بصل' }, 1, 'onion'],
+  [{ de: 'Mais', en: 'Sweetcorn', ar: 'ذرة' }, 1, 'corn'],
+  [{ de: 'Tomaten', en: 'Tomatoes', ar: 'طماطم' }, 1, 'tomato'],
+  [{ de: 'Peperoni', en: 'Hot peppers', ar: 'فلفل حار' }, 1, 'chili'],
+  [{ de: 'Ananas', en: 'Pineapple', ar: 'أناناس' }, 1.5, 'pineapple'],
+  [{ de: 'Thunfisch', en: 'Tuna', ar: 'تونة' }, 2, 'tuna'],
+  [{ de: 'Extra Käse', en: 'Extra cheese', ar: 'جبنة إضافية' }, 1.5, 'cheese'],
+];
+
+export const defaultToppings = () => DEFAULT_TOPPINGS.reduce((list, [name, price, look]) => (
+  [...list, emptyTopping(list.map((tp) => tp.id), name, price, look)]
+), []);
+
 // Antwort vom Backend in eine vollständige, bearbeitbare Form bringen
 export const normalize = (s = {}) => {
   const contact = s.contact || {};
   const hours = s.openingHours || {};
   const ordering = s.ordering || {};
+  // Fehlt in älteren Daten
+  const pizza = s.pizzaBuilder || {};
   const enabled = (s.enabledLanguages || []).filter((l) => LANGS.includes(l));
   return {
     restaurantName: s.restaurantName || '',
@@ -70,6 +117,16 @@ export const normalize = (s = {}) => {
       deliveryEnabled: ordering.deliveryEnabled ?? true,
       ordersOnlyDuringOpeningHours: ordering.ordersOnlyDuringOpeningHours ?? false,
     },
+    pizzaBuilder: {
+      enabled: pizza.enabled ?? false,
+      baseFoodId: pizza.baseFoodId || '',
+      maxToppings: pizza.maxToppings ?? 8,
+      // Gespeicherte Kennungen bleiben fest
+      toppings: (pizza.toppings || []).map((tp) => ({
+        _key: newKey(), _autoId: false, id: tp?.id || '', name: texts(tp?.name), price: tp?.price ?? 0,
+        look: tp?.look || 'cheese', imageUrl: tp?.imageUrl || '', active: tp?.active ?? true,
+      })),
+    },
     enabledLanguages: enabled.length ? enabled : [...LANGS],
     defaultLanguage: s.defaultLanguage || 'de',
     imprint: texts(s.imprint),
@@ -102,10 +159,22 @@ export const toPayload = (d) => ({
     deliveryFee: toAmount(d.ordering.deliveryFee),
     minOrderAmount: toAmount(d.ordering.minOrderAmount),
   },
+  pizzaBuilder: {
+    ...d.pizzaBuilder,
+    maxToppings: toAmount(d.pizzaBuilder.maxToppings),
+    toppings: d.pizzaBuilder.toppings.map((tp) => ({
+      id: tp.id, name: tp.name, price: toAmount(tp.price), look: tp.look, imageUrl: tp.imageUrl, active: tp.active,
+    })),
+  },
 });
 
-// Gespeicherte URL in den Entwurf schreiben; key = Feldname, "feature:<_key>" oder "about:<_key>"
+// Gespeicherte URL in den Entwurf schreiben; key = Feldname, "feature:<_key>", "about:<_key>" oder "topping:<_key>"
 export const withImageUrl = (d, key, url) => {
+  if (key.startsWith('topping:')) {
+    const toppingKey = key.slice('topping:'.length);
+    const toppings = d.pizzaBuilder.toppings.map((tp) => (tp._key === toppingKey ? { ...tp, imageUrl: url } : tp));
+    return { ...d, pizzaBuilder: { ...d.pizzaBuilder, toppings } };
+  }
   if (key.startsWith('feature:')) {
     const featureKey = key.slice('feature:'.length);
     return { ...d, features: d.features.map((f) => (f._key === featureKey ? { ...f, imageUrl: url } : f)) };
@@ -126,7 +195,7 @@ const PAGE_BY_FIELD = {
   primaryColor: 'general', accentColor: 'general', enabledLanguages: 'general', defaultLanguage: 'general',
   heroTitle: 'home', heroSubtitle: 'home', heroImageUrl: 'home', features: 'home',
   aboutTitle: 'about', aboutText: 'about', aboutImageUrl: 'about', aboutImages: 'about',
-  contact: 'contact', openingHours: 'contact', ordering: 'ordering',
+  contact: 'contact', openingHours: 'contact', ordering: 'ordering', pizzaBuilder: 'pizza',
   imprint: 'legal', privacyPolicy: 'legal', footerText: 'legal',
 };
 
@@ -147,6 +216,14 @@ export const settingsErrorText = (t, field = '', message = '') => {
   if (field === 'openingHours.timeZone') return t('website.errors.timeZone');
   if (field === 'contact.email') return t('website.errors.email');
   if (field.startsWith('ordering.')) return t('website.errors.amount');
+  if (field === 'pizzaBuilder.baseFoodId') return t('website.errors.pizzaBaseFood');
+  if (field === 'pizzaBuilder.maxToppings') return t('website.errors.pizzaMaxToppings', { max: MAX_TOPPINGS_PER_PIZZA });
+  if (field === 'pizzaBuilder.toppings') return t('website.errors.tooManyToppings', { max: MAX_TOPPINGS });
+  if (/^pizzaBuilder\.toppings\[\d+\]\.price$/.test(field)) return t('website.errors.toppingPrice', { max: MAX_TOPPING_PRICE });
+  if (/^pizzaBuilder\.toppings\[\d+\]\.name/.test(field)) return t('website.errors.toppingName');
+  if (/^pizzaBuilder\.toppings\[\d+\]\.look$/.test(field)) return t('website.errors.toppingLook');
+  if (/^pizzaBuilder\.toppings\[\d+\]\.imageUrl$/.test(field)) return t('website.errors.url');
+  if (/^pizzaBuilder\.toppings\[\d+\](\.id)?$/.test(field)) return t('website.errors.toppingId');
   if (field === 'contact.socialLinks') {
     return /name/i.test(message) ? t('website.errors.socialName') : t('website.errors.tooManySocial', { max: MAX_SOCIAL_LINKS });
   }

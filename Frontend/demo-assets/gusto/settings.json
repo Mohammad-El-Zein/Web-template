@@ -1,0 +1,139 @@
+{
+  "restaurantName": "Pizzeria Gusto",
+  "slogan": {
+    "de": "Frische Pizza & Döner – mit Lieferung oder Abholung.",
+    "en": "Fresh pizza & döner – for delivery or pickup.",
+    "ar": "بيتزا ودونر طازجة – توصيل أو استلام."
+  },
+  "primaryColor": "#c8202f",
+  "accentColor": "#f5c542",
+  "heroTitle": {
+    "de": "Frisch aus dem Ofen.",
+    "en": "Fresh from the oven.",
+    "ar": "طازجة من الفرن."
+  },
+  "heroSubtitle": {
+    "de": "Unsere Lieblinge – frisch zubereitet, zum Abholen oder geliefert.",
+    "en": "Our favourites – freshly made, for pickup or delivery.",
+    "ar": "أطباقنا المفضلة – تُحضَّر طازجة، للاستلام أو التوصيل."
+  },
+  "features": [
+    {
+      "title": {
+        "de": "Frisch gebacken",
+        "en": "Freshly baked",
+        "ar": "مخبوزة طازجة"
+      },
+      "text": {
+        "de": "Jede Pizza wird nach deiner Bestellung belegt und gebacken.",
+        "en": "Every pizza is topped and baked after you order.",
+        "ar": "نحضّر كل بيتزا ونخبزها بعد طلبك."
+      },
+      "imageUrl": ""
+    },
+    {
+      "title": {
+        "de": "Lieferservice",
+        "en": "Delivery",
+        "ar": "خدمة التوصيل"
+      },
+      "text": {
+        "de": "Wir liefern selbst – ab 12 € Bestellwert.",
+        "en": "We deliver ourselves – from a €12 order.",
+        "ar": "نوصّل بأنفسنا – ابتداءً من طلب بقيمة 12 €."
+      },
+      "imageUrl": ""
+    },
+    {
+      "title": {
+        "de": "Abholen",
+        "en": "Pickup",
+        "ar": "الاستلام"
+      },
+      "text": {
+        "de": "Online bestellen und an der Preinstraße 67 abholen.",
+        "en": "Order online and pick up at Preinstraße 67.",
+        "ar": "اطلب أونلاين واستلم من Preinstraße 67."
+      },
+      "imageUrl": ""
+    }
+  ],
+  "aboutTitle": {
+    "de": "Neu in Wellinghofen",
+    "en": "New in Wellinghofen",
+    "ar": "جديد في فيلينغهوفن"
+  },
+  "aboutText": {
+    "de": "Pizzeria Gusto ist euer neuer Laden direkt am Dorfplatz Wellinghofen. Bei uns gibt es frisch gebackene Pizzen, Pasta, Aufläufe, Döner, Schnitzel und Salate – zum Mitnehmen, zum Essen vor Ort oder geliefert bis an die Haustür.",
+    "en": "Pizzeria Gusto is your new spot right on Wellinghofen's village square. We serve freshly baked pizza, pasta, bakes, doner, schnitzel and salads – to take away, to eat in or delivered to your door.",
+    "ar": "بيتزيريا غوستو هو مطعمكم الجديد مباشرة عند ساحة فيلينغهوفن. نقدم البيتزا المخبوزة طازجة والباستا والأطباق بالفرن والدونر والشنيتزل والسلطات – سفري أو في المطعم أو توصيل حتى باب البيت."
+  },
+  "contact": {
+    "address": "Preinstraße 67\n44265 Dortmund",
+    "phone": "0231 96737670",
+    "email": "",
+    "whatsapp": "",
+    "googleMapsUrl": "https://maps.app.goo.gl/mtxAg436kTWyuZwL6",
+    "socialLinks": {}
+  },
+  "openingHours": {
+    "timeZone": "Europe/Berlin",
+    "days": {
+      "MONDAY": [
+        {
+          "open": "11:30",
+          "close": "22:30"
+        }
+      ],
+      "TUESDAY": [
+        {
+          "open": "11:30",
+          "close": "22:30"
+        }
+      ],
+      "WEDNESDAY": [
+        {
+          "open": "11:30",
+          "close": "22:30"
+        }
+      ],
+      "THURSDAY": [
+        {
+          "open": "11:30",
+          "close": "22:30"
+        }
+      ],
+      "FRIDAY": [
+        {
+          "open": "11:30",
+          "close": "22:30"
+        }
+      ],
+      "SATURDAY": [
+        {
+          "open": "11:30",
+          "close": "22:30"
+        }
+      ],
+      "SUNDAY": [
+        {
+          "open": "11:30",
+          "close": "22:30"
+        }
+      ]
+    }
+  },
+  "ordering": {
+    "deliveryFee": 0,
+    "minOrderAmount": 12,
+    "pickupEnabled": true,
+    "deliveryEnabled": true,
+    "ordersOnlyDuringOpeningHours": true
+  },
+  "enabledLanguages": [
+    "de",
+    "en",
+    "ar"
+  ],
+  "defaultLanguage": "de"
+}

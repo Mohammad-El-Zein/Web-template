@@ -248,9 +248,6 @@
     "rights": "Alle Rechte vorbehalten."
   },
   "home": {
-    "kickerBoth": "Lieferung & Abholung",
-    "kickerDelivery": "Lieferung",
-    "kickerPickup": "Abholung",
     "orderNow": "Jetzt bestellen",
     "seeMenu": "Speisekarte ansehen",
     "today": "Heute",
@@ -263,6 +260,8 @@
     "categoriesTag": "Kategorien",
     "categoriesTitle": "Was darf es sein?",
     "fullMenu": "Ganze Karte ansehen",
+    "allCategories": "Alle {{count}} Kategorien anzeigen",
+    "lessCategories": "Weniger anzeigen",
     "dishCount_one": "{{count}} Gericht",
     "dishCount_other": "{{count}} Gerichte",
     "aboutMore": "Mehr über uns",
@@ -287,5 +286,41 @@
     "accountTag": "Konto",
     "legalTag": "Rechtliches",
     "paymentTag": "Zahlung"
+  },
+  "chat": {
+    "open": "Frag uns",
+    "close": "Chat schließen",
+    "title": "KI-Assistent",
+    "welcome": "Hallo! 👋 Ich bin der digitale Assistent von {{name}}. Frag mich nach Gerichten, Empfehlungen, Kalorien, Öffnungszeiten oder zur Bestellung.",
+    "placeholder": "Deine Frage …",
+    "send": "Senden",
+    "thinking": "Antwort wird geschrieben",
+    "note": "KI-Antworten können ungenau sein. Kalorien sind Richtwerte. Bei Allergien bitte im Restaurant nachfragen.",
+    "error": "Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal.",
+    "errorLimit": "Du hast gerade sehr viele Fragen gestellt. Bitte versuch es später noch einmal.",
+    "errorOff": "Der Assistent ist gerade nicht verfügbar. Ruf uns gern an!",
+    "suggest": {
+      "popular": "Was ist bei euch beliebt?",
+      "light": "Etwas Leichtes mit wenig Kalorien?",
+      "sport": "Was empfiehlst du für Sportler?",
+      "hours": "Wann habt ihr geöffnet?"
+    }
+  },
+  "builder": {
+    "tag": "Pizza-Baukasten",
+    "title": "Deine Pizza",
+    "lead": "Wähle deine Zutaten und sieh live zu, wie deine Pizza entsteht.",
+    "back": "Zur Speisekarte",
+    "base": "Grundpizza",
+    "toppings": "Zutaten",
+    "count": "{{count}} / {{max}}",
+    "limit": "Maximal {{count}} Zutaten pro Pizza",
+    "reset": "Alle Zutaten entfernen",
+    "total": "Gesamt",
+    "add": "In den Warenkorb",
+    "loading": "Lädt …",
+    "teaserTitle": "Pizza selbst zusammenstellen",
+    "teaserText": "Zutaten wählen und zusehen, wie deine Pizza entsteht.",
+    "teaserCta": "Jetzt bauen"
   }
 }

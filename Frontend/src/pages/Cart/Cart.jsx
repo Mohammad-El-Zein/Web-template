@@ -2,7 +2,7 @@ import React, { useContext } from "react";
 import "./Cart.css";
 import { StoreContext } from "../../context/StoreContext";
 import { Link, useNavigate } from "react-router-dom";
-import { calculateCartTotals } from "../../util/cartUtils";
+import { buildCartItems, calculateCartTotals } from "../../util/cartUtils";
 import { useTranslation } from "react-i18next";
 import FoodImage from "../../components/FoodImage/FoodImage";
 import QuantityStepper from "../../components/QuantityStepper/QuantityStepper";
@@ -27,10 +27,10 @@ const Cart = () => {
   // Kategoriename in der aktuellen Sprache (aus /api/categories)
   const { categoryName } = useCategories();
 
-  const cartItems = foodList.filter((food) => quantities[food.id] > 0);
-
   // Liefergebühr und Mindestbestellwert aus den Einstellungen; nur Abholung möglich -> keine Liefergebühr
   const { settings } = useSettings();
+  // Normale Gerichte und selbst gebaute Pizzen
+  const cartItems = buildCartItems(foodList, quantities, settings.pizzaBuilder);
   const { ordering } = settings;
   const { blocked } = useOrderAvailability();
   const { subtotal, shipping, total, minReached, missing } = calculateCartTotals(
@@ -77,7 +77,7 @@ const Cart = () => {
 
                   return (
                     <li key={food.id} className="fx-cart-item">
-                      <Link to={`/food/${food.id}`} className="fx-cart-img" tabIndex={-1} aria-hidden="true">
+                      <Link to={`/food/${food.baseId || food.id}`} className="fx-cart-img" tabIndex={-1} aria-hidden="true">
                         <FoodImage src={food.imageUrl} alt="" />
                       </Link>
 
@@ -89,7 +89,7 @@ const Cart = () => {
                           </p>
                         )}
                         <h2 className="fx-cart-name">
-                          <Link to={`/food/${food.id}`}>{name}</Link>
+                          <Link to={`/food/${food.baseId || food.id}`}>{name}</Link>
                         </h2>
                         {desc && <p className="fx-cart-desc">{desc}</p>}
                       </div>

@@ -22,7 +22,7 @@ public class TranslationHelper {
 
     private final OpenAITranslationService translator;
 
-    // Leere Sprachen per KI aus dem Deutschen übersetzen (falls OpenAI nicht erreichbar: leer lassen)
+    // Leere Sprachen per KI aus dem Deutschen übersetzen (falls die KI nicht erreichbar ist: leer lassen)
     public Map<String, String> completeTranslations(Map<String, String> texts) {
         Map<String, String> result = filled(texts);
         String de = result.getOrDefault("de", "");
@@ -97,7 +97,7 @@ public class TranslationHelper {
         return result;
     }
 
-    // höchstens 20 Sekunden auf OpenAI warten, sonst ohne Übersetzung speichern
+    // höchstens 20 Sekunden auf die KI warten, sonst ohne Übersetzung speichern
     private void translateInto(Map<String, String> result, String lang, Supplier<String> translation) {
         try {
             String translated = CompletableFuture.supplyAsync(translation).get(TRANSLATION_TIMEOUT_SECONDS, TimeUnit.SECONDS);

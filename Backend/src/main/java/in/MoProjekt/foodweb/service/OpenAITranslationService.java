@@ -2,11 +2,11 @@ package in.MoProjekt.foodweb.service;
 
 import java.util.Map;
 
-import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;
 
+// KI-Übersetzungen mit Claude (Name stammt noch aus der OpenAI-Zeit, damit die Aufrufer gleich bleiben)
 @Service
 @RequiredArgsConstructor
 public class OpenAITranslationService {
@@ -17,7 +17,9 @@ public class OpenAITranslationService {
             "en", "English",
             "ar", "Arabic");
 
-    private final ChatClient chatClient;
+    private static final long MAX_TOKENS = 1024;
+
+    private final ClaudeClient claude;
 
     public String translate(String text, String targetLang) {
 
@@ -31,12 +33,7 @@ public class OpenAITranslationService {
             %s
         """.formatted(targetLang, text);
 
-        return chatClient
-                .prompt()
-                .user(prompt)
-                .call()
-                .content()
-                .trim();
+        return claude.complete(prompt, MAX_TOKENS);
     }
 
     // Allgemeiner Text (z. B. Bewertungen) mit bekannter Ausgangssprache: inhaltlich treu, nicht kürzen
@@ -51,11 +48,6 @@ public class OpenAITranslationService {
             %s
         """.formatted(sourceLang, targetLang, text);
 
-        return chatClient
-                .prompt()
-                .user(prompt)
-                .call()
-                .content()
-                .trim();
+        return claude.complete(prompt, MAX_TOKENS);
     }
 }

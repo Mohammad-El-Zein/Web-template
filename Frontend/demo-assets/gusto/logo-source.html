@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:transparent}svg{display:block}</style></head>
+<body>
+<svg id="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 330" width="400" height="330">
+  <defs>
+    <path id="arc" d="M52,220 Q200,146 348,220" />
+    <clipPath id="sliceClip"><path d="M96,118 Q150,22 262,40 L322,112 Q210,92 96,118 Z"/></clipPath>
+  </defs>
+  <!-- Badge -->
+  <circle cx="200" cy="178" r="138" fill="#262626"/>
+  <path d="M74,236 A138,138 0 0 0 326,236" fill="none" stroke="#c8202f" stroke-width="7"/>
+  <!-- Pizza slice -->
+  <g transform="rotate(-6 210 80)">
+    <path d="M100,120 L318,112 L244,30 Q150,30 100,120 Z" fill="#f5c542"/>
+    <path d="M100,120 Q150,26 246,28" fill="none" stroke="#d9822b" stroke-width="20" stroke-linecap="round"/>
+    <path d="M104,118 Q152,36 244,34" fill="none" stroke="#b5631c" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+    <g fill="#d6332f">
+      <circle cx="160" cy="84" r="11"/><circle cx="214" cy="66" r="10"/>
+      <circle cx="232" cy="98" r="9"/><circle cx="182" cy="108" r="8"/><circle cx="270" cy="102" r="7"/>
+    </g>
+    <g fill="#4c9a3f">
+      <ellipse cx="196" cy="84" rx="7" ry="3.5" transform="rotate(-30 196 84)"/>
+      <ellipse cx="248" cy="82" rx="7" ry="3.5" transform="rotate(25 248 82)"/>
+      <ellipse cx="142" cy="104" rx="6" ry="3" transform="rotate(10 142 104)"/>
+    </g>
+    <g fill="#fff3c4" opacity=".8"><circle cx="190" cy="62" r="3"/><circle cx="256" cy="66" r="2.5"/><circle cx="150" cy="96" r="2.5"/><circle cx="210" cy="104" r="2.5"/></g>
+  </g>
+  <!-- PIZZERIA -->
+  <text font-family="'Alfa Slab One', Georgia, serif" font-size="58" fill="#ffffff" stroke="#c8202f" stroke-width="7" paint-order="stroke" stroke-linejoin="round" letter-spacing="1">
+    <textPath href="#arc" startOffset="50%" text-anchor="middle">PIZZERIA</textPath>
+  </text>
+  <!-- Ribbon -->
+  <path d="M74,234 L104,234 L104,284 L74,284 L86,259 Z" fill="#8f1520"/>
+  <path d="M326,234 L296,234 L296,284 L326,284 L314,259 Z" fill="#8f1520"/>
+  <path d="M96,224 Q200,250 304,224 L304,274 Q200,300 96,274 Z" fill="#c8202f"/>
+  <text x="200" y="276" text-anchor="middle" font-family="'Alfa Slab One', Georgia, serif" font-size="38" fill="#fff6e3" letter-spacing="6">GUSTO</text>
+</svg>
+</body></html>

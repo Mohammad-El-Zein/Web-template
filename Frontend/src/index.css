@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@500;600;700;800&family=Tajawal:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@500;600;700;800&family=Tajawal:wght@400;500;700&display=swap');
 
 /* Markenfarben: Standardwerte = bisherige FlavorHaus-Töne (exakt).
    Andere Farben aus den Einstellungen setzt util/theme.js auf <html>. */
@@ -27,30 +27,30 @@
   /* Hauptfarbe als Schrift auf hellem Grund (bei zu hellen eigenen Farben dunkler, siehe theme.js) */
   --primary-text: var(--primary);
 
-  /* Neutrale Töne des Designs (warm, unabhängig von der Marke) */
-  --fx-bg: #faf7f2;
+  /* Neutrale Töne des Designs (reines Weiß, unabhängig von der Marke) */
+  --fx-bg: #ffffff;
   --fx-surface: #ffffff;
-  --fx-tile: #efe9e1;
-  --fx-tile-hover: #e6dfd5;
-  --fx-ink: #221c18;
-  --fx-muted: #776c64;
-  --fx-line: rgba(34, 28, 24, 0.12);
-  --fx-dark: #261e19;
-  --fx-dark-ink: #efe6dc;
-  --fx-dark-muted: rgba(239, 230, 220, 0.62);
-  --fx-dark-line: rgba(239, 230, 220, 0.14);
-  --fx-scrim: rgba(20, 14, 10, 0.78);
-  --fx-scrim-light: rgba(20, 14, 10, 0.25);
+  --fx-tile: #f4f4f4;
+  --fx-tile-hover: #ebebeb;
+  --fx-ink: #1a1a1a;
+  --fx-muted: #666666;
+  --fx-line: rgba(0, 0, 0, 0.1);
+  --fx-dark: #1a1a1a;
+  --fx-dark-ink: #f2f2f2;
+  --fx-dark-muted: rgba(242, 242, 242, 0.62);
+  --fx-dark-line: rgba(242, 242, 242, 0.14);
+  --fx-scrim: rgba(10, 10, 10, 0.78);
+  --fx-scrim-light: rgba(10, 10, 10, 0.25);
   --fx-on-photo: #ffffff;
   --fx-ok: #3f8a52;
   --fx-error: #b3261e;
   --fx-accent-soft: color-mix(in srgb, var(--accent) 18%, #ffffff);
   --fx-primary-soft: color-mix(in srgb, var(--primary) 8%, #ffffff);
 
-  /* Schriften: Serif = große Überschriften und Name, Condensed = Labels/Zahlen/Zeiten, Sans = Text */
-  --fx-serif: "Fraunces", Georgia, serif;
-  --fx-cond: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --fx-sans: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  /* Schriften: alles Plus Jakarta Sans (Überschriften fett, Labels in Großbuchstaben, Text normal) */
+  --fx-serif: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+  --fx-cond: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+  --fx-sans: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
 
   /* Abstände (8er-Raster), Radien, Linien */
   --s-1: 4px;
@@ -65,15 +65,39 @@
   --fx-radius: 18px;
   --fx-radius-sm: 12px;
   --fx-hairline: 1px solid var(--fx-line);
-  --fx-shadow: 0 2px 6px rgba(34, 28, 24, 0.05), 0 24px 48px -22px rgba(34, 28, 24, 0.28);
+  --fx-shadow: 0 2px 6px rgba(0, 0, 0, 0.05), 0 24px 48px -22px rgba(0, 0, 0, 0.25);
   --fx-nav-h: 68px;
   --fx-gutter: 20px;
+  /* Maximale Inhaltsbreite (Menü, Seiten, Startbild) */
+  --fx-max: 1200px;
 }
 
 @media (min-width: 901px) {
   :root {
     --fx-nav-h: 84px;
     --fx-gutter: 24px;
+  }
+}
+
+/* Große Monitore: alles etwas größer (rem-Werte wachsen mit) */
+@media (min-width: 1600px) {
+  html {
+    font-size: 17px;
+  }
+
+  :root {
+    --fx-gutter: 40px;
+    --fx-max: 1480px;
+  }
+}
+
+@media (min-width: 2200px) {
+  html {
+    font-size: 19px;
+  }
+
+  :root {
+    --fx-max: 1760px;
   }
 }
 
@@ -104,7 +128,7 @@ body {
   background: var(--fx-bg);
   color: var(--fx-ink);
   font-family: var(--fx-sans);
-  font-size: 17px;
+  font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }

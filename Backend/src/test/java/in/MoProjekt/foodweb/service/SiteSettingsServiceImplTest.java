@@ -3,6 +3,7 @@ package in.MoProjekt.foodweb.service;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -29,12 +30,14 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import in.MoProjekt.foodweb.entity.SiteSettingsEntity;
 import in.MoProjekt.foodweb.entity.SiteSettingsEntity.TimeSlot;
 import in.MoProjekt.foodweb.exception.SettingsValidationException;
+import in.MoProjekt.foodweb.repository.FoodRepository;
 import in.MoProjekt.foodweb.repository.SiteSettingsRepository;
 
 @ExtendWith(MockitoExtension.class)
 class SiteSettingsServiceImplTest {
 
     @Mock private SiteSettingsRepository repository;
+    @Mock private FoodRepository foodRepository;
 
     // Mittwoch, 15.01.2025, 12:00 Uhr in Berlin
     private final Clock clock = Clock.fixed(Instant.parse("2025-01-15T11:00:00Z"), ZoneOffset.UTC);
@@ -42,7 +45,7 @@ class SiteSettingsServiceImplTest {
 
     @BeforeEach
     void setUp() {
-        service = new SiteSettingsServiceImpl(repository, clock);
+        service = new SiteSettingsServiceImpl(repository, clock, foodRepository);
     }
 
     private SiteSettingsEntity valid() {
@@ -215,5 +218,80 @@ class SiteSettingsServiceImplTest {
     void isOpenNowUsesStoredOpeningHours() {
         when(repository.findById("main")).thenReturn(Optional.of(valid()));
         assertTrue(service.isOpenNow());
+    }
+
+    @Test
+    void missingPizzaBuilderComesBackAsDisabledDefault() {
+        SiteSettingsEntity stored = valid();
+        stored.setPizzaBuilder(null);
+        when(repository.findById("main")).thenReturn(Optional.of(stored));
+
+        SiteSettingsEntity.PizzaBuilder builder = service.getSettings().getPizzaBuilder();
+
+        assertFalse(builder.isEnabled());
+        assertEquals("", builder.getBaseFoodId());
+        assertEquals(8, builder.getMaxToppings());
+        assertEquals(12, builder.getToppings().size());
+        verify(repository, never()).save(any());
+    }
+
+    @Test
+    void pizzaBuilderMayBeNull() {
+        when(repository.save(any())).thenAnswer(inv -> inv.getArgument(0));
+        SiteSettingsEntity settings = valid();
+        settings.setPizzaBuilder(null);
+        service.updateSettings(settings);
+    }
+
+    @Test
+    void pizzaBuilderIsChecked() {
+        assertInvalid("pizzaBuilder.maxToppings", s -> s.getPizzaBuilder().setMaxToppings(16));
+        assertInvalid("pizzaBuilder.baseFoodId", s -> s.getPizzaBuilder().setEnabled(true));
+        assertInvalid("pizzaBuilder.baseFoodId", s -> {
+            s.getPizzaBuilder().setEnabled(true);
+            s.getPizzaBuilder().setBaseFoodId("gibts-nicht");
+        });
+        assertInvalid("pizzaBuilder.toppings[0].id", s -> s.getPizzaBuilder().getToppings().get(0).setId("sa.lami"));
+        assertInvalid("pizzaBuilder.toppings[1].id", s -> s.getPizzaBuilder().getToppings().get(1).setId("salami"));
+        assertInvalid("pizzaBuilder.toppings[0].name.de",
+                s -> s.getPizzaBuilder().getToppings().get(0).setName(Map.of("en", "Salami")));
+        assertInvalid("pizzaBuilder.toppings[0].name.en",
+                s -> s.getPizzaBuilder().getToppings().get(0).setName(Map.of("de", "Salami", "en", "x".repeat(41))));
+        assertInvalid("pizzaBuilder.toppings[0].price", s -> s.getPizzaBuilder().getToppings().get(0).setPrice(50.5));
+        assertInvalid("pizzaBuilder.toppings[0].look", s -> s.getPizzaBuilder().getToppings().get(0).setLook("pizza"));
+        assertInvalid("pizzaBuilder.toppings[0].imageUrl",
+                s -> s.getPizzaBuilder().getToppings().get(0).setImageUrl("javascript:alert(1)"));
+        assertInvalid("pizzaBuilder.toppings[1].imageUrl",
+                s -> s.getPizzaBuilder().getToppings().get(1).setImageUrl("https://img.example.com/" + "x".repeat(500)));
+        assertInvalid("pizzaBuilder.toppings", s -> {
+            List<SiteSettingsEntity.Topping> toppings = new ArrayList<>();
+            for (int i = 0; i < 41; i++) toppings.add(new SiteSettingsEntity.Topping());
+            s.getPizzaBuilder().setToppings(toppings);
+        });
+    }
+
+    @Test
+    void toppingPhotoIsOptional() {
+        when(repository.save(any())).thenAnswer(inv -> inv.getArgument(0));
+        SiteSettingsEntity settings = valid();
+        settings.getPizzaBuilder().getToppings().get(0).setImageUrl("https://img.example.com/salami.png");
+        settings.getPizzaBuilder().getToppings().get(1).setImageUrl("");
+
+        SiteSettingsEntity saved = service.updateSettings(settings);
+
+        assertEquals("https://img.example.com/salami.png", saved.getPizzaBuilder().getToppings().get(0).getImageUrl());
+        // Ohne Foto bleibt die Zeichnung
+        assertNull(saved.getPizzaBuilder().getToppings().get(2).getImageUrl());
+    }
+
+    @Test
+    void enabledPizzaBuilderNeedsExistingBaseFood() {
+        when(repository.save(any())).thenAnswer(inv -> inv.getArgument(0));
+        when(foodRepository.existsById("p1")).thenReturn(true);
+        SiteSettingsEntity settings = valid();
+        settings.getPizzaBuilder().setEnabled(true);
+        settings.getPizzaBuilder().setBaseFoodId(" p1 ");
+
+        assertEquals("p1", service.updateSettings(settings).getPizzaBuilder().getBaseFoodId());
     }
 }

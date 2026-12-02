@@ -1,4 +1,4 @@
-import React, { useContext, useRef, useState } from "react";
+import React, { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Autoplay, EffectCreative, Keyboard, Navigation } from "swiper/modules";
@@ -9,11 +9,12 @@ import { toast } from "react-toastify";
 import { StoreContext } from "../../context/StoreContext";
 import { useCategories } from "../../context/categoriesContext";
 import { useReducedMotion } from "../../util/useReducedMotion";
+import { tiltHandlers } from "../../util/tilt";
 import FoodImage from "../FoodImage/FoodImage";
 import "./FannedCarousel.css";
 
 // Seitliche Karten: Versatz in %, nach unten in px, Drehung, Größe, Deckkraft
-const FAN = { x: 80, y: 26, rotate: 4, scale: 0.86, opacity: 0.5 };
+const FAN = { x: 80, y: 26, rotate: 4, scale: 0.86, opacity: 0.92 };
 // Für die Endlos-Schleife braucht Swiper genug Karten; wenige Gerichte werden dafür wiederholt
 const MIN_SLIDES = 6;
 const pad = (n) => String(n).padStart(2, "0");
@@ -25,8 +26,9 @@ const FannedCarousel = ({ foods, autoplay = 5000 }) => {
   const { quantities, increaseQty } = useContext(StoreContext);
   const { categoryName } = useCategories();
   const reduced = useReducedMotion();
-  const prevRef = useRef(null);
-  const nextRef = useRef(null);
+  // Knöpfe als State: Swiper bekommt sie erst, wenn sie wirklich im DOM sind (Refs gingen beim Neuaufbau verloren)
+  const [prevEl, setPrevEl] = useState(null);
+  const [nextEl, setNextEl] = useState(null);
   const [index, setIndex] = useState(0);
   const lang = i18n.language;
   const rtl = i18n.dir(lang) === "rtl";
@@ -65,16 +67,16 @@ const FannedCarousel = ({ foods, autoplay = 5000 }) => {
         slidesPerView={1}
         centeredSlides
         loop={count > 1}
+        // Je Seite zwei Karten bereithalten, sonst bleibt nach dem Weiterblättern eine Seite leer
+        loopAdditionalSlides={2}
         allowTouchMove={count > 1}
         speed={650}
         grabCursor={count > 1}
         keyboard={{ enabled: true }}
-        onBeforeInit={(swiper) => {
-          swiper.params.navigation.prevEl = prevRef.current;
-          swiper.params.navigation.nextEl = nextRef.current;
-        }}
-        navigation={{ prevEl: prevRef.current, nextEl: nextRef.current }}
+        navigation={{ prevEl, nextEl }}
         onSlideChange={(swiper) => setIndex(swiper.realIndex % count)}
+        // Ring um den Weiter-Knopf zeigt, wie lange es noch bis zum nächsten Gericht dauert
+        onAutoplayTimeLeft={(swiper, time, progress) => nextEl?.style.setProperty("--fx-left", progress)}
         className="fx-carousel-swiper"
       >
         {(count > 1 ? slides : foods).map((food, i) => {
@@ -82,7 +84,7 @@ const FannedCarousel = ({ foods, autoplay = 5000 }) => {
           const qty = quantities[food.id] || 0;
           return (
             <SwiperSlide key={`${food.id}-${i}`}>
-              <article className="fx-dish">
+              <article className="fx-dish" {...tiltHandlers}>
                 <Link to={`/food/${food.id}`} className="fx-dish-photo" tabIndex={-1} aria-hidden="true" draggable="false">
                   <FoodImage src={food.imageUrl} alt="" draggable="false" />
                   <span className="fx-dish-no">{pad((i % count) + 1)}</span>
@@ -113,13 +115,13 @@ const FannedCarousel = ({ foods, autoplay = 5000 }) => {
 
       {count > 1 && (
         <div className="fx-carousel-controls">
-          <button ref={prevRef} type="button" className="fx-round" aria-label={t("home.prevDish")}>
+          <button ref={setPrevEl} type="button" className="fx-round" aria-label={t("home.prevDish")}>
             <i className={`bi ${rtl ? "bi-arrow-right" : "bi-arrow-left"}`} aria-hidden="true"></i>
           </button>
           <span className="fx-counter-text" dir="ltr">
             <strong>{pad(index + 1)}</strong> / {pad(count)}
           </span>
-          <button ref={nextRef} type="button" className="fx-round" aria-label={t("home.nextDish")}>
+          <button ref={setNextEl} type="button" className={`fx-round fx-carousel-next ${play ? "is-timed" : ""}`} aria-label={t("home.nextDish")}>
             <i className={`bi ${rtl ? "bi-arrow-left" : "bi-arrow-right"}`} aria-hidden="true"></i>
           </button>
         </div>

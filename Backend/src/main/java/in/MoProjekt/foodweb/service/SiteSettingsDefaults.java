@@ -11,7 +11,9 @@ import in.MoProjekt.foodweb.entity.SiteSettingsEntity.Contact;
 import in.MoProjekt.foodweb.entity.SiteSettingsEntity.Feature;
 import in.MoProjekt.foodweb.entity.SiteSettingsEntity.OpeningHours;
 import in.MoProjekt.foodweb.entity.SiteSettingsEntity.Ordering;
+import in.MoProjekt.foodweb.entity.SiteSettingsEntity.PizzaBuilder;
 import in.MoProjekt.foodweb.entity.SiteSettingsEntity.TimeSlot;
+import in.MoProjekt.foodweb.entity.SiteSettingsEntity.Topping;
 
 // Startinhalt (FlavorHaus-Demo), wird angelegt, wenn noch kein Dokument existiert.
 // Texte stammen aus Frontend/public/locales/{de,en,ar}/translation.json.
@@ -76,6 +78,7 @@ public final class SiteSettingsDefaults {
                         .build())
                 .enabledLanguages(new ArrayList<>(List.of("de", "en", "ar")))
                 .defaultLanguage("de")
+                .pizzaBuilder(pizzaBuilder())
                 .imprint(texts("", "", ""))
                 .privacyPolicy(texts("", "", ""))
                 .footerText(texts(
@@ -91,6 +94,38 @@ public final class SiteSettingsDefaults {
         texts.put("en", en);
         texts.put("ar", ar);
         return texts;
+    }
+
+    // Pizza-Baukasten ist anfangs deaktiviert, die Grundpizza wählt der Admin
+    public static PizzaBuilder pizzaBuilder() {
+        return PizzaBuilder.builder()
+                .enabled(false)
+                .baseFoodId("")
+                .maxToppings(8)
+                .toppings(new ArrayList<>(List.of(
+                        topping("salami", "Salami", "Salami", "سلامي", 1.50, "salami"),
+                        topping("schinken", "Schinken", "Ham", "جامبون", 1.50, "ham"),
+                        topping("champignons", "Champignons", "Mushrooms", "فطر", 1.00, "mushroom"),
+                        topping("oliven", "Oliven", "Olives", "زيتون", 1.00, "olive"),
+                        topping("paprika", "Paprika", "Bell peppers", "فلفل حلو", 1.00, "pepper"),
+                        topping("zwiebeln", "Zwiebeln", "Onions", "بصل", 1.00, "onion"),
+                        topping("mais", "Mais", "Corn", "ذرة", 1.00, "corn"),
+                        topping("tomaten", "Tomaten", "Tomatoes", "طماطم", 1.00, "tomato"),
+                        topping("peperoni", "Peperoni", "Hot peppers", "فلفل حار", 1.00, "chili"),
+                        topping("ananas", "Ananas", "Pineapple", "أناناس", 1.50, "pineapple"),
+                        topping("thunfisch", "Thunfisch", "Tuna", "تونة", 2.00, "tuna"),
+                        topping("extra-kaese", "Extra Käse", "Extra cheese", "جبنة إضافية", 1.50, "cheese"))))
+                .build();
+    }
+
+    private static Topping topping(String id, String de, String en, String ar, double price, String look) {
+        return Topping.builder()
+                .id(id)
+                .name(texts(de, en, ar))
+                .price(price)
+                .look(look)
+                .active(true)
+                .build();
     }
 
     private static Feature feature(String titleDe, String textDe, String titleEn, String textEn,

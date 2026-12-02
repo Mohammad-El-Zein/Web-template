@@ -1,11 +1,12 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import brandLogo from '../../assets/brand-logo.png';
+import { useBranding } from '../../hooks/useBranding';
 import { WEBSITE_URL } from '../../constants';
 
 const Sidebar = ({ open, onNavigate }) => {
   const { t } = useTranslation();
+  const { name, logo } = useBranding();
 
   const link = (to, icon, label, end = false) => (
     <NavLink to={to} end={end} className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} onClick={onNavigate}>
@@ -17,9 +18,9 @@ const Sidebar = ({ open, onNavigate }) => {
   return (
     <aside className={`sidebar ${open ? 'open' : ''}`} aria-label={t('nav.menu')}>
       <NavLink to="/" className="sidebar-brand" onClick={onNavigate}>
-        <img src={brandLogo} alt="" />
+        <img src={logo} alt="" />
         <span className="sidebar-brand-text">
-          <strong>FlavorHaus</strong>
+          <strong>{name}</strong>
           <span>Admin</span>
         </span>
       </NavLink>
@@ -35,6 +36,7 @@ const Sidebar = ({ open, onNavigate }) => {
         {link('/website/about', 'bi-info-circle', t('website.about.title'))}
         {link('/website/contact', 'bi-clock', t('website.contact.title'))}
         {link('/website/ordering', 'bi-bag', t('website.ordering.title'))}
+        {link('/website/pizza', 'bi-pie-chart', t('website.pizza.title'))}
         {link('/website/legal', 'bi-file-earmark-text', t('website.legal.title'))}
 
         <div className="sidebar-section">{t('nav.manage')}</div>

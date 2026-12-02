@@ -1,84 +1,145 @@
 /* Startseite (mobil zuerst, ab 901px Desktop) */
 
-/* ---------- Foto oben ---------- */
+/* ---------- Startbild: echtes Pizzafoto, Text daneben ----------
+   Handy/Tablet: Foto oben (ganze Pizza sichtbar), Text darunter.
+   Ab 1024px: Foto rechts (wächst mit dem Bildschirm), Text links. */
 .fx-hero {
   position: relative;
   display: flex;
-  align-items: flex-end;
-  min-height: max(560px, 92svh);
+  flex-direction: column;
   overflow: hidden;
-  background: var(--fx-dark);
+  background: #16110c;
   color: var(--fx-on-photo);
 }
 
 .fx-hero-img {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
-  height: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  max-height: 60svh;
   object-fit: cover;
-  object-position: 50% 62%;
+  object-position: 72% 50%;
+  /* Unten weich in den dunklen Hintergrund auslaufen */
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
 }
 
-/* Abdunkeln für lesbare Schrift auf dem Foto */
+/* Abdunkeln oben, damit Logo und Menü lesbar bleiben */
 .fx-hero-shade {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, var(--fx-scrim) 0%, var(--fx-scrim-light) 55%, var(--fx-scrim-light) 100%);
+  inset: 0 0 auto;
+  height: 150px;
+  background: linear-gradient(180deg, rgba(12, 10, 8, 0.7), transparent);
+  pointer-events: none;
+}
+
+.fx-hero-grid {
+  position: relative;
+  width: min(var(--fx-max), 100% - 2 * var(--fx-gutter));
+  margin: -40px auto 0;
+  padding-block: 0 var(--s-7);
+}
+
+.fx-hero:not(.has-photo) .fx-hero-grid {
+  margin-top: 0;
+  padding-top: calc(var(--fx-nav-h) + var(--s-7));
 }
 
 .fx-hero-content {
-  position: relative;
-  padding-block: calc(var(--fx-nav-h) + var(--s-6)) var(--s-8);
+  max-width: 680px;
 }
 
 .fx-kicker {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin: 0 0 var(--s-5);
+  margin: 0 0 var(--s-4);
   font-family: var(--fx-cond);
-  font-weight: 600;
-  font-size: 0.9rem;
-  letter-spacing: 0.24em;
+  font-weight: 700;
+  font-size: clamp(0.78rem, 0.3vw + 0.7rem, 1rem);
+  letter-spacing: 0.22em;
   text-transform: uppercase;
+  color: var(--accent);
 }
 
 .fx-kicker::before {
   content: "";
-  width: 48px;
-  height: 1px;
+  width: 40px;
+  height: 2px;
   background: currentColor;
 }
 
+/* Überschrift wächst mit dem Bildschirm: ~42px Handy, ~83px Laptop, ~100px+ Monitor */
 .fx-hero-title {
   margin: 0;
   font-family: var(--fx-serif);
-  font-weight: 300;
-  font-size: clamp(3rem, 10vw, 8.5rem);
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-  font-variation-settings: "opsz" 144;
+  font-weight: 800;
+  font-size: clamp(2.6rem, 4.2vw + 1.4rem, 8rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
   overflow-wrap: break-word;
   hyphens: auto;
 }
 
+.fx-hero-accent {
+  color: var(--accent);
+}
+
 .fx-hero-lead {
   max-width: 34ch;
-  margin: var(--s-5) 0 0;
-  font-family: var(--fx-serif);
-  font-style: italic;
-  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
-  line-height: 1.4;
-  opacity: 0.92;
+  margin: var(--s-4) 0 0;
+  font-size: clamp(1.05rem, 0.6vw + 0.85rem, 1.6rem);
+  line-height: 1.5;
+  opacity: 0.88;
 }
 
 .fx-hero-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: var(--s-5) var(--s-6);
+  gap: var(--s-3) var(--s-5);
   margin-top: var(--s-6);
+}
+
+/* Telefon als weiße Pille (wie ein Bestell-Hotline-Knopf) */
+.fx-hero-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 22px 6px 6px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1a1a1a;
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+html[dir="rtl"] .fx-hero-phone {
+  padding: 6px 6px 6px 22px;
+}
+
+.fx-hero-phone:hover {
+  color: #1a1a1a;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.6);
+}
+
+.fx-hero-phone i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 0.95rem;
 }
 
 .fx-link-light {
@@ -89,9 +150,124 @@
   color: var(--fx-on-photo);
 }
 
-/* Senkrechte Zeile "Heute ..." nur auf großen Bildschirmen (siehe unten) */
+/* Heute geöffnet: kleine Zeile unter den Knöpfen */
 .fx-hero-hours {
-  display: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: var(--s-5) 0 0;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.fx-hero-hours::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fx-muted);
+}
+
+.fx-hero-hours.is-open::before {
+  background: #43c463;
+  box-shadow: 0 0 0 4px rgba(67, 196, 99, 0.22);
+}
+
+/* Handy: Knöpfe volle Breite, gut mit dem Daumen erreichbar */
+@media (max-width: 599px) {
+  .fx-hero-actions .fx-btn,
+  .fx-hero-phone {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .fx-hero-phone {
+    padding-inline: 6px;
+  }
+}
+
+/* Tablet: breiteres Foto */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .fx-hero-img {
+    aspect-ratio: 16 / 10;
+    max-height: 58svh;
+  }
+
+  .fx-hero-grid {
+    margin-top: -64px;
+    padding-bottom: var(--s-8);
+  }
+}
+
+/* Laptop & Monitor: Foto rechts in voller Höhe, Text links */
+@media (min-width: 1024px) {
+  .fx-hero {
+    flex-direction: row;
+    align-items: center;
+    min-height: max(640px, 100svh);
+  }
+
+  .fx-hero-img {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 64%;
+    height: 100%;
+    aspect-ratio: auto;
+    max-height: none;
+    object-position: 62% 50%;
+    /* Linker Rand läuft weich in den dunklen Hintergrund aus */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 34%);
+  }
+
+  /* Arabisch: Foto links, gespiegelt (der Verlauf spiegelt sich mit) */
+  html[dir="rtl"] .fx-hero-img {
+    transform: scaleX(-1);
+  }
+
+  .fx-hero-grid {
+    margin-top: 0;
+    padding-block: calc(var(--fx-nav-h) + var(--s-7)) var(--s-9);
+  }
+
+  .fx-hero-content {
+    max-width: min(50%, 820px);
+  }
+
+  .fx-hero-phone {
+    min-height: 54px;
+    font-size: 1.12rem;
+  }
+}
+
+/* Auftritt beim Laden: Foto zoomt sanft heraus, Text gleitet hoch */
+@media (prefers-reduced-motion: no-preference) {
+  .fx-hero-img {
+    animation: fx-hero-zoom 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .fx-hero-content > * {
+    animation: fx-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .fx-hero-content > :nth-child(2) { animation-delay: 0.08s; }
+  .fx-hero-content > :nth-child(3) { animation-delay: 0.16s; }
+  .fx-hero-content > :nth-child(4) { animation-delay: 0.24s; }
+  .fx-hero-content > :nth-child(5) { animation-delay: 0.32s; }
+}
+
+@keyframes fx-hero-zoom {
+  from {
+    scale: 1.08;
+  }
+}
+
+@keyframes fx-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
 }
 
 /* ---------- Vorteile ---------- */
@@ -150,36 +326,25 @@
   padding-top: var(--s-4);
 }
 
-/* Handy: waagerecht wischen */
+/* Handy/Tablet: alle Kategorien auf einen Blick, 2 (ab 600px 3) Spalten, die erste breit */
 .fx-tiles {
-  display: flex;
-  gap: 14px;
-  margin-inline: calc(-1 * var(--fx-gutter));
-  padding-inline: var(--fx-gutter);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--fx-gutter);
-  scrollbar-width: none;
-}
-
-.fx-tiles::-webkit-scrollbar {
-  display: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .fx-tile {
   position: relative;
   display: flex;
-  flex: 0 0 68%;
   flex-direction: column;
   justify-content: space-between;
-  height: 240px;
+  height: 150px;
   padding: 18px 20px;
   overflow: hidden;
   border-radius: var(--fx-radius);
   background: var(--fx-tile);
   color: var(--fx-ink);
   text-decoration: none;
-  scroll-snap-align: start;
   transition: background-color 0.25s ease;
 }
 
@@ -224,7 +389,8 @@
 .fx-tile-name {
   position: relative;
   font-family: var(--fx-serif);
-  font-weight: 400;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   font-size: 1.75rem;
   line-height: 1.05;
   overflow-wrap: anywhere;
@@ -232,6 +398,91 @@
 
 .fx-tile.is-feature .fx-tile-name {
   font-size: 2.4rem;
+}
+
+@media (max-width: 900px) {
+  .fx-tile {
+    padding: 14px 16px;
+  }
+
+  /* Kleine Kacheln: Foto rechts unten, Name gut lesbar darüber */
+  .fx-tiles .fx-tile img {
+    inset-block-start: 16%;
+    inset-inline-end: -12%;
+    width: 68%;
+  }
+
+  .fx-tile-count {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+  }
+
+  .fx-tile-name {
+    font-size: 1.2rem;
+    overflow-wrap: normal;
+    hyphens: auto;
+  }
+
+  /* Erste Kachel über die ganze Breite */
+  .fx-tile.is-feature {
+    grid-column: 1 / -1;
+    height: 190px;
+  }
+
+  .fx-tiles .fx-tile.is-feature img {
+    inset-block-start: 50%;
+    inset-inline-end: 2%;
+    translate: 0 -50%;
+    width: auto;
+    height: 112%;
+  }
+
+  .fx-tile.is-feature .fx-tile-name {
+    font-size: 2.2rem;
+  }
+}
+
+/* Eingeklappt: Handy 1 große + 4 Kacheln, Tablet 1 große + 6 Kacheln; Knopf nur bis 900px */
+.fx-btn.fx-tiles-more {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  margin-top: var(--s-5);
+}
+
+@media (max-width: 599px) {
+  .fx-tiles.is-collapsed .fx-tile:nth-child(n + 6) {
+    display: none;
+  }
+}
+
+@media (min-width: 901px) {
+  .fx-btn.fx-tiles-more {
+    display: none;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 900px) {
+  .fx-tiles.is-collapsed .fx-tile:nth-child(n + 8) {
+    display: none;
+  }
+
+  .fx-btn.fx-tiles-more {
+    width: fit-content;
+    margin-inline: auto;
+  }
+
+  .fx-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fx-tile {
+    height: 170px;
+  }
+
+  .fx-tile-name {
+    font-size: 1.4rem;
+  }
 }
 
 /* ---------- Über uns ---------- */
@@ -294,7 +545,7 @@
   overflow-wrap: anywhere;
 }
 
-/* Zeitspannen nie umbrechen (Cairo ist breiter als Barlow Condensed), mehrere untereinander */
+/* Zeitspannen nie umbrechen (Cairo ist breiter als die lateinische Schrift), mehrere untereinander */
 .fx-today span {
   display: block;
   white-space: nowrap;
@@ -343,41 +594,6 @@ html[lang="ar"] .fx-tile-count {
 }
 
 @media (min-width: 901px) {
-  .fx-hero {
-    min-height: max(640px, 94vh);
-  }
-
-  .fx-hero-content {
-    padding-block-end: var(--s-9);
-  }
-
-  /* Senkrechte Zeile: logische Eigenschaften drehen hier mit, daher physisch rechts bzw. in RTL links */
-  .fx-hero-hours {
-    display: block;
-    position: absolute;
-    right: max(24px, calc((100% - 1200px) / 2));
-    bottom: 100px;
-    margin: 0;
-    font-family: var(--fx-cond);
-    font-weight: 600;
-    font-size: 0.85rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    writing-mode: vertical-rl;
-    opacity: 0.88;
-  }
-
-  html[dir="rtl"] .fx-hero-hours {
-    right: auto;
-    left: max(24px, calc((100% - 1200px) / 2));
-  }
-
-  .fx-hero-hours span {
-    display: inline-block;
-    padding-block-start: 18px;
-    border-inline-start: 1px solid color-mix(in srgb, var(--fx-on-photo) 50%, transparent);
-  }
-
   /* So viele gleich breite Spalten wie Vorteile */
   .fx-features-grid {
     grid-auto-flow: column;
@@ -462,4 +678,40 @@ html[lang="ar"] .fx-tile-count {
     padding-inline-end: var(--s-5);
     border-bottom: 0;
   }
+}
+
+/* ---------- Kacheln: 3D-Neigung zur Maus (--rx/--ry aus util/tilt.js) ---------- */
+.fx-tile {
+  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition:
+    background-color 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.35s ease,
+    opacity 0.8s ease,
+    translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.fx-tile:hover {
+  box-shadow: 0 26px 50px -28px rgba(0, 0, 0, 0.45);
+}
+
+/* Fotos mit weißem Hintergrund verschmelzen mit der grauen Kachel */
+.fx-tile img {
+  mix-blend-mode: multiply;
+}
+
+/* Große Kachel (dunkel/Marke): rundes Foto ohne weißen Rand, das "herausragt" */
+.fx-tile.is-feature img {
+  mix-blend-mode: normal;
+  width: 72%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  clip-path: circle(46% at 50% 50%);
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45));
+  transform: translateZ(40px);
+}
+
+.fx-tile.is-feature:hover img {
+  transform: translateZ(60px) scale(1.05) rotate(-8deg);
 }

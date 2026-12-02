@@ -34,6 +34,8 @@ public class OrderServiceImpl implements OrderService{
 
     @Autowired
     private SiteSettingsService siteSettingsService;
+    @Autowired
+    private PizzaBuilderService pizzaBuilderService;
 
     @Override
     public OrderEntity createOrderWithPayment(OrderRequest request) throws Exception {
@@ -55,6 +57,22 @@ public class OrderServiceImpl implements OrderService{
         for (OrderItem requested : request.getOrderedItems()) {
             if (requested.getQuantity() < 1 || requested.getQuantity() > MAX_QUANTITY_PER_ITEM) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid quantity");
+            }
+            // Pizza-Baukasten: Preis = Grundpizza + Toppings, foodId bleibt der zusammengesetzte Schlüssel
+            if (pizzaBuilderService.isCustom(requested.getFoodId())) {
+                PizzaBuilderService.CustomPizza pizza = pizzaBuilderService.resolve(requested.getFoodId());
+                FoodEntity base = pizza.base();
+                items.add(OrderItem.builder()
+                        .foodId(pizza.key())
+                        .quantity(requested.getQuantity())
+                        .price(pizza.price())
+                        .name(pizza.name())
+                        .description(germanText(base.getDescription()))
+                        .category(base.getCategory())
+                        .imageUrl(base.getImageUrl())
+                        .build());
+                subtotal += pizza.price() * requested.getQuantity();
+                continue;
             }
             FoodEntity food = foodRepository.findById(requested.getFoodId())
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown food: " + requested.getFoodId()));

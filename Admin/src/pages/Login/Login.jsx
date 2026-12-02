@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
-import brandLogo from '../../assets/brand-logo.png';
+import { useBranding } from '../../hooks/useBranding';
 import { login } from '../../services/authService';
 import { setToken } from '../../services/api';
 import LanguageSwitcher from '../../components/common/LanguageSwitcher';
 
 const Login = ({ onLogin }) => {
   const { t } = useTranslation();
+  const { name, logo } = useBranding();
   const [data, setData] = useState({ email: '', password: '' });
   const [loading, setLoading] = useState(false);
 
@@ -37,8 +38,8 @@ const Login = ({ onLogin }) => {
   return (
     <div className="login-page">
       <section className="login-brand">
-        <img src={brandLogo} alt="FlavorHaus" />
-        <h1>{t('login.brandTitle')}</h1>
+        <img src={logo} alt={name} />
+        <h1>{t('login.brandTitle', { name })}</h1>
         <p>{t('login.brandText')}</p>
       </section>
 
@@ -48,7 +49,7 @@ const Login = ({ onLogin }) => {
         </div>
         <div className="login-form-wrap">
           <form className="login-form" onSubmit={onSubmitHandler}>
-            <img src={brandLogo} alt="FlavorHaus" className="login-mobile-logo" />
+            <img src={logo} alt={name} className="login-mobile-logo" />
             <h2>{t('login.title')}</h2>
             <p className="lead-text">{t('login.subtitle')}</p>
 

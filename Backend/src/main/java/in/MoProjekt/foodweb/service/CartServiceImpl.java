@@ -17,9 +17,14 @@ import lombok.AllArgsConstructor;
 public class CartServiceImpl implements CartService {
     private final CartRepository cartRepository;
     private final UserService userService;
+    private final PizzaBuilderService pizzaBuilderService;
 
     @Override
     public CartResponse addToCart(CartRequest request){
+        // Selbst belegte Pizza vor dem Speichern prüfen (ungültig -> 400)
+        if (pizzaBuilderService.isCustom(request.getFoodId())) {
+            pizzaBuilderService.resolve(request.getFoodId());
+        }
         String loggedInUserId = userService.findByUserId();
         Optional<CartEntity> cartOptional = cartRepository.findByUserId(loggedInUserId);
         CartEntity cart = cartOptional.orElseGet(() -> 

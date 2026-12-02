@@ -1,0 +1,163 @@
+Bildquellen der Pizza-Belag-Freisteller (toppings/*.png)
+=======================================================
+
+Alle Dateien sind bearbeitete Ausschnitte (Freistellung: Ausschnitt, Maske,
+Hintergrund entfernt, teils Entzerrung der Perspektive auf Draufsicht,
+Farb-/Helligkeitskorrektur, auf 400x400 px skaliert). Die Originale stammen
+ausschliesslich aus Quellen, deren Lizenz kommerzielle Nutzung ohne
+Einzelgenehmigung erlaubt.
+
+Lizenzhinweise allgemein
+------------------------
+- Pixabay Content License (https://pixabay.com/service/license-summary/):
+  kommerzielle Nutzung erlaubt, keine Namensnennung noetig. Nicht erlaubt:
+  die Bilder unveraendert/eigenstaendig ("standalone") zu verkaufen oder zu
+  verbreiten. Als Bestandteil einer Website ist das unproblematisch.
+- CC0 / Public Domain: keinerlei Bedingungen.
+- CC BY / CC BY-SA (Wikimedia Commons): Namensnennung PFLICHT (Urheber,
+  Lizenz, Link zur Quelle, Hinweis "bearbeitet"). Bei CC BY-SA muessen die
+  bearbeiteten PNG-Dateien selbst wieder unter derselben Lizenz (CC BY-SA)
+  stehen; das betrifft nur diese Bilddateien, nicht den Code/die Website.
+  -> Die Namensnennungen unten z. B. im Impressum oder auf einer
+     "Bildnachweise"-Seite der ausgelieferten Website auffuehren.
+
+
+salami.png
+  Motiv:    eine Salamischeibe (vordere Scheibe ausgeschnitten, schraege
+            Aufnahme per Entzerrung in Draufsicht gebracht)
+  Quelle:   https://commons.wikimedia.org/wiki/File:Salami_aka.jpg
+  Urheber:  André Karwath aka Aka
+  Lizenz:   CC BY-SA 2.5 (https://creativecommons.org/licenses/by-sa/2.5/)
+  Namensnennung erforderlich: JA
+
+schinken.png
+  Motiv:    Stueck Kochschinken (aus einer Schinkenscheibe ausgeschnitten)
+  Quelle:   https://www.rawpixel.com/image/6024500/photo-image-public-domain-food-free
+            (gefunden ueber Openverse; Datei "sandwich tomato greens")
+  Urheber:  rawpixel (ohne Namensangabe)
+  Lizenz:   CC0 1.0 / Public Domain
+  Namensnennung erforderlich: NEIN
+
+champignons.png
+  Motiv:    eine Champignonscheibe (Querschnitt)
+  Quelle:   https://pixabay.com/photos/mushroom-champignon-white-close-up-216731/
+  Urheber:  PublicDomainPictures (Pixabay)
+  Lizenz:   Pixabay Content License
+  Namensnennung erforderlich: NEIN
+  Hinweis:  Oberkante leicht begradigt (im Original von Petersilie verdeckt);
+            Quelle nur 1280 px gross, daher geringe Detailaufloesung.
+
+oliven.png
+  Motiv:    ein schwarzer Olivenring (Oberseite, entzerrt)
+  Quelle:   https://pixabay.com/photos/vegetable-slices-food-716219/
+  Urheber:  tawilbouchra (Pixabay)
+  Lizenz:   Pixabay Content License
+  Namensnennung erforderlich: NEIN
+  Hinweis:  Quelle nur ca. 60 px pro Olivenring -> leicht weich; fuer die
+            Darstellung als kleines Stueck (40-80 px) ausreichend.
+
+paprika.png
+  Motiv:    gruener Paprikaring (Querschnitt; Kerngehaeuse entfernt).
+            ERSATZ: statt eines Paprika-STREIFENS ein Paprika-RING, da kein
+            brauchbarer freier Streifen in Draufsicht gefunden wurde.
+  Quelle:   https://pixabay.com/photos/capsicum-bell-pepper-green-sliced-2794125/
+  Urheber:  SandeepHanda (Pixabay)
+  Lizenz:   Pixabay Content License
+  Namensnennung erforderlich: NEIN
+
+zwiebeln.png
+  Motiv:    roter Zwiebelring (aeusserer Ring einer Zwiebelscheibe, entzerrt)
+  Quelle:   https://commons.wikimedia.org/wiki/File:Red_onion_rings.jpg
+  Urheber:  Sebastian Wallroth
+  Lizenz:   Public Domain (gemeinfrei)
+  Namensnennung erforderlich: NEIN (freiwillig empfohlen)
+
+mais.png
+  Motiv:    ein Maiskorn (gegartes Korn; blauer Farbstich der Schuessel
+            per Gelb-Einfaerbung neutralisiert)
+  Quelle:   https://commons.wikimedia.org/wiki/File:Corn_Kernel.jpg
+  Urheber:  Gaurav Dhwaj Khadka
+  Lizenz:   CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+  Namensnennung erforderlich: JA
+
+tomaten.png
+  Motiv:    eine Tomatenscheibe
+  Quelle:   https://commons.wikimedia.org/wiki/File:Tomato-cut_horizontal.png
+            (selbst abgeleitet von File:Tomatoes_plain_and_sliced.jpg)
+  Urheber:  User:FoeNyx (Wikimedia Commons)
+  Lizenz:   CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
+  Namensnennung erforderlich: JA
+
+peperoni.png
+  Motiv:    roter Peperoni-/Paprikaring (laut Tags "Hot Peppers", Sorte nicht
+            eindeutig - kann auch roter Spitzpaprika sein)
+  Quelle:   https://pixabay.com/photos/paprika-hot-peppers-red-fruity-hot-424783/
+  Urheber:  jhusemannde (Pixabay)
+  Lizenz:   Pixabay Content License
+  Namensnennung erforderlich: NEIN
+
+ananas.png
+  Motiv:    ein Ananasstueck (Dosenananas, Del Monte Chunks)
+  Quelle:   https://commons.wikimedia.org/wiki/File:1611Del_Monte_Pineapple_Chunks_06.jpg
+  Urheber:  Judgefloro
+  Lizenz:   CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+  Namensnennung erforderlich: NEIN
+  Hinweis:  Auf dem Stueck ist keine Marke/Schrift sichtbar.
+
+thunfisch.png
+  Motiv:    Thunfisch-Stueck (aus Dosenthunfisch ausgeschnitten)
+  Quelle:   https://commons.wikimedia.org/wiki/File:Thunfisch_(in_geöffneter_Dose)_2.jpg
+  Urheber:  IgorCalzone1
+  Lizenz:   CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+  Namensnennung erforderlich: JA
+
+extra-kaese.png
+  Motiv:    frischer Mozzarella (Kugel, von oben/schraeg)
+  Quelle:   https://commons.wikimedia.org/wiki/File:Mozzarella_2.jpg
+  Urheber:  U9POI57
+  Lizenz:   CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+  Namensnennung erforderlich: JA
+
+sucuk.png
+  Motiv:    eine Sucuk-Scheibe (gebraten, aus "Sucuk mit Ei"; entzerrt).
+            Echte Sucuk, kein Ersatz.
+  Quelle:   https://commons.wikimedia.org/wiki/File:Turkish_sucuk_and_eggs.jpg
+  Urheber:  E4024
+  Lizenz:   CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+  Namensnennung erforderlich: JA
+  Hinweis:  Handyfoto, eher weich/unscharf.
+
+jalapenos.png
+  Motiv:    ein gruener Jalapeño-Ring (Draufsicht)
+  Quelle:   https://pixabay.com/photos/jalapeno-pepper-green-hot-spicy-5435170/
+  Urheber:  Zemiya_Negra (Pixabay)
+  Lizenz:   Pixabay Content License
+  Namensnennung erforderlich: NEIN
+
+rucola.png
+  Motiv:    Rucolablatt (oberer Blattteil; ausgeschnitten aus einem
+            Rucola-Haufen - die typischen seitlichen Blattlappen fehlen,
+            wirkt daher eher wie ein generisches Blatt)
+  Quelle:   https://pixabay.com/photos/rocket-plants-salad-fresh-green-545381/
+  Urheber:  ChrRei1985 (Pixabay)
+  Lizenz:   Pixabay Content License
+  Namensnennung erforderlich: NEIN
+
+basilikum.png
+  Motiv:    ein Basilikumblatt (Freisteller auf Weiss)
+  Quelle:   https://pixabay.com/photos/basilicum-ocimum-basilicum-big-leaf-4933739/
+  Urheber:  McDrok_the_RhythmDoc (Pixabay)
+  Lizenz:   Pixabay Content License
+  Namensnennung erforderlich: NEIN
+
+
+Vorschlag Bildnachweis-Text (fuer alle Pflicht-Namensnennungen)
+--------------------------------------------------------------
+Belag-Fotos (bearbeitet/freigestellt) von Wikimedia Commons:
+"Salami aka" von André Karwath (CC BY-SA 2.5); "Tomato-cut horizontal" von
+FoeNyx (CC BY-SA 3.0); "Corn Kernel" von Gaurav Dhwaj Khadka (CC BY-SA 4.0);
+"Thunfisch (in geöffneter Dose) 2" von IgorCalzone1 (CC BY-SA 4.0);
+"Mozzarella 2" von U9POI57 (CC BY-SA 4.0); "Turkish sucuk and eggs" von E4024
+(CC BY-SA 4.0). Die bearbeiteten Versionen stehen unter derselben Lizenz.
+Weitere Fotos: Pixabay (Pixabay Content License), rawpixel (CC0),
+Sebastian Wallroth (gemeinfrei), Judgefloro (CC0).

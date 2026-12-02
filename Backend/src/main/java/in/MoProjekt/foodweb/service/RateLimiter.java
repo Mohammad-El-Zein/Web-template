@@ -7,7 +7,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-// Einfaches Limit pro Stunde (im Speicher), damit niemand die OpenAI-Kosten in die Höhe treibt
+// Einfaches Limit pro Stunde (im Speicher), damit niemand die KI-Kosten in die Höhe treibt
 @Component
 public class RateLimiter {
 

@@ -82,3 +82,94 @@ html[lang="ar"] .fx-chip {
     overflow: visible;
   }
 }
+
+/* Einstieg Pizza-Baukasten */
+.fx-builder-teaser {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px 18px;
+  margin-bottom: var(--s-6);
+  padding: 16px 18px;
+  border-radius: var(--fx-radius);
+  background: #1a1a1a;
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fx-builder-teaser:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.6);
+}
+
+.fx-builder-teaser-art {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f3c97a 0 52%, #d99a4e 53% 66%, #b9773a 67%);
+}
+
+.fx-builder-teaser-art svg {
+  position: absolute;
+  width: 24px;
+}
+
+.fx-builder-teaser-art svg:nth-child(1) { top: 10px; left: 12px; }
+.fx-builder-teaser-art svg:nth-child(2) { top: 28px; left: 30px; }
+.fx-builder-teaser-art svg:nth-child(3) { top: 12px; left: 32px; width: 18px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fx-builder-teaser:hover .fx-builder-teaser-art {
+    animation: fx-teaser-spin 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+@keyframes fx-teaser-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.fx-builder-teaser-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fx-builder-teaser-text strong {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.fx-builder-teaser-text small {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.92rem;
+}
+
+.fx-builder-teaser-cta {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+}
+
+@media (min-width: 700px) {
+  .fx-builder-teaser {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding: 18px 22px;
+  }
+
+  .fx-builder-teaser-cta {
+    grid-column: auto;
+  }
+}

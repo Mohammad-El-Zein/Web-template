@@ -1,0 +1,3870 @@
+[
+  {
+    "slug": "pizzas",
+    "name": {
+      "de": "Pizzen",
+      "en": "Pizzas",
+      "ar": "بيتزا"
+    },
+    "sortOrder": 0,
+    "items": [
+      {
+        "name": {
+          "de": "Pizza Sucuk 1",
+          "en": "Pizza Sucuk 1",
+          "ar": "بيتزا سجق 1"
+        },
+        "description": {
+          "de": "mit Knoblauchwurst aus einer Fleischsorte deiner Wahl, Knoblauch und Gewürzen",
+          "en": "with garlic sausage made from the meat of your choice, garlic and spices",
+          "ar": "مع نقانق الثوم المصنوعة من اللحم الذي تختاره، والثوم والتوابل"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c536e7d51afe405de3360"
+      },
+      {
+        "name": {
+          "de": "Pizza Margherita",
+          "en": "Pizza Margherita",
+          "ar": "بيتزا مارغريتا"
+        },
+        "description": {
+          "de": "mit Oregano",
+          "en": "with oregano",
+          "ar": "مع أوريغانو"
+        },
+        "price": 5.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c53817d51afe405de338f"
+      },
+      {
+        "name": {
+          "de": "Pizza Sucuk 2",
+          "en": "Pizza Sucuk 2",
+          "ar": "بيتزا سجق 2"
+        },
+        "description": {
+          "de": "mit Zwiebeln, Peperoni und Knoblauchwurst aus einer Fleischsorte deiner Wahl",
+          "en": "with onions, peppers and garlic sausage made from the meat of your choice",
+          "ar": "مع البصل والفلفل الحار ونقانق الثوم المصنوعة من اللحم الذي تختاره"
+        },
+        "price": 7.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0dad8390937b9675caf8fc"
+      },
+      {
+        "name": {
+          "de": "Pizza Sucuk 3",
+          "en": "Pizza Sucuk 3",
+          "ar": "بيتزا سجق 3"
+        },
+        "description": {
+          "de": "mit Weichkäse, Spinat und Knoblauchwurst aus einer Fleischsorte deiner Wahl",
+          "en": "with soft cheese, spinach and garlic sausage made from the meat of your choice",
+          "ar": "مع جبن طري وسبانخ ونقانق الثوم المصنوعة من اللحم الذي تختاره"
+        },
+        "price": 7.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a843a43050d79352980abd9"
+      },
+      {
+        "name": {
+          "de": "Pizza Döner 1",
+          "en": "Pizza Döner 1",
+          "ar": "بيتزا دونر 1"
+        },
+        "description": {
+          "de": "mit Dönerfleisch vom Hänchendrehspieß",
+          "en": "with chicken doner meat from the rotisserie",
+          "ar": "مع لحم الدونر من سيخ الدجاج الدوار"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d6a388cbf13ed0c0fc31a"
+      },
+      {
+        "name": {
+          "de": "Pizza Döner 2",
+          "en": "Pizza Döner 2",
+          "ar": "بيتزا دونر 2"
+        },
+        "description": {
+          "de": "mit Zwiebeln und Dönerfleisch vom Hänchendrehspieß",
+          "en": "with onions and chicken doner meat from the rotisserie",
+          "ar": "مع البصل ولحم الدونر من سيخ الدجاج الدوار"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d6a2790937b9675cabfad"
+      },
+      {
+        "name": {
+          "de": "Pizza Döner 3",
+          "en": "Pizza Döner 3",
+          "ar": "بيتزا دونر 3"
+        },
+        "description": {
+          "de": "mit Paprika und Dönerfleisch vom Hänchendrehspieß",
+          "en": "with peppers and chicken doner meat from the rotisserie",
+          "ar": "مع الفلفل ولحم الدونر من سيخ الدجاج الدوار"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0dad9d90937b9675caf905"
+      },
+      {
+        "name": {
+          "de": "Pizza Salami",
+          "en": "Pizza Salami",
+          "ar": "بيتزا سلامي"
+        },
+        "description": {
+          "de": "mit Rindersalami und Zwiebeln",
+          "en": "with beef salami and onions",
+          "ar": "مع سلامي البقر والبصل"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c53e090937b9675ca56c2"
+      },
+      {
+        "name": {
+          "de": "Pizza Cipola",
+          "en": "Pizza Cipola",
+          "ar": "بيتزا تشيبولا"
+        },
+        "description": {
+          "de": "mit Zwiebeln",
+          "en": "with onions",
+          "ar": "مع البصل"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c54157d51afe405de34f2"
+      },
+      {
+        "name": {
+          "de": "Pizza Napoli",
+          "en": "Pizza Napoli",
+          "ar": "بيتزا نابولي"
+        },
+        "description": {
+          "de": "mit Sardellen, Oliven und Krabben",
+          "en": "with anchovies, olives and shrimp",
+          "ar": "مع أنشوجة وزيتون وجمبري"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c54417d51afe405de3501"
+      },
+      {
+        "name": {
+          "de": "Pizza Funghi",
+          "en": "Pizza Funghi",
+          "ar": "بيتزا فونجي"
+        },
+        "description": {
+          "de": "mit Champignons",
+          "en": "with mushrooms",
+          "ar": "مع الفطر"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c54507d51afe405de3504"
+      },
+      {
+        "name": {
+          "de": "Pizza Gusto",
+          "en": "Pizza Gusto",
+          "ar": "بيتزا غوستو"
+        },
+        "description": {
+          "de": "mit Truthahnschinken, Rindersalami und Champignons",
+          "en": "with turkey ham, beef salami and mushrooms",
+          "ar": "مع لحم الديك الرومي المدخن وسلامي البقر والفطر"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0dadb58cbf13ed0c1006c8"
+      },
+      {
+        "name": {
+          "de": "Pizza Artischocken",
+          "en": "Pizza Artischocken",
+          "ar": "بيتزا أرتيشوك"
+        },
+        "description": {
+          "de": "mit Artischocken",
+          "en": "with artichokes",
+          "ar": "مع الخرشوف"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d6e378cbf13ed0c0fc84d"
+      },
+      {
+        "name": {
+          "de": "Pizza Prosciutto",
+          "en": "Pizza Prosciutto",
+          "ar": "بيتزا بروشوتو"
+        },
+        "description": {
+          "de": "mit Truthahnschinken",
+          "en": "with turkey ham",
+          "ar": "مع لحم الديك الرومي المدخن"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d6ea565ce8a5df4924f52"
+      },
+      {
+        "name": {
+          "de": "Pizza Capricciosa",
+          "en": "Pizza Capricciosa",
+          "ar": "بيتزا كابريتشيوزا"
+        },
+        "description": {
+          "de": "mit Truthahnschinken und Champignons",
+          "en": "with turkey ham and mushrooms",
+          "ar": "مع لحم الديك الرومي المدخن والفطر"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d6e7465ce8a5df4924f4d"
+      },
+      {
+        "name": {
+          "de": "Pizza Tonno",
+          "en": "Pizza Tonno",
+          "ar": "بيتزا تونو"
+        },
+        "description": {
+          "de": "mit Thunfisch",
+          "en": "with tuna",
+          "ar": "مع التونة"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c61dd90937b9675ca63c2"
+      },
+      {
+        "name": {
+          "de": "Pizza Tonno Cipolla",
+          "en": "Pizza Tonno Cipolla",
+          "ar": "بيتزا تونو تشيبولا"
+        },
+        "description": {
+          "de": "mit Thunfisch und Zwiebeln",
+          "en": "with tuna and onions",
+          "ar": "مع التونة والبصل"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c61f390937b9675ca63cd"
+      },
+      {
+        "name": {
+          "de": "Pizza Hawaii Spezial",
+          "en": "Pizza Hawaii Spezial",
+          "ar": "بيتزا هاواي سبيشال"
+        },
+        "description": {
+          "de": "mit Truthahnschinken, Ananas und Rindersalami",
+          "en": "with turkey ham, pineapple and beef salami",
+          "ar": "مع لحم الديك الرومي المدخن والأناناس وسلامي البقر"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0da4d790937b9675caf63f"
+      },
+      {
+        "name": {
+          "de": "Pizza Hawaii",
+          "en": "Pizza Hawaii",
+          "ar": "بيتزا هاواي"
+        },
+        "description": {
+          "de": "mit Truthahnschinken und Ananas",
+          "en": "with turkey ham and pineapple",
+          "ar": "مع لحم الديك الرومي المدخن والأناناس"
+        },
+        "price": 6.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c620990937b9675ca63d4"
+      },
+      {
+        "name": {
+          "de": "Pizza Diavolo",
+          "en": "Pizza Diavolo",
+          "ar": "بيتزا دياڤولو"
+        },
+        "description": {
+          "de": "mit Truthahnschinken, Rindersalami, Paprika, Peperoni und Champignons",
+          "en": "with turkey ham, beef salami, peppers, chili peppers and mushrooms",
+          "ar": "مع لحم الديك الرومي المدخن وسلامي البقر والفلفل الحار والفطر"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c621f90937b9675ca63db"
+      },
+      {
+        "name": {
+          "de": "Pizza Del Mare",
+          "en": "Pizza Del Mare",
+          "ar": "بيتزا ديل ماري"
+        },
+        "description": {
+          "de": "mit Thunfisch und Krabben",
+          "en": "with tuna and shrimp",
+          "ar": "مع التونة والجمبري"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8441571f9897ba93f07c3d"
+      },
+      {
+        "name": {
+          "de": "Pizza Spinaci",
+          "en": "Pizza Spinaci",
+          "ar": "بيتزا سبيناتشي"
+        },
+        "description": {
+          "de": "mit Spinat und Knoblauch",
+          "en": "with spinach and garlic",
+          "ar": "مع السبانخ والثوم"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c62697d51afe405de406c"
+      },
+      {
+        "name": {
+          "de": "Pizza Brokkoli",
+          "en": "Pizza Brokkoli",
+          "ar": "بيتزا بروكولي"
+        },
+        "description": {
+          "de": "mit Brokkoli und Knoblauch",
+          "en": "with broccoli and garlic",
+          "ar": "مع البروكلي والثوم"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c62877d51afe405de407a"
+      },
+      {
+        "name": {
+          "de": "Pizza Pescatora",
+          "en": "Pizza Pescatora",
+          "ar": "بيتزا بيسكاتورا"
+        },
+        "description": {
+          "de": "mit Krabben und Knoblauch",
+          "en": "with shrimp and garlic",
+          "ar": "مع الجمبري والثوم"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0da5208cbf13ed0c100398"
+      },
+      {
+        "name": {
+          "de": "Pizza Gorgonzola",
+          "en": "Pizza Gorgonzola",
+          "ar": "بيتزا جورجونزولا"
+        },
+        "description": {
+          "de": "mit Gorgonzola und Truthahnschinken",
+          "en": "with gorgonzola and turkey ham",
+          "ar": "مع جبن الجورجونزولا ولحم الديك الرومي المدخن"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c629c90937b9675ca6402"
+      },
+      {
+        "name": {
+          "de": "Pizza Michele",
+          "en": "Pizza Michele",
+          "ar": "بيتزا ميشيلي"
+        },
+        "description": {
+          "de": "mit Mozzarella, frischen Tomaten und Basilikum",
+          "en": "with mozzarella, fresh tomatoes and basil",
+          "ar": "مع موزاريلا وطماطم طازجة وريحان"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0da54c65ce8a5df4927ea4"
+      },
+      {
+        "name": {
+          "de": "Pizza Paprika",
+          "en": "Pizza Paprika",
+          "ar": "بيتزا بابريكا"
+        },
+        "description": {
+          "de": "mit frischer Paprika",
+          "en": "with fresh bell pepper",
+          "ar": "مع فلفل حلو طازج"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c62b290937b9675ca640b"
+      },
+      {
+        "name": {
+          "de": "Pizza Italia",
+          "en": "Pizza Italia",
+          "ar": "بيتزا إيطاليا"
+        },
+        "description": {
+          "de": "mit Spinat, Spargel und Paprika",
+          "en": "with spinach, asparagus and bell pepper",
+          "ar": "مع سبانخ وهليون وفلفل حلو"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c62c565ce8a5df491f5e5"
+      },
+      {
+        "name": {
+          "de": "Pizza Oliven",
+          "en": "Pizza Oliven",
+          "ar": "بيتزا زيتون"
+        },
+        "description": {
+          "de": "mit Oliven",
+          "en": "with olives",
+          "ar": "مع زيتون"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c62e265ce8a5df491f5f2"
+      },
+      {
+        "name": {
+          "de": "Pizza BVB",
+          "en": "Pizza BVB",
+          "ar": "بيتزا BVB"
+        },
+        "description": {
+          "de": "mit Rindersalami, Truthahnschinken, Pilzen, Thunfisch und Krabben",
+          "en": "with beef salami, turkey ham, mushrooms, tuna and shrimp",
+          "ar": "مع سلامي لحم بقري ولحم ديك رومي مدخن وفطر وتونة وجمبري"
+        },
+        "price": 7.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0da56465ce8a5df4927eab"
+      },
+      {
+        "name": {
+          "de": "Pizza Alf",
+          "en": "Pizza Alf",
+          "ar": "بيتزا ألف"
+        },
+        "description": {
+          "de": "mit Brokkoli und Paprika",
+          "en": "with broccoli and bell pepper",
+          "ar": "مع بروكلي وفلفل حلو"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0da58b90937b9675caf670"
+      },
+      {
+        "name": {
+          "de": "Pizza Mais",
+          "en": "Pizza Mais",
+          "ar": "بيتزا ذرة"
+        },
+        "description": {
+          "de": "mit Mais",
+          "en": "with corn",
+          "ar": "مع ذرة"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d6f3990937b9675cac6a4"
+      },
+      {
+        "name": {
+          "de": "Pizza Vegetariana",
+          "en": "Pizza Vegetariana",
+          "ar": "بيتزا نباتية"
+        },
+        "description": {
+          "de": "mit Brokkoli, Paprika, Spargel, Pilzen, Spinat und Knoblauch",
+          "en": "with broccoli, bell pepper, asparagus, mushrooms, spinach and garlic",
+          "ar": "مع بروكلي وفلفل حلو وهليون وفطر وسبانخ وثوم"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d6fb465ce8a5df4924f93"
+      },
+      {
+        "name": {
+          "de": "Pizza Enzo",
+          "en": "Pizza Enzo",
+          "ar": "بيتزا إنزو"
+        },
+        "description": {
+          "de": "mit Rindersalami, Paprika, Thunfisch und Pilzen",
+          "en": "with beef salami, bell pepper, tuna and mushrooms",
+          "ar": "مع سلامي لحم بقري وفلفل حلو وتونة وفطر"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0da5a390937b9675caf678"
+      },
+      {
+        "name": {
+          "de": "Pizza Meeresfrüchte",
+          "en": "Seafood Pizza",
+          "ar": "بيتزا المأكولات البحرية"
+        },
+        "description": {
+          "de": "mit Meeresfrüchten, Krabben, Muscheln und Knoblauch",
+          "en": "with seafood, shrimp, mussels and garlic",
+          "ar": "مع مأكولات بحرية وجمبري ومحار وثوم"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d6f5190937b9675cac6b5"
+      },
+      {
+        "name": {
+          "de": "Pizza Roma",
+          "en": "Pizza Roma",
+          "ar": "بيتزا روما"
+        },
+        "description": {
+          "de": "mit Rindersalami, Truthahnschinken und Paprika",
+          "en": "with beef salami, turkey ham and bell pepper",
+          "ar": "مع سلامي لحم بقري ولحم ديك رومي مدخن وفلفل حلو"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8441811f9897ba93f07c50"
+      },
+      {
+        "name": {
+          "de": "Pizza Carciofi",
+          "en": "Pizza Carciofi",
+          "ar": "بيتزا كارتشيوفي"
+        },
+        "description": {
+          "de": "mit Artischocken, Pilzen und Paprika",
+          "en": "with artichokes, mushrooms and bell pepper",
+          "ar": "مع خرشوف وفطر وفلفل حلو"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8441941f9897ba93f07c55"
+      },
+      {
+        "name": {
+          "de": "Pizza Mussi",
+          "en": "Pizza Mussi",
+          "ar": "بيتزا موسي"
+        },
+        "description": {
+          "de": "mit Spinat, Krabben und Knoblauch",
+          "en": "with spinach, shrimp and garlic",
+          "ar": "مع سبانخ وجمبري وثوم"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8441c29a4533e660e0ae50"
+      },
+      {
+        "name": {
+          "de": "Pizza Milano",
+          "en": "Pizza Milano",
+          "ar": "بيتزا ميلانو"
+        },
+        "description": {
+          "de": "mit frischen Pilzen und Rindersalami",
+          "en": "with fresh mushrooms and beef salami",
+          "ar": "مع فطر طازج وسلامي لحم بقري"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c64db90937b9675ca657d"
+      },
+      {
+        "name": {
+          "de": "Pizza Delphin",
+          "en": "Pizza Delphin",
+          "ar": "بيتزا دلفين"
+        },
+        "description": {
+          "de": "mit Thunfisch, Spargel, Artischocken und Paprika",
+          "en": "with tuna, asparagus, artichokes and bell pepper",
+          "ar": "مع تونة وهليون وخرشوف وفلفل حلو"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8441e69a4533e660e0ae59"
+      },
+      {
+        "name": {
+          "de": "Pizza Rucola 1",
+          "en": "Pizza Rucola 1",
+          "ar": "بيتزا جرجير 1"
+        },
+        "description": {
+          "de": "mit Truthahnschinken, Rindersalami und Rucola",
+          "en": "with turkey ham, beef salami and rocket",
+          "ar": "مع لحم ديك رومي مدخن وسلامي لحم بقري وجرجير"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d6fff65ce8a5df4924fa4"
+      },
+      {
+        "name": {
+          "de": "Pizza Rucola 2",
+          "en": "Pizza Rucola 2",
+          "ar": "بيتزا جرجير 2"
+        },
+        "description": {
+          "de": "mit frischen Tomaten, Oliven, Parmesan und Rucola",
+          "en": "with fresh tomatoes, olives, parmesan and rocket",
+          "ar": "مع طماطم طازجة وزيتون وبارميزان وجرجير"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d6ff265ce8a5df4924fa2"
+      },
+      {
+        "name": {
+          "de": "Pizza Toni",
+          "en": "Pizza Toni",
+          "ar": "بيتزا توني"
+        },
+        "description": {
+          "de": "mit Truthahnschinken und Rucola",
+          "en": "with turkey ham and rocket",
+          "ar": "مع لحم ديك رومي مدخن وجرجير"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0dae278cbf13ed0c1006fd"
+      },
+      {
+        "name": {
+          "de": "Pizza Mista",
+          "en": "Pizza Mista",
+          "ar": "بيتزا ميستا"
+        },
+        "description": {
+          "de": "mit Spinat, Spiegelei und Knoblauch",
+          "en": "with spinach, fried egg and garlic",
+          "ar": "مع سبانخ وبيضة مقلية وثوم"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0da5e98cbf13ed0c1003e9"
+      },
+      {
+        "name": {
+          "de": "Pizza Orient",
+          "en": "Pizza Orient",
+          "ar": "بيتزا أورينت"
+        },
+        "description": {
+          "de": "mit Spinat, Spargel, Krabben und Knoblauch",
+          "en": "with spinach, asparagus, shrimp and garlic",
+          "ar": "مع سبانخ وهليون وجمبري وثوم"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a84423f1f9897ba93f07c95"
+      },
+      {
+        "name": {
+          "de": "Pizza Spezial",
+          "en": "Pizza Spezial",
+          "ar": "بيتزا سبيشال"
+        },
+        "description": {
+          "de": "mit Rindersalami, Truthahnschinken, Paprika und Zwiebeln",
+          "en": "with beef salami, turkey ham, bell pepper and onions",
+          "ar": "مع سلامي لحم بقري ولحم ديك رومي مدخن وفلفل حلو وبصل"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8442521f9897ba93f07c9a"
+      },
+      {
+        "name": {
+          "de": "Pizza Carbonara",
+          "en": "Pizza Carbonara",
+          "ar": "بيتزا كاربونارا"
+        },
+        "description": {
+          "de": "mit frischen Pilzen und Rindersalami",
+          "en": "with fresh mushrooms and beef salami",
+          "ar": "مع فطر طازج وسلامي لحم بقري"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d703965ce8a5df4924fb3"
+      },
+      {
+        "name": {
+          "de": "Pizza Spinat 1",
+          "en": "Pizza Spinat 1",
+          "ar": "بيتزا سبانخ 1"
+        },
+        "description": {
+          "de": "mit Weichkäse und Spinat",
+          "en": "with soft cheese and spinach",
+          "ar": "مع جبن طري وسبانخ"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d705465ce8a5df4924fbe"
+      },
+      {
+        "name": {
+          "de": "Pizza Spinat 2",
+          "en": "Pizza Spinat 2",
+          "ar": "بيتزا سبانخ 2"
+        },
+        "description": {
+          "de": "mit Gorgonzola und Spinat",
+          "en": "with gorgonzola and spinach",
+          "ar": "مع جورغونزولا وسبانخ"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d707890937b9675cac713"
+      },
+      {
+        "name": {
+          "de": "Pizza Putendrehspieß 1",
+          "en": "Pizza Turkey Doner 1",
+          "ar": "بيتزا دونر ديك رومي 1"
+        },
+        "description": {
+          "de": "mit frischen Tomaten und Hänchendrehspieß",
+          "en": "with fresh tomatoes and chicken doner",
+          "ar": "مع طماطم طازجة ودونر دجاج"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8442689a4533e660e0ae6f"
+      },
+      {
+        "name": {
+          "de": "Pizza Putendrehspieß 2",
+          "en": "Pizza Turkey Doner Spit 2",
+          "ar": "بيتزا ديك رومي دونر 2"
+        },
+        "description": {
+          "de": "mit Weichkäse und Hänchendrehspieß",
+          "en": "with soft cheese and chicken doner spit",
+          "ar": "مع جبن طري ودجاج دونر"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8442749a4533e660e0ae71"
+      },
+      {
+        "name": {
+          "de": "Pizza Brokkoli Veggie",
+          "en": "Pizza Broccoli Veggie",
+          "ar": "بيتزا بروكلي نباتية"
+        },
+        "description": {
+          "de": "mit Brokkoli, Champignons und Mais",
+          "en": "with broccoli, mushrooms and corn",
+          "ar": "مع بروكلي وفطر وذرة"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0da61e8cbf13ed0c1003f9"
+      },
+      {
+        "name": {
+          "de": "Pizza Paprika Veggie",
+          "en": "Pizza Paprika Veggie",
+          "ar": "بيتزا فلفل حلو نباتية"
+        },
+        "description": {
+          "de": "mit Paprika, Artischocken und Champignons",
+          "en": "with paprika, artichokes and mushrooms",
+          "ar": "مع فلفل حلو وخرشوف وفطر"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0dae4590937b9675caf930"
+      },
+      {
+        "name": {
+          "de": "Pizza Oliven Veggie",
+          "en": "Pizza Olive Veggie",
+          "ar": "بيتزا زيتون نباتية"
+        },
+        "description": {
+          "de": "mit Brokkoli, Oliven, Paprika und Champignons",
+          "en": "with broccoli, olives, paprika and mushrooms",
+          "ar": "مع بروكلي وزيتون وفلفل حلو وفطر"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d70d48cbf13ed0c0fca98"
+      }
+    ]
+  },
+  {
+    "slug": "xxl-pizzas",
+    "name": {
+      "de": "XXL-Pizzen",
+      "en": "XXL Pizzas",
+      "ar": "بيتزا XXL"
+    },
+    "sortOrder": 1,
+    "items": [
+      {
+        "name": {
+          "de": "XXL Pizza Sucuk 1",
+          "en": "XXL Pizza Sucuk 1",
+          "ar": "بيتزا XXL سوجوق 1"
+        },
+        "description": {
+          "de": "mit Knoblauchwurst aus einer Fleischsorte deiner Wahl, Knoblauch und Gewürzen",
+          "en": "with garlic sausage made from a meat of your choice, garlic and spices",
+          "ar": "مع نقانق الثوم من نوع اللحم الذي تختاره، وثوم وتوابل"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c53887d51afe405de33b5"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Margherita",
+          "en": "XXL Pizza Margherita",
+          "ar": "بيتزا XXL مارغريتا"
+        },
+        "description": {
+          "de": "mit Oregano",
+          "en": "with oregano",
+          "ar": "مع أوريغانو"
+        },
+        "price": 19,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c538c7d51afe405de33dd"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Sucuk 2",
+          "en": "XXL Pizza Sucuk 2",
+          "ar": "بيتزا XXL سوجوق 2"
+        },
+        "description": {
+          "de": "mit Zwiebeln, Peperoni und Knoblauchwurst aus einer Fleischsorte deiner Wahl",
+          "en": "with onions, peppers and garlic sausage made from a meat of your choice",
+          "ar": "مع بصل، وفلفل حار، ونقانق الثوم من نوع اللحم الذي تختاره"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8442ae9a4533e660e0ae79"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Sucuk 3",
+          "en": "XXL Pizza Sucuk 3",
+          "ar": "بيتزا XXL سوجوق 3"
+        },
+        "description": {
+          "de": "mit Weichkäse, Spinat und Knoblauchwurst aus einer Fleischsorte deiner Wahl",
+          "en": "with soft cheese, spinach and garlic sausage made from a meat of your choice",
+          "ar": "مع جبنة طرية، وسبانخ، ونقانق الثوم من نوع اللحم الذي تختاره"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8442d01f9897ba93f07cbb"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Döner 1",
+          "en": "XXL Pizza Döner 1",
+          "ar": "بيتزا XXL دونر 1"
+        },
+        "description": {
+          "de": "mit Dönerfleisch vom Hänchendrehspieß",
+          "en": "with chicken doner meat from the rotisserie",
+          "ar": "مع لحم دونر دجاج من سيخ الدونر"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d6a418cbf13ed0c0fc31e"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Döner 2",
+          "en": "XXL Pizza Döner 2",
+          "ar": "بيتزا XXL دونر 2"
+        },
+        "description": {
+          "de": "mit Zwiebeln und Dönerfleisch vom Hänchendrehspieß",
+          "en": "with onions and chicken doner meat from the rotisserie",
+          "ar": "مع بصل ولحم دونر دجاج من سيخ الدونر"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d6a468cbf13ed0c0fc31f"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Döner 3",
+          "en": "XXL Pizza Döner 3",
+          "ar": "بيتزا XXL دونر 3"
+        },
+        "description": {
+          "de": "mit Paprika und Dönerfleisch vom Hänchendrehspieß",
+          "en": "with bell peppers and chicken doner meat from the rotisserie",
+          "ar": "مع فلفل ملون ولحم دونر دجاج من سيخ الدونر"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8442fe050d79352980af19"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Salami",
+          "en": "XXL Pizza Salami",
+          "ar": "بيتزا XXL سلامي"
+        },
+        "description": {
+          "de": "mit Rindersalami und Zwiebeln",
+          "en": "with beef salami and onions",
+          "ar": "مع سلامي لحم بقري وبصل"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c621f90937b9675ca63db"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Cipola",
+          "en": "XXL Pizza Cipola",
+          "ar": "بيتزا XXL تشيبولا"
+        },
+        "description": {
+          "de": "mit Zwiebeln",
+          "en": "with onions",
+          "ar": "مع بصل"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c54157d51afe405de34f2"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Napoli",
+          "en": "XXL Pizza Napoli",
+          "ar": "بيتزا XXL نابولي"
+        },
+        "description": {
+          "de": "mit Sardellen, Oliven und Krabben",
+          "en": "with anchovies, olives and shrimp",
+          "ar": "مع أنشوجة، وزيتون، وروبيان"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c54417d51afe405de3501"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Funghi",
+          "en": "XXL Pizza Funghi",
+          "ar": "بيتزا XXL فونجي"
+        },
+        "description": {
+          "de": "mit Champignons",
+          "en": "with mushrooms",
+          "ar": "مع فطر"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c54507d51afe405de3504"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Gusto",
+          "en": "XXL Pizza Gusto",
+          "ar": "بيتزا XXL غوستو"
+        },
+        "description": {
+          "de": "mit Truthahnschinken, Rindersalami und Champignons",
+          "en": "with turkey ham, beef salami and mushrooms",
+          "ar": "مع لحم ديك رومي، وسلامي لحم بقري، وفطر"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8443811f9897ba93f07dd7"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Artischocken",
+          "en": "XXL Pizza Artischocken",
+          "ar": "بيتزا XXL خرشوف"
+        },
+        "description": {
+          "de": "mit Artischocken",
+          "en": "with artichokes",
+          "ar": "مع خرشوف"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d6e4165ce8a5df4924f3e"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Prosciutto",
+          "en": "XXL Pizza Prosciutto",
+          "ar": "بيتزا XXL بروشوتو"
+        },
+        "description": {
+          "de": "mit Truthahnschinken",
+          "en": "with turkey ham",
+          "ar": "مع لحم ديك رومي"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d6eb48cbf13ed0c0fc992"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Capricciosa",
+          "en": "XXL Pizza Capricciosa",
+          "ar": "بيتزا XXL كابريتشوزا"
+        },
+        "description": {
+          "de": "mit Truthahnschinken und Champignons",
+          "en": "with turkey ham and mushrooms",
+          "ar": "مع لحم ديك رومي وفطر"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d6e6965ce8a5df4924f4a"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Tonno",
+          "en": "XXL Pizza Tonno",
+          "ar": "بيتزا XXL تونو"
+        },
+        "description": {
+          "de": "mit Thunfisch",
+          "en": "with tuna",
+          "ar": "مع تونة"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c61f390937b9675ca63cd"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Tonno Cipolla",
+          "en": "XXL Pizza Tonno Cipolla",
+          "ar": "بيتزا XXL تونو تشيبولا"
+        },
+        "description": {
+          "de": "mit Thunfisch und Zwiebeln",
+          "en": "with tuna and onions",
+          "ar": "مع تونة وبصل"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c61dd90937b9675ca63c2"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Hawaii Spezial",
+          "en": "XXL Pizza Hawaii Spezial",
+          "ar": "بيتزا XXL هاواي سبيشال"
+        },
+        "description": {
+          "de": "mit Truthahnschinken, Ananas und Rindersalami",
+          "en": "with turkey ham, pineapple and beef salami",
+          "ar": "مع لحم ديك رومي، وأناناس، وسلامي لحم بقري"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8443931f9897ba93f07dde"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Hawaii",
+          "en": "XXL Pizza Hawaii",
+          "ar": "بيتزا XXL هاواي"
+        },
+        "description": {
+          "de": "mit Truthahnschinken und Ananas",
+          "en": "with turkey ham and pineapple",
+          "ar": "مع لحم ديك رومي وأناناس"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c620990937b9675ca63d4"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Diavolo",
+          "en": "XXL Pizza Diavolo",
+          "ar": "بيتزا XXL ديابولو"
+        },
+        "description": {
+          "de": "mit Truthahnschinken, Rindersalami, Paprika, Peperoni und Champignons",
+          "en": "with turkey ham, beef salami, bell peppers, peppers and mushrooms",
+          "ar": "مع لحم ديك رومي، وسلامي لحم بقري، وفلفل ملون، وفلفل حار، وفطر"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c621f90937b9675ca63db"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Del Mare",
+          "en": "XXL Pizza Del Mare",
+          "ar": "بيتزا XXL دل ماري"
+        },
+        "description": {
+          "de": "mit Thunfisch und Krabben",
+          "en": "with tuna and shrimp",
+          "ar": "مع تونة وروبيان"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8443fe9a4533e660e0b012"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Spinaci",
+          "en": "XXL Pizza Spinaci",
+          "ar": "بيتزا XXL سبيناتشي"
+        },
+        "description": {
+          "de": "mit Spinat und Knoblauch",
+          "en": "with spinach and garlic",
+          "ar": "مع سبانخ وثوم"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c629c90937b9675ca6402"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Brokkoli",
+          "en": "XXL Pizza Brokkoli",
+          "ar": "بيتزا XXL بروكلي"
+        },
+        "description": {
+          "de": "mit Brokkoli und Knoblauch",
+          "en": "with broccoli and garlic",
+          "ar": "مع بروكلي وثوم"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c62877d51afe405de407a"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Pescatora",
+          "en": "XXL Pizza Pescatora",
+          "ar": "بيتزا XXL بيسكاتورا"
+        },
+        "description": {
+          "de": "mit Krabben und Knoblauch",
+          "en": "with shrimp and garlic",
+          "ar": "مع روبيان وثوم"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844438050d79352980af6a"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Gorgonzola",
+          "en": "XXL Pizza Gorgonzola",
+          "ar": "بيتزا XXL جورجونزولا"
+        },
+        "description": {
+          "de": "mit Gorgonzola und Truthahnschinken",
+          "en": "with gorgonzola and turkey ham",
+          "ar": "مع جورجونزولا ولحم ديك رومي"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8444589a4533e660e0b120"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Michele",
+          "en": "XXL Pizza Michele",
+          "ar": "بيتزا XXL ميشيلي"
+        },
+        "description": {
+          "de": "mit Mozzarella, frischen Tomaten und Basilikum",
+          "en": "with mozzarella, fresh tomatoes and basil",
+          "ar": "مع موزاريلا وطماطم طازجة وريحان"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c62c565ce8a5df491f5e5"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Paprika",
+          "en": "XXL Pizza Paprika",
+          "ar": "بيتزا XXL بابريكا"
+        },
+        "description": {
+          "de": "mit frischer Paprika",
+          "en": "with fresh bell pepper",
+          "ar": "مع فلفل حلو طازج"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8444889a4533e660e0b12e"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Italia",
+          "en": "XXL Pizza Italia",
+          "ar": "بيتزا XXL إيطاليا"
+        },
+        "description": {
+          "de": "mit Spinat, Spargel und Paprika",
+          "en": "with spinach, asparagus and bell pepper",
+          "ar": "مع سبانخ وهليون وفلفل حلو"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8444ce050d79352980af8b"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Oliven",
+          "en": "XXL Pizza Oliven",
+          "ar": "بيتزا XXL زيتون"
+        },
+        "description": {
+          "de": "mit Oliven",
+          "en": "with olives",
+          "ar": "مع زيتون"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c62e265ce8a5df491f5f2"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza BVB",
+          "en": "XXL Pizza BVB",
+          "ar": "بيتزا XXL بي في بي"
+        },
+        "description": {
+          "de": "mit Rindersalami, Truthahnschinken, Pilzen, Thunfisch und Krabben",
+          "en": "with beef salami, turkey ham, mushrooms, tuna and shrimp",
+          "ar": "مع سلامي لحم بقري ولحم ديك رومي وفطر وتونة وجمبري"
+        },
+        "price": 22,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8444e7050d79352980af97"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Alf",
+          "en": "XXL Pizza Alf",
+          "ar": "بيتزا XXL ألف"
+        },
+        "description": {
+          "de": "mit Brokkoli und Paprika",
+          "en": "with broccoli and bell pepper",
+          "ar": "مع بروكلي وفلفل حلو"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a84450f050d79352980afac"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Mais",
+          "en": "XXL Pizza Mais",
+          "ar": "بيتزا XXL ذرة"
+        },
+        "description": {
+          "de": "mit Mais",
+          "en": "with corn",
+          "ar": "مع ذرة"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844542050d79352980afb9"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Vegetariana",
+          "en": "XXL Pizza Vegetariana",
+          "ar": "بيتزا XXL فيجيتاريانا"
+        },
+        "description": {
+          "de": "mit Brokkoli, Paprika, Spargel, Pilzen, Spinat und Knoblauch",
+          "en": "with broccoli, bell pepper, asparagus, mushrooms, spinach and garlic",
+          "ar": "مع بروكلي وفلفل حلو وهليون وفطر وسبانخ وثوم"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a84455a050d79352980afc0"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Enzo",
+          "en": "XXL Pizza Enzo",
+          "ar": "بيتزا XXL إنزو"
+        },
+        "description": {
+          "de": "mit Rindersalami, Paprika, Thunfisch und Pilzen",
+          "en": "with beef salami, bell pepper, tuna and mushrooms",
+          "ar": "مع سلامي لحم بقري وفلفل حلو وتونة وفطر"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8445861f9897ba93f07e8e"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Meeresfrüchte",
+          "en": "XXL Seafood Pizza",
+          "ar": "بيتزا XXL فواكه البحر"
+        },
+        "description": {
+          "de": "mit Meeresfrüchten, Krabben, Muscheln und Knoblauch",
+          "en": "with seafood, shrimp, mussels and garlic",
+          "ar": "مع فواكه بحرية وجمبري ومحار وثوم"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a84459d1f9897ba93f07e99"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Roma",
+          "en": "XXL Pizza Roma",
+          "ar": "بيتزا XXL روما"
+        },
+        "description": {
+          "de": "mit Rindersalami, Truthahnschinken und Paprika",
+          "en": "with beef salami, turkey ham and bell pepper",
+          "ar": "مع سلامي لحم بقري ولحم ديك رومي وفلفل حلو"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8445ff1f9897ba93f07ec6"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Carciofi",
+          "en": "XXL Pizza Carciofi",
+          "ar": "بيتزا XXL كارتشوفي"
+        },
+        "description": {
+          "de": "mit Artischocken, Pilzen und Paprika",
+          "en": "with artichokes, mushrooms and bell pepper",
+          "ar": "مع خرشوف وفطر وفلفل حلو"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8446309a4533e660e0b1b8"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Mussi",
+          "en": "XXL Pizza Mussi",
+          "ar": "بيتزا XXL موسي"
+        },
+        "description": {
+          "de": "mit Spinat, Krabben und Knoblauch",
+          "en": "with spinach, shrimp and garlic",
+          "ar": "مع سبانخ وجمبري وثوم"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8446a4050d79352980b012"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Milano",
+          "en": "XXL Pizza Milano",
+          "ar": "بيتزا XXL ميلانو"
+        },
+        "description": {
+          "de": "mit frischen Pilzen und Rindersalami",
+          "en": "with fresh mushrooms and beef salami",
+          "ar": "مع فطر طازج وسلامي لحم بقري"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8446b6050d79352980b01b"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Delphin",
+          "en": "XXL Pizza Delphin",
+          "ar": "بيتزا XXL دلفين"
+        },
+        "description": {
+          "de": "mit Thunfisch, Spargel, Artischocken und Paprika",
+          "en": "with tuna, asparagus, artichokes and bell pepper",
+          "ar": "مع تونة وهليون وخرشوف وفلفل حلو"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8446fb1f9897ba93f07f25"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Rucola 1",
+          "en": "XXL Pizza Rucola 1",
+          "ar": "بيتزا XXL جرجير 1"
+        },
+        "description": {
+          "de": "mit Truthahnschinken, Rindersalami und Rucola",
+          "en": "with turkey ham, beef salami and rocket",
+          "ar": "مع لحم ديك رومي وسلامي لحم بقري وجرجير"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d6fff65ce8a5df4924fa4"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Rucola 2",
+          "en": "XXL Pizza Rucola 2",
+          "ar": "بيتزا XXL جرجير 2"
+        },
+        "description": {
+          "de": "mit frischen Tomaten, Oliven, Parmesan und Rucola",
+          "en": "with fresh tomatoes, olives, parmesan and rocket",
+          "ar": "مع طماطم طازجة وزيتون وجبن بارميزان وجرجير"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d6ff265ce8a5df4924fa2"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Toni",
+          "en": "XXL Pizza Toni",
+          "ar": "بيتزا XXL توني"
+        },
+        "description": {
+          "de": "mit Truthahnschinken und Rucola",
+          "en": "with turkey ham and rocket",
+          "ar": "مع لحم ديك رومي وجرجير"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8447349a4533e660e0b20b"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Mista",
+          "en": "XXL Pizza Mista",
+          "ar": "بيتزا XXL ميستا"
+        },
+        "description": {
+          "de": "mit Spinat, Spiegelei und Knoblauch",
+          "en": "with spinach, fried egg and garlic",
+          "ar": "مع سبانخ وبيض مقلي وثوم"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8447599a4533e660e0b226"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Orient",
+          "en": "XXL Pizza Orient",
+          "ar": "بيتزا XXL أورينت"
+        },
+        "description": {
+          "de": "mit Spinat, Spargel, Krabben und Knoblauch",
+          "en": "with spinach, asparagus, shrimp and garlic",
+          "ar": "مع سبانخ وهليون وجمبري وثوم"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844785050d79352980b060"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Spezial",
+          "en": "XXL Pizza Spezial",
+          "ar": "بيتزا XXL سبيزيال"
+        },
+        "description": {
+          "de": "mit Rindersalami, Truthahnschinken, Paprika und Zwiebeln",
+          "en": "with beef salami, turkey ham, bell pepper and onions",
+          "ar": "مع سلامي لحم بقري ولحم ديك رومي وفلفل حلو وبصل"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844853050d79352980b0a3"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Carbonara",
+          "en": "XXL Pizza Carbonara",
+          "ar": "بيتزا XXL كاربونارا"
+        },
+        "description": {
+          "de": "mit frischen Pilzen und Rindersalami",
+          "en": "with fresh mushrooms and beef salami",
+          "ar": "مع فطر طازج وسلامي لحم بقري"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844870050d79352980b0b1"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Spinat 1",
+          "en": "XXL Pizza Spinat 1",
+          "ar": "بيتزا XXL سبانخ 1"
+        },
+        "description": {
+          "de": "mit Weichkäse und Spinat",
+          "en": "with soft cheese and spinach",
+          "ar": "مع جبن طري وسبانخ"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8448a31f9897ba93f07fc5"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Spinat 2",
+          "en": "XXL Pizza Spinat 2",
+          "ar": "بيتزا XXL سبانخ 2"
+        },
+        "description": {
+          "de": "mit Gorgonzola und Spinat",
+          "en": "with gorgonzola and spinach",
+          "ar": "مع جورغونزولا وسبانخ"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d707890937b9675cac713"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Putendrehspieß 1",
+          "en": "XXL Pizza Turkey Kebab 1",
+          "ar": "بيتزا XXL دونر دجاج 1"
+        },
+        "description": {
+          "de": "mit frischen Tomaten und Hänchendrehspieß",
+          "en": "with fresh tomatoes and chicken döner",
+          "ar": "مع طماطم طازجة ودونر دجاج"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d6a388cbf13ed0c0fc31a"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Putendrehspieß 2",
+          "en": "XXL Pizza Turkey Kebab 2",
+          "ar": "بيتزا XXL بوتندريهشبيس 2"
+        },
+        "description": {
+          "de": "mit Weichkäse und Hänchendrehspieß",
+          "en": "with soft cheese and chicken doner spit",
+          "ar": "مع جبنة طرية ودجاج دونر"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d6a468cbf13ed0c0fc31f"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Brokkoli Veggie",
+          "en": "XXL Pizza Brokkoli Veggie",
+          "ar": "بيتزا XXL بروكلي نباتية"
+        },
+        "description": {
+          "de": "mit Brokkoli, Champignons und Mais",
+          "en": "with broccoli, mushrooms and corn",
+          "ar": "مع بروكلي وفطر وذرة"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8448e01f9897ba93f07fcf"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Paprika Veggie",
+          "en": "XXL Pizza Paprika Veggie",
+          "ar": "بيتزا XXL فلفل نباتية"
+        },
+        "description": {
+          "de": "mit Paprika, Artischocken und Champignons",
+          "en": "with bell pepper, artichokes and mushrooms",
+          "ar": "مع فلفل حلو وخرشوف وفطر"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8448f6050d79352980b12b"
+      },
+      {
+        "name": {
+          "de": "XXL Pizza Oliven Veggie",
+          "en": "XXL Pizza Oliven Veggie",
+          "ar": "بيتزا XXL زيتون نباتية"
+        },
+        "description": {
+          "de": "mit Brokkoli, Oliven, Paprika und Champignons",
+          "en": "with broccoli, olives, bell pepper and mushrooms",
+          "ar": "مع بروكلي وزيتون وفلفل حلو وفطر"
+        },
+        "price": 21,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8449711f9897ba93f07fef"
+      }
+    ]
+  },
+  {
+    "slug": "pizza-rolls",
+    "name": {
+      "de": "Pizzaschnecken",
+      "en": "Pizza Rolls",
+      "ar": "لفائف البيتزا"
+    },
+    "sortOrder": 2,
+    "items": [
+      {
+        "name": {
+          "de": "Pizzaschnecken Salami",
+          "en": "Pizza Snails Salami",
+          "ar": "لفائف بيتزا سلامي"
+        },
+        "description": {
+          "de": "mit Rindersalami",
+          "en": "with beef salami",
+          "ar": "مع سلامي لحم بقري"
+        },
+        "price": 7.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844ae09a4533e660e0b450"
+      },
+      {
+        "name": {
+          "de": "Pizzaschnecken Schinken",
+          "en": "Pizza Snails Ham",
+          "ar": "لفائف بيتزا هام"
+        },
+        "description": {
+          "de": "mit Truthahnschinken",
+          "en": "with turkey ham",
+          "ar": "مع لحم الديك الرومي"
+        },
+        "price": 7.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844b0e050d79352980b202"
+      },
+      {
+        "name": {
+          "de": "Pizzaschnecken Thunfisch",
+          "en": "Pizza Snails Tuna",
+          "ar": "لفائف بيتزا تونة"
+        },
+        "description": {
+          "de": "mit Thunfisch",
+          "en": "with tuna",
+          "ar": "مع تونة"
+        },
+        "price": 7.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844b30050d79352980b20a"
+      },
+      {
+        "name": {
+          "de": "Pizzaschnecken Hawaii",
+          "en": "Pizza Snails Hawaii",
+          "ar": "لفائف بيتزا هاواي"
+        },
+        "description": {
+          "de": "mit Truthahnschinken und Ananas",
+          "en": "with turkey ham and pineapple",
+          "ar": "مع لحم الديك الرومي وأناناس"
+        },
+        "price": 7.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844b57050d79352980b21b"
+      },
+      {
+        "name": {
+          "de": "Pizzaschnecken Spinaci 1",
+          "en": "Pizza Snails Spinaci 1",
+          "ar": "لفائف بيتزا سبيناتشي 1"
+        },
+        "description": {
+          "de": "mit Spinat",
+          "en": "with spinach",
+          "ar": "مع سبانخ"
+        },
+        "price": 7.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844b76050d79352980b234"
+      },
+      {
+        "name": {
+          "de": "Pizzaschnecken Spinaci 2",
+          "en": "Pizza Snails Spinaci 2",
+          "ar": "لفائف بيتزا سبيناتشي 2"
+        },
+        "description": {
+          "de": "mit Spinat und Weichkäse",
+          "en": "with spinach and soft cheese",
+          "ar": "مع سبانخ وجبنة طرية"
+        },
+        "price": 7.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844b86050d79352980b241"
+      },
+      {
+        "name": {
+          "de": "Pizzaschnecken Döner",
+          "en": "Pizza Snails Döner",
+          "ar": "لفائف بيتزا دونر"
+        },
+        "description": {
+          "de": "mit Hänchendrehspieß",
+          "en": "with chicken döner",
+          "ar": "مع دونر دجاج"
+        },
+        "price": 7.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844b9b1f9897ba93f08141"
+      },
+      {
+        "name": {
+          "de": "Pizzaschnecken Margherita",
+          "en": "Pizza Snails Margherita",
+          "ar": "لفائف بيتزا مارغريتا"
+        },
+        "description": {
+          "de": ""
+        },
+        "price": 7.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844bb61f9897ba93f0814a"
+      },
+      {
+        "name": {
+          "de": "Pizzaschnecken Sucuk",
+          "en": "Pizza Snails Sucuk",
+          "ar": "لفائف بيتزا سجق"
+        },
+        "description": {
+          "de": "mit Sucuk aus einer Fleischsorte deiner Wahl",
+          "en": "with sucuk made from a meat of your choice",
+          "ar": "مع سجق من نوع لحم تختاره"
+        },
+        "price": 7.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844c80050d79352980b304"
+      },
+      {
+        "name": {
+          "de": "Pizzaschnecken Vegetarisch",
+          "en": "Pizza Snails Vegetarian",
+          "ar": "لفائف بيتزا نباتية"
+        },
+        "description": {
+          "de": "mit Brokkoli und Champignons",
+          "en": "with broccoli and mushrooms",
+          "ar": "مع بروكلي وفطر"
+        },
+        "price": 7.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844c98050d79352980b309"
+      },
+      {
+        "name": {
+          "de": "Pizzaschnecken Mais",
+          "en": "Pizza Snails Corn",
+          "ar": "لفائف بيتزا ذرة"
+        },
+        "description": {
+          "de": "mit Mais",
+          "en": "with corn",
+          "ar": "مع ذرة"
+        },
+        "price": 7.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844cce050d79352980b314"
+      }
+    ]
+  },
+  {
+    "slug": "calzone",
+    "name": {
+      "de": "Calzone",
+      "en": "Calzone",
+      "ar": "كالزوني"
+    },
+    "sortOrder": 3,
+    "items": [
+      {
+        "name": {
+          "de": "Calzone Gusto",
+          "en": "Calzone Gusto",
+          "ar": "كالزوني غوستو"
+        },
+        "description": {
+          "de": "mit Truthahnschinken, Thunfisch, Champignons und Rindersalami",
+          "en": "with turkey ham, tuna, mushrooms and beef salami",
+          "ar": "مع لحم رومي مدخن وتونة وفطر وسلامي لحم بقري"
+        },
+        "price": 10,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d711e90937b9675cac738"
+      },
+      {
+        "name": {
+          "de": "Calzone Uno",
+          "en": "Calzone Uno",
+          "ar": "كالزوني أونو"
+        },
+        "description": {
+          "de": "mit Truthahnschinken und Champignons",
+          "en": "with turkey ham and mushrooms",
+          "ar": "مع لحم رومي مدخن وفطر"
+        },
+        "price": 10,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d719f65ce8a5df4925016"
+      },
+      {
+        "name": {
+          "de": "Calzone Dos",
+          "en": "Calzone Dos",
+          "ar": "كالزوني دوس"
+        },
+        "description": {
+          "de": "mit Truthahnschinken und Rindersalami",
+          "en": "with turkey ham and beef salami",
+          "ar": "مع لحم رومي مدخن وسلامي لحم بقري"
+        },
+        "price": 10,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d710490937b9675cac733"
+      },
+      {
+        "name": {
+          "de": "Calzone Tres",
+          "en": "Calzone Tres",
+          "ar": "كالزوني تريس"
+        },
+        "description": {
+          "de": "mit Thunfisch und Zwiebeln",
+          "en": "with tuna and onions",
+          "ar": "مع تونة وبصل"
+        },
+        "price": 10,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d718865ce8a5df492500c"
+      },
+      {
+        "name": {
+          "de": "Calzone Cuatro",
+          "en": "Calzone Cuatro",
+          "ar": "كالزوني كуатро"
+        },
+        "description": {
+          "de": "mit Hänchendrehspieß",
+          "en": "with chicken döner",
+          "ar": "مع دونر دجاج"
+        },
+        "price": 10,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d716190937b9675cac757"
+      },
+      {
+        "name": {
+          "de": "Calzone Cinco",
+          "en": "Calzone Cinco",
+          "ar": "كالزوني سينكو"
+        },
+        "description": {
+          "de": "mit Truthahnschinken und Ananas",
+          "en": "with turkey ham and pineapple",
+          "ar": "مع لحم رومي مدخن وأناناس"
+        },
+        "price": 10,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d71b390937b9675cac75f"
+      }
+    ]
+  },
+  {
+    "slug": "pasta",
+    "name": {
+      "de": "Pasta",
+      "en": "Pasta",
+      "ar": "باستا"
+    },
+    "sortOrder": 4,
+    "items": [
+      {
+        "name": {
+          "de": "Tagliatelle Hähnchen",
+          "en": "Tagliatelle Chicken",
+          "ar": "تالياتيلي دجاج"
+        },
+        "description": {
+          "de": "mit Hähnchenbrust, Brokkoli, Paprika, Champignons und Sahnesoße",
+          "en": "with chicken breast, broccoli, bell pepper, mushrooms and cream sauce",
+          "ar": "مع صدر دجاج وبروكلي وفلفل ملون وفطر وصلصة كريمة"
+        },
+        "price": 10,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5f5090937b9675ca62d7"
+      },
+      {
+        "name": {
+          "de": "Makkaroni Hähnchen",
+          "en": "Macaroni Chicken",
+          "ar": "ماكارونi دجاج"
+        },
+        "description": {
+          "de": "mit Hähnchenbrust, Brokkoli, Paprika, Champignons und Sahnesoße",
+          "en": "with chicken breast, broccoli, bell pepper, mushrooms and cream sauce",
+          "ar": "مع صدر دجاج وبروكلي وفلفل ملون وفطر وصلصة كريمة"
+        },
+        "price": 10,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844cef050d79352980b321"
+      },
+      {
+        "name": {
+          "de": "Spaghetti Hähnchen",
+          "en": "Spaghetti Chicken",
+          "ar": "سباغيتي دجاج"
+        },
+        "description": {
+          "de": "mit Hähnchenbrust, Brokkoli, Paprika, Champignons und Sahnesoße",
+          "en": "with chicken breast, broccoli, bell pepper, mushrooms and cream sauce",
+          "ar": "مع صدر دجاج وبروكلي وفلفل ملون وفطر وصلصة كريمة"
+        },
+        "price": 10,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5f6e65ce8a5df491f46b"
+      },
+      {
+        "name": {
+          "de": "Spaghetti Napoli",
+          "en": "Spaghetti Napoli",
+          "ar": "سباغيتي نابولي"
+        },
+        "description": {
+          "de": "mit klassischer Tomatensoße",
+          "en": "with classic tomato sauce",
+          "ar": "مع صلصة الطماطم الكلاسيكية"
+        },
+        "price": 8,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5f8365ce8a5df491f470"
+      },
+      {
+        "name": {
+          "de": "Spaghetti Mare",
+          "en": "Spaghetti Mare",
+          "ar": "سباغيتي ماري"
+        },
+        "description": {
+          "de": "mit Krabben, Tomaten und Sahnesoße",
+          "en": "with shrimp, tomatoes and cream sauce",
+          "ar": "مع روبيان وطماطم وصلصة كريمة"
+        },
+        "price": 10,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5f977d51afe405de3f57"
+      },
+      {
+        "name": {
+          "de": "Spaghetti Tonno",
+          "en": "Spaghetti Tonno",
+          "ar": "سباغيتي تونو"
+        },
+        "description": {
+          "de": "mit Thunfisch und Tomatensoße",
+          "en": "with tuna and tomato sauce",
+          "ar": "مع تونة وصلصة طماطم"
+        },
+        "price": 10,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5fad7d51afe405de3f5e"
+      },
+      {
+        "name": {
+          "de": "Spaghetti Brokkoli",
+          "en": "Spaghetti Broccoli",
+          "ar": "سباغيتي بروكلي"
+        },
+        "description": {
+          "de": "mit Brokkoli, Truthahnschinken, Sahnesoße und Käse überbacken",
+          "en": "with broccoli, turkey ham, cream sauce and baked cheese",
+          "ar": "مع بروكلي ولحم ديك رومي مدخن وصلصة كريمة وجبن محمص"
+        },
+        "price": 9,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5fc27d51afe405de3f64"
+      },
+      {
+        "name": {
+          "de": "Spaghetti Aglio Olio Peperoncino",
+          "en": "Spaghetti Aglio Olio Peperoncino",
+          "ar": "سباغيتي أليو أوليو بيبيرونشينو"
+        },
+        "description": {
+          "de": "mit Oliven, Peperoni, Truthahnschinken und Sahnesoße",
+          "en": "with olives, chili peppers, turkey ham and cream sauce",
+          "ar": "مع زيتون وفلفل حار ولحم ديك رومي مدخن وصلصة كريمة"
+        },
+        "price": 8.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5fdc7d51afe405de3f6e"
+      },
+      {
+        "name": {
+          "de": "Spaghetti Carbonara",
+          "en": "Spaghetti Carbonara",
+          "ar": "سباغيتي كاربونارا"
+        },
+        "description": {
+          "de": "mit Truthahnschinken, Ei und Sahnesoße",
+          "en": "with turkey ham, egg and cream sauce",
+          "ar": "مع لحم ديك رومي مدخن وبيض وصلصة كريمة"
+        },
+        "price": 8.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5ff07d51afe405de3f79"
+      },
+      {
+        "name": {
+          "de": "Spaghetti Carbonara Spezial",
+          "en": "Spaghetti Carbonara Special",
+          "ar": "سباغيتي كاربونارا سبيشال"
+        },
+        "description": {
+          "de": "mit Truthahnschinken, Ei, Champignons und Sahnesoße",
+          "en": "with turkey ham, egg, mushrooms and cream sauce",
+          "ar": "مع لحم ديك رومي مدخن وبيض وفطر وصلصة كريمة"
+        },
+        "price": 9,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d71e165ce8a5df4925020"
+      },
+      {
+        "name": {
+          "de": "Spaghetti Aglio",
+          "en": "Spaghetti Aglio",
+          "ar": "سباغيتي أليو"
+        },
+        "description": {
+          "de": "mit Brokkoli, Champignons, Peperoni, Knoblauch und Sahnesoße",
+          "en": "with broccoli, mushrooms, chili peppers, garlic and cream sauce",
+          "ar": "مع بروكلي وفطر وفلفل حار وثوم وصلصة كريمة"
+        },
+        "price": 9,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c60037d51afe405de3f80"
+      },
+      {
+        "name": {
+          "de": "Spaghetti Piccante",
+          "en": "Spaghetti Piccante",
+          "ar": "سباغيتي بيكانتي"
+        },
+        "description": {
+          "de": "mit Truthahnschinken, Champignons, Zwiebeln, Peperoni, Tomaten und Sahnesoße",
+          "en": "with turkey ham, mushrooms, onions, chili peppers, tomatoes and cream sauce",
+          "ar": "مع لحم ديك رومي مدخن وفطر وبصل وفلفل حار وطماطم وصلصة كريمة"
+        },
+        "price": 10,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844d3a1f9897ba93f0823e"
+      },
+      {
+        "name": {
+          "de": "Spaghetti Ciocciara",
+          "en": "Spaghetti Ciocciara",
+          "ar": "سباغيتي تشوتشيارا"
+        },
+        "description": {
+          "de": "mit Truthahnschinken, Erbsen und Tomatensoße",
+          "en": "with turkey ham, peas and tomato sauce",
+          "ar": "مع لحم ديك رومي مدخن وبازلاء وصلصة طماطم"
+        },
+        "price": 8.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844d4b1f9897ba93f08243"
+      },
+      {
+        "name": {
+          "de": "Makkaroni Napoli",
+          "en": "Macaroni Napoli",
+          "ar": "ماكارونi نابولي"
+        },
+        "description": {
+          "de": "mit klassischer Tomatensoße",
+          "en": "with classic tomato sauce",
+          "ar": "مع صلصة الطماطم الكلاسيكية"
+        },
+        "price": 8,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d72158cbf13ed0c0fcb1d"
+      },
+      {
+        "name": {
+          "de": "Makkaroni Carbonara",
+          "en": "Macaroni Carbonara",
+          "ar": "ماكارونi كاربونارا"
+        },
+        "description": {
+          "de": "mit Truthahnschinken, Ei und Sahnesoße",
+          "en": "with turkey ham, egg and cream sauce",
+          "ar": "مع لحم ديك رومي مدخن وبيض وصلصة كريمة"
+        },
+        "price": 8.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844d869a4533e660e0b74b"
+      },
+      {
+        "name": {
+          "de": "Makkaroni Mare",
+          "en": "Macaroni Mare",
+          "ar": "ماكارونi ماري"
+        },
+        "description": {
+          "de": "mit Krabben, Knoblauch, Sahne- und Tomatensoße",
+          "en": "with shrimp, garlic, cream and tomato sauce",
+          "ar": "مع روبيان وثوم وصلصة كريمة وصلصة طماطم"
+        },
+        "price": 9,
+        "sourceImage": ""
+      },
+      {
+        "name": {
+          "de": "Makkaroni Brokkoli",
+          "en": "Macaroni Broccoli",
+          "ar": "ماكارونi بروكلي"
+        },
+        "description": {
+          "de": "mit Truthahnschinken, Brokkoli, Sahnesoße und Käse überbacken",
+          "en": "with turkey ham, broccoli, cream sauce and baked cheese",
+          "ar": "مع لحم ديك رومي مدخن وبروكلي وصلصة كريمة وجبن محمص"
+        },
+        "price": 9,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844de41f9897ba93f0829d"
+      },
+      {
+        "name": {
+          "de": "Pasta Frutti di Mare",
+          "en": "Pasta Frutti di Mare",
+          "ar": "باستا فروتي دي ماري"
+        },
+        "description": {
+          "de": "mit Meeresfrüchten, Knoblauch und Tomatensoße",
+          "en": "with seafood, garlic and tomato sauce",
+          "ar": "مع مأكولات بحرية وثوم وصلصة طماطم"
+        },
+        "price": 9,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c605265ce8a5df491f4a2"
+      },
+      {
+        "name": {
+          "de": "Tortellini Napoli",
+          "en": "Tortellini Napoli",
+          "ar": "تورتيليني نابولي"
+        },
+        "description": {
+          "de": "mit Tomatensoße",
+          "en": "with tomato sauce",
+          "ar": "مع صلصة الطماطم"
+        },
+        "price": 8.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c607d65ce8a5df491f4ae"
+      },
+      {
+        "name": {
+          "de": "Tortellini Brokkoli",
+          "en": "Tortellini Broccoli",
+          "ar": "تورتيليني بروكلي"
+        },
+        "description": {
+          "de": "mit Brokkoli, Spinat und Tomatensoße",
+          "en": "with broccoli, spinach and tomato sauce",
+          "ar": "مع بروكلي وسبانخ وصلصة طماطم"
+        },
+        "price": 9,
+        "sourceImage": ""
+      },
+      {
+        "name": {
+          "de": "Tortellini Gorgonzola",
+          "en": "Tortellini Gorgonzola",
+          "ar": "تورتيليني غورغونزولا"
+        },
+        "description": {
+          "de": "mit Sahnesoße und Käse überbacken",
+          "en": "with cream sauce and baked cheese",
+          "ar": "مع صلصة كريمة وجبن محمص"
+        },
+        "price": 9,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c610690937b9675ca636c"
+      },
+      {
+        "name": {
+          "de": "Tagliatelle Carbonara",
+          "en": "Tagliatelle Carbonara",
+          "ar": "تالياتيلي كاربونارا"
+        },
+        "description": {
+          "de": "mit Truthahnschinken, Ei und Sahnesoße",
+          "en": "with turkey ham, egg and cream sauce",
+          "ar": "مع لحم ديك رومي مدخن وبيض وصلصة كريمة"
+        },
+        "price": 9,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c60a465ce8a5df491f4b8"
+      },
+      {
+        "name": {
+          "de": "Tagliatelle Carbonara Spezial",
+          "en": "Tagliatelle Carbonara Special",
+          "ar": "تالياتيلي كاربونارا سبيشال"
+        },
+        "description": {
+          "de": "mit Champignons, Truthahnschinken, Ei und Sahnesoße",
+          "en": "with mushrooms, turkey ham, egg and cream sauce",
+          "ar": "مع فطر ولحم ديك رومي مدخن وبيض وصلصة كريمة"
+        },
+        "price": 9.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c61317d51afe405de3ff5"
+      },
+      {
+        "name": {
+          "de": "Tagliatelle Boscaiola",
+          "en": "Tagliatelle Boscaiola",
+          "ar": "تالياتيلي بوسكايولا"
+        },
+        "description": {
+          "de": "mit Truthahnschinken, Champignons, Erbsen und Sahnesoße",
+          "en": "with turkey ham, mushrooms, peas and cream sauce",
+          "ar": "مع لحم ديك رومي مدخن وفطر وبازلاء وصلصة كريمة"
+        },
+        "price": 9,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844f1f1f9897ba93f08447"
+      },
+      {
+        "name": {
+          "de": "Tagliatelle Brokkoli",
+          "en": "Tagliatelle Broccoli",
+          "ar": "تالياتيلي بروكلي"
+        },
+        "description": {
+          "de": "mit Brokkoli, Spinat, Champignons, Ei und Sahnesoße",
+          "en": "with broccoli, spinach, mushrooms, egg and cream sauce",
+          "ar": "مع بروكلي وسبانخ وفطر وبيض وصلصة كريمة"
+        },
+        "price": 9,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d734465ce8a5df4925097"
+      },
+      {
+        "name": {
+          "de": "Gnocchi Napoli",
+          "en": "Gnocchi Napoli",
+          "ar": "نيوكي نابولي"
+        },
+        "description": {
+          "de": "mit Tomatensoße",
+          "en": "with tomato sauce",
+          "ar": "مع صلصة الطماطم"
+        },
+        "price": 8.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c614b7d51afe405de4003"
+      },
+      {
+        "name": {
+          "de": "Gnocchi Carbonara",
+          "en": "Gnocchi Carbonara",
+          "ar": "نيوكي كاربونارا"
+        },
+        "description": {
+          "de": "mit Truthahnschinken, Spinat, Ei und Sahnesoße",
+          "en": "with turkey ham, spinach, egg and cream sauce",
+          "ar": "مع لحم الديك الرومي المدخن والسبانخ والبيض وصلصة الكريمة"
+        },
+        "price": 9.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c616790937b9675ca6390"
+      },
+      {
+        "name": {
+          "de": "Gnocchi Brokkoli",
+          "en": "Gnocchi Broccoli",
+          "ar": "نيوكي بروكلي"
+        },
+        "description": {
+          "de": "mit Brokkoli, Sahnesoße und Käse überbacken",
+          "en": "with broccoli, cream sauce and baked with cheese",
+          "ar": "مع البروكلي وصلصة الكريمة ومحمّر بالجبن"
+        },
+        "price": 9,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844f9b1f9897ba93f0846e"
+      },
+      {
+        "name": {
+          "de": "Gnocchi Tomaten-Sahne",
+          "en": "Gnocchi Tomato-Cream",
+          "ar": "نيوكي طماطم بالكريمة"
+        },
+        "description": {
+          "de": "mit Tomaten-Sahnesoße",
+          "en": "with tomato cream sauce",
+          "ar": "مع صلصة الطماطم بالكريمة"
+        },
+        "price": 8,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d72d665ce8a5df4925073"
+      },
+      {
+        "name": {
+          "de": "Gnocchi Gorgonzola",
+          "en": "Gnocchi Gorgonzola",
+          "ar": "نيوكي جورغونزولا"
+        },
+        "description": {
+          "de": "mit Gorgonzola, Sahnesoße und Käse überbacken",
+          "en": "with gorgonzola, cream sauce and baked with cheese",
+          "ar": "مع جورغونزولا وصلصة الكريمة ومحمّر بالجبن"
+        },
+        "price": 9,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c61a165ce8a5df491f55b"
+      },
+      {
+        "name": {
+          "de": "Gnocchi Mare",
+          "en": "Gnocchi Mare",
+          "ar": "نيوكي ماري"
+        },
+        "description": {
+          "de": "mit Krabben, Knoblauch und Tomaten-Sahnesoße",
+          "en": "with shrimp, garlic and tomato cream sauce",
+          "ar": "مع الجمبري والثوم وصلصة الطماطم بالكريمة"
+        },
+        "price": 9,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d729890937b9675cac7a5"
+      },
+      {
+        "name": {
+          "de": "Gnocchi Frutti di Mare",
+          "en": "Gnocchi Frutti di Mare",
+          "ar": "نيوكي فروتي دي ماري"
+        },
+        "description": {
+          "de": "mit Meeresfrüchten, Knoblauch und Tomaten-Sahnesoße",
+          "en": "with seafood, garlic and tomato cream sauce",
+          "ar": "مع المأكولات البحرية والثوم وصلصة الطماطم بالكريمة"
+        },
+        "price": 9,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844ffe050d79352980b744"
+      }
+    ]
+  },
+  {
+    "slug": "bakes",
+    "name": {
+      "de": "Aufläufe",
+      "en": "Bakes",
+      "ar": "أطباق بالفرن"
+    },
+    "sortOrder": 5,
+    "items": [
+      {
+        "name": {
+          "de": "Überbackener Drehspieß mit Käse",
+          "en": "Baked Döner with Cheese",
+          "ar": "دونر مشوي بالجبن"
+        },
+        "description": {
+          "de": "überbackener Hänchendrehspieß mit Käse",
+          "en": "baked chicken döner with cheese",
+          "ar": "دجاج دونر مشوي مع الجبن"
+        },
+        "price": 12,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0da77990937b9675caf6fb"
+      },
+      {
+        "name": {
+          "de": "Überbackener Drehspieß mit Tomaten-Sahnesoße",
+          "en": "Baked Döner with Tomato Cream Sauce",
+          "ar": "دونر مشوي بصلصة الطماطم والكريمة"
+        },
+        "description": {
+          "de": "überbackener Hänchendrehspieß mit frischen Tomaten und Tomaten-Sahnesoße",
+          "en": "baked chicken döner with fresh tomatoes and tomato cream sauce",
+          "ar": "دجاج دونر مشوي مع طماطم طازجة وصلصة طماطم بالكريمة"
+        },
+        "price": 12,
+        "sourceImage": ""
+      },
+      {
+        "name": {
+          "de": "Kartoffelauflauf Hollandaise",
+          "en": "Potato Gratin Hollandaise",
+          "ar": "جراتان البطاطس هولندايز"
+        },
+        "description": {
+          "de": "mit Truthahnschinken, Sauce hollandaise und Sahnesoße",
+          "en": "with turkey ham, hollandaise sauce and cream sauce",
+          "ar": "مع لحم الديك الرومي المدخن وصلصة هولانديز وصلصة الكريمة"
+        },
+        "price": 12,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d73bd90937b9675cac7d7"
+      },
+      {
+        "name": {
+          "de": "Kartoffelauflauf Champignons",
+          "en": "Potato Gratin Mushroom",
+          "ar": "جراتان البطاطس بالفطر"
+        },
+        "description": {
+          "de": "mit Truthahnschinken, Champignons, Erbsen und Sahnesoße",
+          "en": "with turkey ham, mushrooms, peas and cream sauce",
+          "ar": "مع لحم الديك الرومي المدخن وفطر وبازلاء وصلصة الكريمة"
+        },
+        "price": 11.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d740c65ce8a5df49250dd"
+      },
+      {
+        "name": {
+          "de": "Vegetarischer Kartoffelauflauf",
+          "en": "Vegetarian Potato Gratin",
+          "ar": "جراتان البطاطس النباتي"
+        },
+        "description": {
+          "de": "mit Brokkoli, Spinat, Spargel, Knoblauch und Sahnesoße",
+          "en": "with broccoli, spinach, asparagus, garlic and cream sauce",
+          "ar": "مع بروكلي وسبانخ وهليون وثوم وصلصة الكريمة"
+        },
+        "price": 12,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d73b790937b9675cac7d6"
+      },
+      {
+        "name": {
+          "de": "Kartoffelauflauf Mare",
+          "en": "Potato Gratin Mare",
+          "ar": "جراتان البطاطس ماري"
+        },
+        "description": {
+          "de": "mit Krabben, Knoblauch und Tomaten-Sahnesoße",
+          "en": "with shrimp, garlic and tomato cream sauce",
+          "ar": "مع روبيان وثوم وصلصة طماطم بالكريمة"
+        },
+        "price": 12,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d741065ce8a5df49250df"
+      },
+      {
+        "name": {
+          "de": "Gemüseauflauf",
+          "en": "Vegetable Gratin",
+          "ar": "جراتان الخضار"
+        },
+        "description": {
+          "de": "mit Brokkoli, Blumenkohl, Zwiebeln, Karotten, Tomaten-Sahnesoße und mit Käse überbacken",
+          "en": "with broccoli, cauliflower, onions, carrots, tomato cream sauce and baked with cheese",
+          "ar": "مع بروكلي وقرنبيط وبصل وجزر وصلصة طماطم بالكريمة ومحمر بالجبن"
+        },
+        "price": 12,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0da76690937b9675caf6f3"
+      }
+    ]
+  },
+  {
+    "slug": "doner",
+    "name": {
+      "de": "Döner",
+      "en": "Doner",
+      "ar": "دونر"
+    },
+    "sortOrder": 6,
+    "items": [
+      {
+        "name": {
+          "de": "Dönertasche",
+          "en": "Döner Pocket",
+          "ar": "دونر تاشه"
+        },
+        "description": {
+          "de": "aus Weizenfladen mit Hähnchen-Dönerfleisch",
+          "en": "made with wheat flatbread and chicken döner meat",
+          "ar": "مصنوع من خبز القمح المسطح مع لحم دجاج دونر"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d759990937b9675cac90e"
+      },
+      {
+        "name": {
+          "de": "Jumbo Dönertasche",
+          "en": "Jumbo Döner Pocket",
+          "ar": "دونر تاشه جامبو"
+        },
+        "description": {
+          "de": "groß aus Weizenfladen mit Hähnchen-Dönerfleisch",
+          "en": "large, made with wheat flatbread and chicken döner meat",
+          "ar": "كبير، مصنوع من خبز القمح المسطح مع لحم دجاج دونر"
+        },
+        "price": 10,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d74af8cbf13ed0c0fcc29"
+      },
+      {
+        "name": {
+          "de": "Sucuk Tasche",
+          "en": "Sucuk Pocket",
+          "ar": "سجق تاشه"
+        },
+        "description": {
+          "de": "Weizenfladen gefüllt mit Sucuk aus einer Fleischsorte deiner Wahl",
+          "en": "wheat flatbread filled with sucuk made from a meat of your choice",
+          "ar": "خبز قمح مسطح محشو بالسجق من نوع لحم تختاره"
+        },
+        "price": 8,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a845020050d79352980b756"
+      },
+      {
+        "name": {
+          "de": "Dönerteller",
+          "en": "Döner Plate",
+          "ar": "طبق دونر"
+        },
+        "description": {
+          "de": "Hähnchen-Dönerfleisch mit Pommes frites",
+          "en": "chicken döner meat with French fries",
+          "ar": "لحم دجاج دونر مع بطاطا مقلية"
+        },
+        "price": 12,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d751c65ce8a5df49251c1"
+      },
+      {
+        "name": {
+          "de": "Kleiner Dönerteller",
+          "en": "Small Döner Plate",
+          "ar": "طبق دونر صغير"
+        },
+        "description": {
+          "de": "Hähnchen-Dönerfleisch mit Pommes frites",
+          "en": "chicken döner meat with French fries",
+          "ar": "لحم دجاج دونر مع بطاطا مقلية"
+        },
+        "price": 9.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d758090937b9675cac905"
+      },
+      {
+        "name": {
+          "de": "Taxi-Teller",
+          "en": "Taxi Plate",
+          "ar": "طبق التاكسي"
+        },
+        "description": {
+          "de": "mit Hähnchen-Dönerfleisch, Currywurst vom Geflügel, Pommes frites, Tsatsiki und Kräutersalat",
+          "en": "with chicken döner meat, poultry currywurst, French fries, tzatziki and herb salad",
+          "ar": "مع لحم دجاج دونر، نقانق كاري الدواجن، بطاطا مقلية، تزاتزيكي وسلطة أعشاب"
+        },
+        "price": 13,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a845038050d79352980b76d"
+      },
+      {
+        "name": {
+          "de": "Dürüm Döner",
+          "en": "Dürüm Döner",
+          "ar": "دورم دونر"
+        },
+        "description": {
+          "de": "Weizentortilla gefüllt mit Hähnchen-Dönerfleisch",
+          "en": "wheat tortilla filled with chicken döner meat",
+          "ar": "توتيلا قمح محشوة بلحم دجاج دونر"
+        },
+        "price": 8.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d75488cbf13ed0c0fcc4d"
+      },
+      {
+        "name": {
+          "de": "Sucuk Dürüm",
+          "en": "Sucuk Dürüm",
+          "ar": "دورم سجق"
+        },
+        "description": {
+          "de": "Weizentortilla mit Sucuk aus einer Fleischsorte deiner Wahl",
+          "en": "wheat tortilla with sucuk made from a meat of your choice",
+          "ar": "توتيلا قمح مع سجق من نوع لحم تختاره"
+        },
+        "price": 8.5,
+        "sourceImage": ""
+      },
+      {
+        "name": {
+          "de": "Kleine Dönerschale",
+          "en": "Small Döner Bowl",
+          "ar": "صحن دونر صغير"
+        },
+        "description": {
+          "de": "mit Hähnchen-Dönerfleisch",
+          "en": "with chicken döner meat",
+          "ar": "مع لحم دجاج دونر"
+        },
+        "price": 8.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d769165ce8a5df4925263"
+      },
+      {
+        "name": {
+          "de": "Türkische Pizza",
+          "en": "Turkish Pizza",
+          "ar": "بيتزا تركية"
+        },
+        "description": {
+          "de": "Fladenbrot mit Hähnchen-Dönerfleisch",
+          "en": "flatbread with chicken döner meat",
+          "ar": "خبز مسطح مع لحم دجاج دونر"
+        },
+        "price": 9,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d747b8cbf13ed0c0fcc1b"
+      },
+      {
+        "name": {
+          "de": "Große Dönerschale",
+          "en": "Large Döner Bowl",
+          "ar": "صحن دونر كبير"
+        },
+        "description": {
+          "de": "mit Hähnchen-Dönerfleisch",
+          "en": "with chicken döner meat",
+          "ar": "مع لحم دجاج دونر"
+        },
+        "price": 12,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d74528cbf13ed0c0fcc12"
+      },
+      {
+        "name": {
+          "de": "Pomm-Döner",
+          "en": "Pomm Döner",
+          "ar": "بومّ دونر"
+        },
+        "description": {
+          "de": "Dönertasche mit Hähnchen-Dönerfleisch und Pommes frites",
+          "en": "döner pocket with chicken döner meat and French fries",
+          "ar": "دونر تاشه مع لحم دجاج دونر وبطاطا مقلية"
+        },
+        "price": 7.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d74408cbf13ed0c0fcc0b"
+      }
+    ]
+  },
+  {
+    "slug": "baguettes",
+    "name": {
+      "de": "Baguettes",
+      "en": "Baguettes",
+      "ar": "باغيت"
+    },
+    "sortOrder": 7,
+    "items": [
+      {
+        "name": {
+          "de": "Baguette Salami",
+          "en": "Baguette Salami",
+          "ar": "باغيت سلامي"
+        },
+        "description": {
+          "de": "mit Rindersalami",
+          "en": "with beef salami",
+          "ar": "مع سلامي لحم بقر"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c65e565ce8a5df491f91a"
+      },
+      {
+        "name": {
+          "de": "Baguette Prosciutto",
+          "en": "Baguette Prosciutto",
+          "ar": "باغيت بروشوتو"
+        },
+        "description": {
+          "de": "mit Truthahnschinken",
+          "en": "with turkey ham",
+          "ar": "مع لحم ديك رومي"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d771890937b9675cac9bb"
+      },
+      {
+        "name": {
+          "de": "Baguette Thunfisch",
+          "en": "Baguette Tuna",
+          "ar": "باغيت تونة"
+        },
+        "description": {
+          "de": "mit Thunfisch",
+          "en": "with tuna",
+          "ar": "مع تونة"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d763590937b9675cac93b"
+      },
+      {
+        "name": {
+          "de": "Baguette Döner",
+          "en": "Baguette Döner",
+          "ar": "باغيت دونر"
+        },
+        "description": {
+          "de": "mit Hänchendrehspieß",
+          "en": "with chicken doner",
+          "ar": "مع دونر دجاج"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8449b39a4533e660e0b2d6"
+      },
+      {
+        "name": {
+          "de": "Baguette Sucuk",
+          "en": "Baguette Sucuk",
+          "ar": "باغيت سوجوق"
+        },
+        "description": {
+          "de": "mit Sucuk aus einer Fleischsorte deiner Wahl",
+          "en": "with sucuk made from a meat of your choice",
+          "ar": "مع سوجوق من نوع لحم تختاره"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d76a765ce8a5df4925266"
+      },
+      {
+        "name": {
+          "de": "Baguette Vegetarisch",
+          "en": "Baguette Vegetarian",
+          "ar": "باغيت نباتي"
+        },
+        "description": {
+          "de": "mit Paprika, Spinat und Brokkoli",
+          "en": "with bell pepper, spinach and broccoli",
+          "ar": "مع فلفل حلو وسبانخ وبروكلي"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0da7a38cbf13ed0c100451"
+      },
+      {
+        "name": {
+          "de": "Baguette Caprese",
+          "en": "Baguette Caprese",
+          "ar": "باغيت كابريزي"
+        },
+        "description": {
+          "de": "mit Mozzarella",
+          "en": "with mozzarella",
+          "ar": "مع موتزاريلا"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8449df050d79352980b1a2"
+      },
+      {
+        "name": {
+          "de": "Baguette Paprika",
+          "en": "Baguette Paprika",
+          "ar": "باغيت بابريكا"
+        },
+        "description": {
+          "de": "mit frischer Paprika",
+          "en": "with fresh bell pepper",
+          "ar": "مع فلفل حلو طازج"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844a241f9897ba93f0801e"
+      },
+      {
+        "name": {
+          "de": "Baguette Weichkäse",
+          "en": "Baguette Soft Cheese",
+          "ar": "باغيت جبن طري"
+        },
+        "description": {
+          "de": "mit Weichkäse und Oliven",
+          "en": "with soft cheese and olives",
+          "ar": "مع جبن طري وزيتون"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a844a719a4533e660e0b3ac"
+      }
+    ]
+  },
+  {
+    "slug": "schnitzel",
+    "name": {
+      "de": "Schnitzel",
+      "en": "Schnitzel",
+      "ar": "شنيتزل"
+    },
+    "sortOrder": 8,
+    "items": [
+      {
+        "name": {
+          "de": "Schnitzel Wiener Art",
+          "en": "Schnitzel Vienna Style",
+          "ar": "شنيتسل على الطريقة الفيينية"
+        },
+        "description": {
+          "de": ""
+        },
+        "price": 9,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5d4665ce8a5df491f373"
+      },
+      {
+        "name": {
+          "de": "Paprika Schnitzel",
+          "en": "Paprika Schnitzel",
+          "ar": "شنيتسل الفلفل الحلو"
+        },
+        "description": {
+          "de": "mit Paprikasoße",
+          "en": "with paprika sauce",
+          "ar": "مع صلصة الفلفل الحلو"
+        },
+        "price": 10,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5d6a90937b9675ca61fc"
+      },
+      {
+        "name": {
+          "de": "Jägerschnitzel",
+          "en": "Hunter Schnitzel (mushroom sauce)",
+          "ar": "شنيتسل الصياد"
+        },
+        "description": {
+          "de": "mit Champignonsoße",
+          "en": "with mushroom sauce",
+          "ar": "مع صلصة الفطر"
+        },
+        "price": 10,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5d7d90937b9675ca6206"
+      },
+      {
+        "name": {
+          "de": "Zwiebel Schnitzel",
+          "en": "Zwiebel Schnitzel",
+          "ar": "شنيتسل البصل"
+        },
+        "description": {
+          "de": "mit Zwiebeln und Käse überbacken",
+          "en": "with onions, baked with cheese",
+          "ar": "مع البصل، مُحمّص بالجبن"
+        },
+        "price": 11,
+        "sourceImage": ""
+      },
+      {
+        "name": {
+          "de": "Hawaii Schnitzel",
+          "en": "Hawaii Schnitzel",
+          "ar": "شنيتسل هاواي"
+        },
+        "description": {
+          "de": "mit Truthahnschinken, Ananas, Sauce hollandaise und Käse überbacken",
+          "en": "with turkey ham, pineapple, hollandaise sauce and baked with cheese",
+          "ar": "مع لحم ديك رومي مدخن، أناناس، صلصة هولندايز ومُحمّص بالجبن"
+        },
+        "price": 11,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5e3a65ce8a5df491f3fe"
+      },
+      {
+        "name": {
+          "de": "Brokkoli Schnitzel",
+          "en": "Broccoli Schnitzel",
+          "ar": "شنيتسل البروكلي"
+        },
+        "description": {
+          "de": "mit Brokkoli, Sauce hollandaise und Käse überbacken",
+          "en": "with broccoli, hollandaise sauce and baked with cheese",
+          "ar": "مع البروكلي، صلصة هولندايز ومُحمّص بالجبن"
+        },
+        "price": 11,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5e5f65ce8a5df491f40d"
+      },
+      {
+        "name": {
+          "de": "Champignon Schnitzel",
+          "en": "Mushroom Schnitzel",
+          "ar": "شنيتسل الفطر"
+        },
+        "description": {
+          "de": "mit Sauce hollandaise und Käse überbacken",
+          "en": "with hollandaise sauce and baked with cheese",
+          "ar": "مع صلصة هولندايز ومُحمّص بالجبن"
+        },
+        "price": 11,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5e7c7d51afe405de3ee5"
+      },
+      {
+        "name": {
+          "de": "Spinat Schnitzel",
+          "en": "Spinach Schnitzel",
+          "ar": "شنيتسل السبانخ"
+        },
+        "description": {
+          "de": "mit Sauce hollandaise und Käse überbacken",
+          "en": "with hollandaise sauce and baked with cheese",
+          "ar": "مع صلصة هولندايز ومُحمّص بالجبن"
+        },
+        "price": 11,
+        "sourceImage": ""
+      },
+      {
+        "name": {
+          "de": "Hollandaise Schnitzel",
+          "en": "Hollandaise Schnitzel",
+          "ar": "شنيتسل هولندايز"
+        },
+        "description": {
+          "de": "mit Spargel, Pilzen, Tomaten, Sauce hollandaise und Käse überbacken",
+          "en": "with asparagus, mushrooms, tomatoes, hollandaise sauce and baked with cheese",
+          "ar": "مع الهليون، الفطر، الطماطم، صلصة هولندايز ومُحمّص بالجبن"
+        },
+        "price": 11,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5e9b7d51afe405de3ef6"
+      },
+      {
+        "name": {
+          "de": "Ananas Schnitzel",
+          "en": "Pineapple Schnitzel",
+          "ar": "شنيتسل الأناناس"
+        },
+        "description": {
+          "de": "mit Sauce hollandaise und Käse überbacken",
+          "en": "with hollandaise sauce and baked with cheese",
+          "ar": "مع صلصة هولندايز ومُحمّص بالجبن"
+        },
+        "price": 11,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8451ec9a4533e660e0ba7a"
+      },
+      {
+        "name": {
+          "de": "Tomaten Schnitzel",
+          "en": "Tomato Schnitzel",
+          "ar": "شنيتسل الطماطم"
+        },
+        "description": {
+          "de": "mit frischen Tomaten, Sauce hollandaise und Käse überbacken",
+          "en": "with fresh tomatoes, hollandaise sauce and baked with cheese",
+          "ar": "مع طماطم طازجة، صلصة هولندايز ومُحمّص بالجبن"
+        },
+        "price": 10,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8453d81f9897ba93f08711"
+      },
+      {
+        "name": {
+          "de": "Spargel Schnitzel",
+          "en": "Asparagus Schnitzel",
+          "ar": "شنيتسل الهليون"
+        },
+        "description": {
+          "de": "mit Sauce hollandaise und Käse überbacken",
+          "en": "with hollandaise sauce and baked with cheese",
+          "ar": "مع صلصة هولندايز ومُحمّص بالجبن"
+        },
+        "price": 11,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5ef065ce8a5df491f43c"
+      },
+      {
+        "name": {
+          "de": "Hähnchenschnitzel",
+          "en": "Chicken Schnitzel",
+          "ar": "شنيتسل الدجاج"
+        },
+        "description": {
+          "de": "mit Remoulade",
+          "en": "with remoulade",
+          "ar": "مع صلصة رემولاد"
+        },
+        "price": 10,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5f0d65ce8a5df491f44d"
+      },
+      {
+        "name": {
+          "de": "Körner-Schnitzel",
+          "en": "Multigrain-Crusted Schnitzel",
+          "ar": "شنيتسل كورنر"
+        },
+        "description": {
+          "de": "mit Paprika, Pilzen und Zwiebeln",
+          "en": "with paprika, mushrooms and onions",
+          "ar": "مع الفلفل الحلو، الفطر والبصل"
+        },
+        "price": 11,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8453ca1f9897ba93f0870b"
+      },
+      {
+        "name": {
+          "de": "Paprika Schnitzel mit Käse",
+          "en": "Paprika Schnitzel with Cheese",
+          "ar": "شنيتسل الفلفل الحلو مع الجبن"
+        },
+        "description": {
+          "de": "mit Paprikasoße und Käse überbacken",
+          "en": "with paprika sauce and baked with cheese",
+          "ar": "مع صلصة الفلفل الحلو ومُحمّص بالجبن"
+        },
+        "price": 11,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8453e61f9897ba93f08713"
+      }
+    ]
+  },
+  {
+    "slug": "grill",
+    "name": {
+      "de": "Grillgerichte",
+      "en": "Grill",
+      "ar": "مشاوي"
+    },
+    "sortOrder": 9,
+    "items": [
+      {
+        "name": {
+          "de": "Cevapcici-Teller",
+          "en": "Cevapcici Plate",
+          "ar": "طبق شيفابتشيتشي"
+        },
+        "description": {
+          "de": "8 Stück Cevapcici aus Rindfleisch, serviert mit einer Soße",
+          "en": "8 pcs Cevapcici made from beef, served with a sauce",
+          "ar": "8 قطع شيفابتشيتشي من لحم البقر، تُقدَّم مع صلصة"
+        },
+        "price": 14,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d777790937b9675cac9df"
+      },
+      {
+        "name": {
+          "de": "Sucuk-Teller",
+          "en": "Sucuk Plate",
+          "ar": "طبق سجق"
+        },
+        "description": {
+          "de": "gegrillte Knoblauchwurst aus einer Fleischsorte deiner Wahl",
+          "en": "grilled garlic sausage made from a meat of your choice",
+          "ar": "سجق بالثوم مشوي من نوع اللحم الذي تختاره"
+        },
+        "price": 11.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a84541b1f9897ba93f0871e"
+      }
+    ]
+  },
+  {
+    "slug": "vegetarian",
+    "name": {
+      "de": "Vegetarisch",
+      "en": "Vegetarian",
+      "ar": "نباتي"
+    },
+    "sortOrder": 10,
+    "items": [
+      {
+        "name": {
+          "de": "Salat Tasche",
+          "en": "Salad Pocket",
+          "ar": "جيب سلطة"
+        },
+        "description": {
+          "de": "Weizenfladen",
+          "en": "Wheat flatbread",
+          "ar": "خبز مسطح من القمح"
+        },
+        "price": 5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5a3e7d51afe405de3be0"
+      },
+      {
+        "name": {
+          "de": "Falafel Dürüm",
+          "en": "Falafel Dürüm",
+          "ar": "دürüm فلافل"
+        },
+        "description": {
+          "de": "Weizentortilla gefüllt mit Falafel aus Kichererbsen und Sesampaste",
+          "en": "Wheat tortilla filled with chickpea falafel and sesame paste",
+          "ar": "تورتيلا من القمح محشوة بالفلافل المصنوعة من الحمص ومعجون السمسم"
+        },
+        "price": 8.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5a517d51afe405de3bec"
+      },
+      {
+        "name": {
+          "de": "Veggie Dürüm",
+          "en": "Veggie Dürüm",
+          "ar": "دürüm نباتي"
+        },
+        "description": {
+          "de": "Weizentortilla mit Fetakäse",
+          "en": "Wheat tortilla with feta cheese",
+          "ar": "تورتيلا من القمح مع جبنة فيتا"
+        },
+        "price": 7.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5a7190937b9675ca6038"
+      },
+      {
+        "name": {
+          "de": "Falafel-Teller",
+          "en": "Falafel Plate",
+          "ar": "طبق فلافل"
+        },
+        "description": {
+          "de": "Falafel aus Kichererbsen mit Pommes frites",
+          "en": "Chickpea falafel with french fries",
+          "ar": "فلافل من الحمص مع بطاطا مقلية"
+        },
+        "price": 11,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5a8790937b9675ca6040"
+      },
+      {
+        "name": {
+          "de": "Vegetarische türkische Pizza",
+          "en": "Vegetarian Turkish Pizza",
+          "ar": "بيتزا تركية نباتية"
+        },
+        "description": {
+          "de": "Fladenbrot",
+          "en": "Flatbread",
+          "ar": "خبز مسطح"
+        },
+        "price": 6.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5ae465ce8a5df491f0a7"
+      },
+      {
+        "name": {
+          "de": "Falafel Tasche Döner",
+          "en": "Falafel Pocket Döner",
+          "ar": "جيب دونر فلافل"
+        },
+        "description": {
+          "de": "Dönertasche aus Weizenfladen mit Falafel",
+          "en": "Döner pocket made of wheat flatbread with falafel",
+          "ar": "جيب دونر من خبز القمح المسطح مع الفلافل"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5aff65ce8a5df491f0b4"
+      },
+      {
+        "name": {
+          "de": "Käsetasche",
+          "en": "Cheese Pocket",
+          "ar": "جيب جبنة"
+        },
+        "description": {
+          "de": "Weizenfladen gefüllt mit Käse",
+          "en": "Wheat flatbread filled with cheese",
+          "ar": "خبز مسطح من القمح محشو بالجبنة"
+        },
+        "price": 6.5,
+        "sourceImage": ""
+      },
+      {
+        "name": {
+          "de": "Hummus Portion",
+          "en": "Hummus Portion",
+          "ar": "حصة حمص"
+        },
+        "description": {
+          "de": "cremiger Kichererbsenaufstrich mit Sesampaste und Olivenöl",
+          "en": "Creamy chickpea spread with sesame paste and olive oil",
+          "ar": "معجون حمص كريمي مع معجون السمسم وزيت الزيتون"
+        },
+        "price": 3,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5b427d51afe405de3c35"
+      }
+    ]
+  },
+  {
+    "slug": "salads",
+    "name": {
+      "de": "Salate",
+      "en": "Salads",
+      "ar": "سلطات"
+    },
+    "sortOrder": 11,
+    "items": [
+      {
+        "name": {
+          "de": "Hirtensalat",
+          "en": "Hirtensalat",
+          "ar": "سلطة الراعي"
+        },
+        "description": {
+          "de": "mit Eisbergsalat, Tomaten, Gurken und Weichkäse",
+          "en": "with iceberg lettuce, tomatoes, cucumbers and soft cheese",
+          "ar": "مع خس آيسبرغ وطماطم وخيار وجبن طري"
+        },
+        "price": 6.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c547690937b9675ca593d"
+      },
+      {
+        "name": {
+          "de": "Krautsalat Weißkohl",
+          "en": "Coleslaw (White Cabbage)",
+          "ar": "سلطة الملفوف الأبيض"
+        },
+        "description": {
+          "de": "mit frischem Weißkrautsalat, fein mariniert",
+          "en": "with fresh white cabbage salad, finely marinated",
+          "ar": "مع سلطة ملفوف أبيض طازجة، متبلة بدقة"
+        },
+        "price": 5.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c52d190937b9675ca5290"
+      },
+      {
+        "name": {
+          "de": "Insalata San Antonio",
+          "en": "Insalata San Antonio",
+          "ar": "إنسالاتا سان أنطونيو"
+        },
+        "description": {
+          "de": "mit Eisbergsalat, Thunfisch, Tomaten, Gurken und Zwiebeln",
+          "en": "with iceberg lettuce, tuna, tomatoes, cucumbers and onions",
+          "ar": "مع خس آيسبرغ وتونة وطماطم وخيار وبصل"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0dab6b90937b9675caf84c"
+      },
+      {
+        "name": {
+          "de": "Gurkensalat",
+          "en": "Gurkensalat",
+          "ar": "سلطة الخيار"
+        },
+        "description": {
+          "de": "frischer Gurkensalat, klassisch angemacht",
+          "en": "fresh cucumber salad, classically dressed",
+          "ar": "سلطة خيار طازجة، متبلة بالطريقة التقليدية"
+        },
+        "price": 6.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c51fc90937b9675ca5038"
+      },
+      {
+        "name": {
+          "de": "Tomatensalat",
+          "en": "Tomatensalat",
+          "ar": "سلطة الطماطم"
+        },
+        "description": {
+          "de": "mit frischen Tomaten, leicht mariniert",
+          "en": "with fresh tomatoes, lightly marinated",
+          "ar": "مع طماطم طازجة، متبلة بخفة"
+        },
+        "price": 6.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c51eb90937b9675ca5005"
+      },
+      {
+        "name": {
+          "de": "Bauernsalat",
+          "en": "Bauernsalat",
+          "ar": "سلطة الفلاح"
+        },
+        "description": {
+          "de": "mit Eisbergsalat, Tomaten und Gurken",
+          "en": "with iceberg lettuce, tomatoes and cucumbers",
+          "ar": "مع خس آيسبرغ وطماطم وخيار"
+        },
+        "price": 6,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c57497d51afe405de3a74"
+      },
+      {
+        "name": {
+          "de": "Eisbergsalat",
+          "en": "Eisbergsalat",
+          "ar": "سلطة آيسبرغ"
+        },
+        "description": {
+          "de": "mit Eisbergsalat, Tomaten und Gurken",
+          "en": "with iceberg lettuce, tomatoes and cucumbers",
+          "ar": "مع خس آيسبرغ وطماطم وخيار"
+        },
+        "price": 6,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0dab8690937b9675caf85a"
+      },
+      {
+        "name": {
+          "de": "Eisbergsalat Spezial",
+          "en": "Eisbergsalat Spezial",
+          "ar": "سلطة آيسبرغ الخاصة"
+        },
+        "description": {
+          "de": "mit Eisbergsalat, Tomaten, Gurken, Zwiebeln, Mais, Rindersalami und Käse",
+          "en": "with iceberg lettuce, tomatoes, cucumbers, onions, corn, beef salami and cheese",
+          "ar": "مع خس آيسبرغ وطماطم وخيار وبصل وذرة وسلامي لحم بقري وجبن"
+        },
+        "price": 7.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0daba165ce8a5df4928094"
+      },
+      {
+        "name": {
+          "de": "Primavera Salat",
+          "en": "Primavera Salat",
+          "ar": "سلطة برიمافيرا"
+        },
+        "description": {
+          "de": "mit frischen Tomaten, Mozzarella und Basilikum",
+          "en": "with fresh tomatoes, mozzarella and basil",
+          "ar": "مع طماطم طازجة وموتزاريلا وريحان"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0dad1490937b9675caf8d4"
+      },
+      {
+        "name": {
+          "de": "Maria Salat",
+          "en": "Maria Salat",
+          "ar": "سلطة ماريا"
+        },
+        "description": {
+          "de": "mit Eisbergsalat, Tomaten, Gurken, Ei, Mais, Zwiebeln, Mozzarella und Thunfisch",
+          "en": "with iceberg lettuce, tomatoes, cucumbers, egg, corn, onions, mozzarella and tuna",
+          "ar": "مع خس آيسبرغ وطماطم وخيار وبيض وذرة وبصل وموتزاريلا وتونة"
+        },
+        "price": 8,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0dad368cbf13ed0c10067c"
+      },
+      {
+        "name": {
+          "de": "Gusto-Salat",
+          "en": "Gusto-Salat",
+          "ar": "سلطة غوستو"
+        },
+        "description": {
+          "de": "mit Eisbergsalat, Tomaten und Weichkäse",
+          "en": "with iceberg lettuce, tomatoes and soft cheese",
+          "ar": "مع خس آيسبرغ وطماطم وجبن طري"
+        },
+        "price": 6.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d674f7d51afe405de8b3e"
+      },
+      {
+        "name": {
+          "de": "Döner-Salat",
+          "en": "Döner-Salat",
+          "ar": "سلطة الدونر"
+        },
+        "description": {
+          "de": "mit Eisbergsalat, Tomaten, Gurken, grünem Salat, Zwiebeln, Mais, Dönerfleisch vom Geflügel und Käse",
+          "en": "with iceberg lettuce, tomatoes, cucumbers, green salad, onions, corn, poultry döner meat and cheese",
+          "ar": "مع خس آيسبرغ وطماطم وخيار وخس أخضر وبصل وذرة ولحم دونر دجاج وجبن"
+        },
+        "price": 7.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c4fb565ce8a5df491d9ff"
+      }
+    ]
+  },
+  {
+    "slug": "sides",
+    "name": {
+      "de": "Beilagen",
+      "en": "Sides",
+      "ar": "أطباق جانبية"
+    },
+    "sortOrder": 12,
+    "items": [
+      {
+        "name": {
+          "de": "Kleine Pommes frites",
+          "en": "Small French Fries",
+          "ar": "بطاطس مقلية صغيرة"
+        },
+        "description": {
+          "de": "knusprig frittierte Kartoffelstäbchen, leicht gesalzen",
+          "en": "Crispy fried potato sticks, lightly salted",
+          "ar": "أعواد بطاطس مقرمشة مقلية، مملحة قليلاً"
+        },
+        "price": 4,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c59a47d51afe405de3b87"
+      },
+      {
+        "name": {
+          "de": "Große Pommes frites",
+          "en": "Large French Fries",
+          "ar": "بطاطس مقلية كبيرة"
+        },
+        "description": {
+          "de": "knusprig frittierte Kartoffelstäbchen, leicht gesalzen",
+          "en": "Crispy fried potato sticks, lightly salted",
+          "ar": "أعواد بطاطس مقرمشة مقلية، مملحة قليلاً"
+        },
+        "price": 5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c59b77d51afe405de3b91"
+      },
+      {
+        "name": {
+          "de": "Pommes frites Spezial",
+          "en": "French Fries Special",
+          "ar": "بطاطس مقلية سبيشال"
+        },
+        "description": {
+          "de": "mit Zwiebeln und einem Dip deiner Wahl",
+          "en": "With onions and a dip of your choice",
+          "ar": "مع البصل وصلصة غمس من اختيارك"
+        },
+        "price": 5.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c59c97d51afe405de3b99"
+      },
+      {
+        "name": {
+          "de": "Kroketten Portion",
+          "en": "Croquettes Portion",
+          "ar": "حصة كروكيت"
+        },
+        "description": {
+          "de": "8 Stück panierte Kartoffelkroketten, goldbraun frittiert",
+          "en": "8 pcs breaded potato croquettes, fried golden brown",
+          "ar": "8 قطع كروكيت بطاطس مغطاة بالبقسماط، مقلية بلون ذهبي"
+        },
+        "price": 5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c59eb90937b9675ca6016"
+      },
+      {
+        "name": {
+          "de": "Bratwurst mit Pommes frites",
+          "en": "Bratwurst with French Fries",
+          "ar": "نقانق مشوية مع بطاطس مقلية"
+        },
+        "description": {
+          "de": "Geflügelbratwurst mit Pommes frites",
+          "en": "Poultry bratwurst with French fries",
+          "ar": "نقانق مشوية من الدواجن مع بطاطس مقلية"
+        },
+        "price": 5.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a8454aa1f9897ba93f08751"
+      },
+      {
+        "name": {
+          "de": "Currywurst",
+          "en": "Currywurst",
+          "ar": "كاري فورست"
+        },
+        "description": {
+          "de": "Geflügelwurst in Currysoße",
+          "en": "Poultry sausage in curry sauce",
+          "ar": "نقانق دواجن في صلصة الكاري"
+        },
+        "price": 4,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5a0390937b9675ca601b"
+      },
+      {
+        "name": {
+          "de": "Currywurst mit Pommes frites",
+          "en": "Currywurst with French Fries",
+          "ar": "كاري فورست مع بطاطس مقلية"
+        },
+        "description": {
+          "de": "Geflügelwurst in Currysoße mit Pommes frites",
+          "en": "Poultry sausage in curry sauce with French fries",
+          "ar": "نقانق دواجن في صلصة الكاري مع بطاطس مقلية"
+        },
+        "price": 6,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5a1490937b9675ca601f"
+      },
+      {
+        "name": {
+          "de": "Currywurst mit Pommes frites Spezial",
+          "en": "Currywurst with French Fries Special",
+          "ar": "كاري فورست مع بطاطس مقلية سبيشال"
+        },
+        "description": {
+          "de": "Geflügelwurst mit Pommes frites, Zwiebeln und einer Soße deiner Wahl",
+          "en": "Poultry sausage with French fries, onions and a sauce of your choice",
+          "ar": "نقانق دواجن مع بطاطس مقلية والبصل وصلصة من اختيارك"
+        },
+        "price": 7,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c5a237d51afe405de3bcf"
+      }
+    ]
+  },
+  {
+    "slug": "finger-food",
+    "name": {
+      "de": "Fingerfood",
+      "en": "Finger Food",
+      "ar": "مقبلات"
+    },
+    "sortOrder": 13,
+    "items": [
+      {
+        "name": {
+          "de": "10er Chicken Nuggets",
+          "en": "10 Chicken Nuggets",
+          "ar": "10 قطع ناغتس دجاج"
+        },
+        "description": {
+          "de": "10 Stück panierte Chicken Nuggets mit gemischtem Salat, Pommes frites und Süß-Sauer-Soße",
+          "en": "10 pcs breaded chicken nuggets with mixed salad, french fries and sweet and sour sauce",
+          "ar": "10 قطع ناغتس دجاج مقرمش مع سلطة مشكلة وبطاطس مقلية وصلصة حلوة وحامضة"
+        },
+        "price": 11.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c595165ce8a5df491f028"
+      },
+      {
+        "name": {
+          "de": "6er Chicken Nuggets",
+          "en": "6 Chicken Nuggets",
+          "ar": "6 قطع ناغتس دجاج"
+        },
+        "description": {
+          "de": "6 Stück panierte Chicken Nuggets mit Süß-Sauer-Soße",
+          "en": "6 pcs breaded chicken nuggets with sweet and sour sauce",
+          "ar": "6 قطع ناغتس دجاج مقرمش مع صلصة حلوة وحامضة"
+        },
+        "price": 6,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c594165ce8a5df491f023"
+      },
+      {
+        "name": {
+          "de": "Chili Cheese Nuggets",
+          "en": "Chili Cheese Nuggets",
+          "ar": "ناغتس تشيلي تشيز"
+        },
+        "description": {
+          "de": "6 Stück mit cremiger Käsefüllung, serviert mit Süß-Sauer-Soße",
+          "en": "6 pcs with creamy cheese filling, served with sweet and sour sauce",
+          "ar": "6 قطع بحشوة جبن كريمية، تقدم مع صلصة حلوة وحامضة"
+        },
+        "price": 8,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c58e190937b9675ca5fb8"
+      },
+      {
+        "name": {
+          "de": "Mozzarella Sticks",
+          "en": "Mozzarella Sticks",
+          "ar": "أصابع موزاريلا"
+        },
+        "description": {
+          "de": "5 Stück panierte Mozzarella Sticks mit Süß-Sauer-Soße",
+          "en": "5 pcs breaded mozzarella sticks with sweet and sour sauce",
+          "ar": "5 قطع أصابع موزاريلا مقرمشة مع صلصة حلوة وحامضة"
+        },
+        "price": 8.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c58f390937b9675ca5fc1"
+      },
+      {
+        "name": {
+          "de": "Aioli",
+          "en": "Aioli",
+          "ar": "ألِيولي"
+        },
+        "description": {
+          "de": "Knoblauch-Mayonnaise mit Brötchen",
+          "en": "Garlic mayonnaise with bread roll",
+          "ar": "مايونيز بالثوم مع خبز صغير"
+        },
+        "price": 4.5,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c59097d51afe405de3b13"
+      },
+      {
+        "name": {
+          "de": "Crispy Chicken Fingers",
+          "en": "Crispy Chicken Fingers",
+          "ar": "أصابع دجاج مقرمشة"
+        },
+        "description": {
+          "de": "5 Stück knusprige panierte Chicken Fingers mit Süß-Sauer-Soße",
+          "en": "5 pcs crispy breaded chicken fingers with sweet and sour sauce",
+          "ar": "5 قطع أصابع دجاج مقرمشة مع صلصة حلوة وحامضة"
+        },
+        "price": 8,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c59247d51afe405de3b24"
+      }
+    ]
+  },
+  {
+    "slug": "extras",
+    "name": {
+      "de": "Extras",
+      "en": "Extras",
+      "ar": "إضافات"
+    },
+    "sortOrder": 14,
+    "items": [
+      {
+        "name": {
+          "de": "Oliven",
+          "en": "Olives",
+          "ar": "زيتون"
+        },
+        "description": {
+          "de": "Portion schwarze Oliven",
+          "en": "Portion of black olives",
+          "ar": "حصة من الزيتون الأسود"
+        },
+        "price": 3,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c57b465ce8a5df491ef96"
+      },
+      {
+        "name": {
+          "de": "Käse",
+          "en": "Cheese",
+          "ar": "جبنة"
+        },
+        "description": {
+          "de": "Portion Käse",
+          "en": "Portion of cheese",
+          "ar": "حصة من الجبنة"
+        },
+        "price": 3,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d77cc90937b9675cac9f9"
+      },
+      {
+        "name": {
+          "de": "Scharfe Soße",
+          "en": "Hot Sauce",
+          "ar": "صلصة حارة"
+        },
+        "description": {
+          "de": "hausgemacht",
+          "en": "homemade",
+          "ar": "صنع منزلي"
+        },
+        "price": 3,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c583a65ce8a5df491efda"
+      },
+      {
+        "name": {
+          "de": "Zaziki",
+          "en": "Tzatziki",
+          "ar": "تزاتزيكي"
+        },
+        "description": {
+          "de": "Joghurt-Knoblauchsoße",
+          "en": "yogurt and garlic sauce",
+          "ar": "صلصة الزبادي والثوم"
+        },
+        "price": 3,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c586290937b9675ca5f6c"
+      },
+      {
+        "name": {
+          "de": "Milde Peperoni",
+          "en": "Mild Peppers",
+          "ar": "فلفل حار خفيف"
+        },
+        "description": {
+          "de": "milde eingelegte Peperoni",
+          "en": "mild pickled peppers",
+          "ar": "فلفل مخلل خفيف"
+        },
+        "price": 3,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0d77aa90937b9675cac9ed"
+      },
+      {
+        "name": {
+          "de": "Cocktailsoße",
+          "en": "Cocktail Sauce",
+          "ar": "صلصة كوكتيل"
+        },
+        "description": {
+          "de": "cremige Soße auf Ei- und Milchbasis",
+          "en": "creamy sauce based on egg and milk",
+          "ar": "صلصة كريمية بقاعدة البيض والحليب"
+        },
+        "price": 3,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c587690937b9675ca5f7e"
+      },
+      {
+        "name": {
+          "de": "Mayonnaise",
+          "en": "Mayonnaise",
+          "ar": "مايونيز"
+        },
+        "description": {
+          "de": "Portion Mayonnaise",
+          "en": "Portion of mayonnaise",
+          "ar": "حصة من المايونيز"
+        },
+        "price": 1,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c588d7d51afe405de3af1"
+      },
+      {
+        "name": {
+          "de": "Ketchup",
+          "en": "Ketchup",
+          "ar": "كاتشب"
+        },
+        "description": {
+          "de": "Portion Tomatenketchup",
+          "en": "Portion of tomato ketchup",
+          "ar": "حصة من كاتشب الطماطم"
+        },
+        "price": 1,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a0c58cc90937b9675ca5fb1"
+      }
+    ]
+  },
+  {
+    "slug": "drinks",
+    "name": {
+      "de": "Getränke",
+      "en": "Drinks",
+      "ar": "مشروبات"
+    },
+    "sortOrder": 15,
+    "items": [
+      {
+        "name": {
+          "de": "Coca-Cola, 330 ml",
+          "en": "Coca-Cola, 330 ml",
+          "ar": "كوكا كولا، 330 مل"
+        },
+        "description": {
+          "de": "Koffeinhaltiges Erfrischungsgetränk mit Pflanzenextrakten, Zucker, mit Kohlensäure",
+          "en": "Caffeinated soft drink with plant extracts, sugar, carbonated",
+          "ar": "مشروب غازي منعش يحتوي على الكافيين ومستخلصات نباتية وسكر، مكربن"
+        },
+        "price": 2.25,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a7f25c921154d9ed70f4a8e"
+      },
+      {
+        "name": {
+          "de": "Coca-Cola, 500 ml",
+          "en": "Coca-Cola, 500 ml",
+          "ar": "كوكا كولا، 500 مل"
+        },
+        "description": {
+          "de": "Koffeinhaltiges Erfrischungsgetränk mit Pflanzenextrakten.",
+          "en": "Caffeinated soft drink with plant extracts.",
+          "ar": "مشروب غازي منعش يحتوي على الكافيين ومستخلصات نباتية."
+        },
+        "price": 2.75,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a7f25c921154d9ed70f4a8f"
+      },
+      {
+        "name": {
+          "de": "Coca-Cola® 1,0 l",
+          "en": "Coca-Cola® 1.0 l",
+          "ar": "كوكا كولا® 1.0 لتر"
+        },
+        "description": {
+          "de": "Koffeinhaltiges Erfrischungsgetränk mit Pflanzenextrakten, Zucker, mit Kohlensäure",
+          "en": "Caffeinated soft drink with plant extracts, sugar, carbonated",
+          "ar": "مشروب غازي منعش يحتوي على الكافيين ومستخلصات نباتية وسكر، مكربن"
+        },
+        "price": 3.45,
+        "sourceImage": "https://imageproxy.wolt.com/menu/menu-images/5f96f0713ecde1f8e087069e/58735600-17a7-11eb-bab3-06d970db8402_cocacola1l.jpeg"
+      },
+      {
+        "name": {
+          "de": "Coca-Cola Zero, 330 ml",
+          "en": "Coca-Cola Zero, 330 ml",
+          "ar": "كوكا كولا زيرو، 330 مل"
+        },
+        "description": {
+          "de": "Kalorienfreies, koffeinhaltiges Erfrischungsgetränk mit Pflanzenextrakten, Zuckerfrei, mit Kohlensäure, mit Süßungsmitteln",
+          "en": "Calorie-free, caffeinated soft drink with plant extracts, sugar-free, carbonated, with sweeteners",
+          "ar": "مشروب غازي منعش خالٍ من السعرات الحرارية، يحتوي على الكافيين ومستخلصات نباتية، خالٍ من السكر، مكربن، مع محليات"
+        },
+        "price": 2.25,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a7f25c921154d9ed70f4a95"
+      },
+      {
+        "name": {
+          "de": "Coca-Cola® Zero 1,0 l",
+          "en": "Coca-Cola® Zero 1.0 l",
+          "ar": "كوكا كولا® زيرو 1.0 لتر"
+        },
+        "description": {
+          "de": "Kalorienfreies, koffeinhaltiges Erfrischungsgetränk mit Pflanzenextrakten, Zuckerfrei, mit Kohlensäure, mit Süßungsmitteln",
+          "en": "Calorie-free, caffeinated soft drink with plant extracts, sugar-free, carbonated, with sweeteners",
+          "ar": "مشروب غازي منعش خالٍ من السعرات الحرارية، يحتوي على الكافيين ومستخلصات نباتية، خالٍ من السكر، مكربن، مع محليات"
+        },
+        "price": 3.45,
+        "sourceImage": "https://imageproxy.wolt.com/menu/menu-images/5f96f0713ecde1f8e087069e/0682f614-17a9-11eb-bc5a-1e1efab09200_zero_sufar_1_l.jpeg"
+      },
+      {
+        "name": {
+          "de": "Coca-Cola® Light 0,33 l",
+          "en": "Coca-Cola® Light 0.33 l",
+          "ar": "كوكا كولا® لايت 0.33 لتر"
+        },
+        "description": {
+          "de": "Kalorienarmes, koffeinhaltiges Erfrischungsgetränk mit Pflanzenextrakten, Zuckerreduziert, mit Kohlensäure, mit Süßungsmitteln",
+          "en": "Low-calorie, caffeinated soft drink with plant extracts, reduced sugar, carbonated, with sweeteners",
+          "ar": "مشروب غازي منعش قليل السعرات الحرارية، يحتوي على الكافيين ومستخلصات نباتية، مخفض السكر، مكربن، مع محليات"
+        },
+        "price": 2.25,
+        "sourceImage": "https://imageproxy.wolt.com/menu/menu-images/60bf3cab1ea5063e7bd6c5c1/ecaafede-cda7-11eb-9716-0618cda4394a_coca_cola_light_0_33l_thin_can.jpeg"
+      },
+      {
+        "name": {
+          "de": "Fanta, 330 ml",
+          "en": "Fanta, 330 ml",
+          "ar": "فانتا، 330 مل"
+        },
+        "description": {
+          "de": "Fanta Orange schmeckt superprickelnd und orangig. Sie ist die Party auf deiner Zunge und zum Abdrehen lecker!",
+          "en": "Fanta Orange tastes super fizzy and orangey. It's the party on your tongue and deliciously refreshing!",
+          "ar": "فانتا برتقال طعمها منعش جداً ومنكّه بالبرتقال. إنها حفلة على لسانك ولذيذة للغاية!"
+        },
+        "price": 2.25,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a7f25c921154d9ed70f4a99"
+      },
+      {
+        "name": {
+          "de": "Fanta 0,5 l",
+          "en": "Fanta 0.5 l",
+          "ar": "فانتا 0.5 لتر"
+        },
+        "description": {
+          "de": "Kohlensäurehaltiges Erfrischungsgetränk mit Orangengeschmack, Zucker",
+          "en": "Carbonated soft drink with orange flavour, sugar",
+          "ar": "مشروب غازي منعش بنكهة البرتقال، يحتوي على سكر"
+        },
+        "price": 2.75,
+        "sourceImage": "https://imageproxy.wolt.com/menu/menu-images/5f96f0713ecde1f8e087069e/d80957d8-7391-11ec-9e23-622f12a24222_fanta_orange_15l_500x500.jpeg"
+      },
+      {
+        "name": {
+          "de": "Fanta 1,0 l",
+          "en": "Fanta 1.0 l",
+          "ar": "فانتا 1.0 لتر"
+        },
+        "description": {
+          "de": "Kohlensäurehaltiges Erfrischungsgetränk mit Orangengeschmack, Zucker",
+          "en": "Carbonated soft drink with orange flavour, sugar",
+          "ar": "مشروب غازي منعش بنكهة البرتقال، يحتوي على سكر"
+        },
+        "price": 3.45,
+        "sourceImage": "https://imageproxy.wolt.com/menu/menu-images/5f96f0713ecde1f8e087069e/8d3333d8-17a7-11eb-aa71-0e890fb69094_fanta_1l__1_.jpeg"
+      },
+      {
+        "name": {
+          "de": "Sprite, 330 ml",
+          "en": "Sprite, 330 ml",
+          "ar": "سبرايت، 330 مل"
+        },
+        "description": {
+          "de": "Zitronenlimonade, gesüßt, Zucker, mit Kohlensäure.",
+          "en": "Lemon lemonade, sweetened, sugar, carbonated",
+          "ar": "ليموناضة بنكهة الليمون، محلاة، تحتوي على سكر، مكربنة"
+        },
+        "price": 2.25,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a7f25c921154d9ed70f4a9a"
+      },
+      {
+        "name": {
+          "de": "Sprite 1,0 l",
+          "en": "Sprite 1.0 l",
+          "ar": "سبرايت 1.0 لتر"
+        },
+        "description": {
+          "de": "Zitronenlimonade, gesüßt, Zucker, mit Kohlensäure",
+          "en": "Lemon lemonade, sweetened, sugar, carbonated",
+          "ar": "ليموناضة بنكهة الليمون، محلاة، تحتوي على سكر، مكربنة"
+        },
+        "price": 3.45,
+        "sourceImage": "https://imageproxy.wolt.com/menu/menu-images/5f96f0713ecde1f8e087069e/82366f08-17a8-11eb-a503-6aa24b914448_sprite_1l.jpeg"
+      },
+      {
+        "name": {
+          "de": "Mezzo Mix, 330 ml",
+          "en": "Mezzo Mix, 330 ml",
+          "ar": "ميزو ميكس، 330 مل"
+        },
+        "description": {
+          "de": "Koffeinhaltiges Erfrischungsgetränk mit Cola- und Orangenaroma, Zucker, mit Kohlensäure",
+          "en": "Caffeinated soft drink with cola and orange flavour, sugar, carbonated",
+          "ar": "مشروب غازي منعش يحتوي على الكافيين بنكهة الكولا والبرتقال، سكر، مكربن"
+        },
+        "price": 2.25,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6a7f25c921154d9ed70f4a98"
+      },
+      {
+        "name": {
+          "de": "Mezzo Mix 0,5 l",
+          "en": "Mezzo Mix 0.5 l",
+          "ar": "ميزو ميكس 0.5 لتر"
+        },
+        "description": {
+          "de": "Koffeinhaltiges Erfrischungsgetränk mit Cola- und Orangenaroma, Zucker, mit Kohlensäure",
+          "en": "Caffeinated soft drink with cola and orange flavour, sugar, carbonated",
+          "ar": "مشروب غازي منعش يحتوي على الكافيين بنكهة الكولا والبرتقال، سكر، مكربن"
+        },
+        "price": 2.75,
+        "sourceImage": "https://imageproxy.wolt.com/menu/menu-images/6011515a474fde3e3cc74d25/a7fe2384-60a0-11eb-a3c5-3600a170ed1c_mezzo_mix_0_5l.jpeg"
+      },
+      {
+        "name": {
+          "de": "Mezzo Mix 1,0 l",
+          "en": "Mezzo Mix 1.0 l",
+          "ar": "ميزو ميكس 1.0 لتر"
+        },
+        "description": {
+          "de": "Koffeinhaltiges Erfrischungsgetränk mit Cola- und Orangenaroma, Zucker, mit Kohlensäure",
+          "en": "Caffeinated soft drink with cola and orange flavour, sugar, carbonated",
+          "ar": "مشروب غازي منعش يحتوي على الكافيين بنكهة الكولا والبرتقال، سكر، مكربن"
+        },
+        "price": 3.45,
+        "sourceImage": "https://imageproxy.wolt.com/menu/menu-images/5fdc8ecb0e12863f2ecbaf27/1edc1f9e-4371-11eb-b57a-6ea3ee0bbd39_mezzo_mix_1_0l.jpeg"
+      },
+      {
+        "name": {
+          "de": "Uludag Gazoz 0,33 l",
+          "en": "Uludag Gazoz 0.33 l",
+          "ar": "أولوداغ غازوز 0.33 لتر"
+        },
+        "description": {
+          "de": "Kohlensäurehaltiges Erfrischungsgetränk, Zucker, enthält natürliche Aromen",
+          "en": "Carbonated soft drink, sugar, contains natural flavours",
+          "ar": "مشروب غازي منعش، يحتوي على سكر، ونكهات طبيعية"
+        },
+        "price": 2.25,
+        "sourceImage": "https://imageproxy.wolt.com/assets/691d985c3894c5da837702f8"
+      },
+      {
+        "name": {
+          "de": "Uludag Gazoz 0,5 l",
+          "en": "Uludag Gazoz 0.5 l",
+          "ar": "أولوداغ غازوز 0.5 لتر"
+        },
+        "description": {
+          "de": "Kohlensäurehaltiges Erfrischungsgetränk, Zucker, enthält natürliche Aromen",
+          "en": "Carbonated soft drink, sugar, contains natural flavours",
+          "ar": "مشروب غازي منعش، يحتوي على سكر، ونكهات طبيعية"
+        },
+        "price": 2.75,
+        "sourceImage": "https://imageproxy.wolt.com/menu/menu-images/5f96f0713ecde1f8e087069e/cde67bf2-2048-11eb-9bf2-1a959ac56454_uludag_gazoz.jpeg"
+      },
+      {
+        "name": {
+          "de": "Red Bull Energy Drink 0,33 l",
+          "en": "Red Bull Energy Drink 0.33 l",
+          "ar": "ريد بول مشروب الطاقة 0.33 لتر"
+        },
+        "description": {
+          "de": "Energydrink, koffeinhaltig, Zucker, enthält Taurin und Kohlensäure",
+          "en": "Energy drink, caffeinated, sugar, contains taurine and carbonation",
+          "ar": "مشروب طاقة يحتوي على الكافيين وسكر، ويحتوي على التورين ومكربن"
+        },
+        "price": 2.75,
+        "sourceImage": "https://imageproxy.wolt.com/assets/6979d63ef6ee27217dc05b16"
+      },
+      {
+        "name": {
+          "de": "Fuze Tea Pfirsich 0,4 l",
+          "en": "Fuze Tea Peach 0.4 l",
+          "ar": "فيوز تي خوخ 0.4 لتر"
+        },
+        "description": {
+          "de": "Eisteegetränk mit Pfirsichgeschmack, Zucker, enthält Schwarzteeextrakt, ohne Kohlensäure",
+          "en": "Iced tea drink with peach flavour, sugar, contains black tea extract, still",
+          "ar": "مشروب شاي مثلج بنكهة الخوخ، يحتوي على سكر ومستخلص الشاي الأسود، غير مكربن"
+        },
+        "price": 2.75,
+        "sourceImage": "https://imageproxy.wolt.com/menu/menu-images/5fca25105c24fec99f677cc5/390c0380-3b14-11eb-925e-5ea26b6ba7ee_fuze_tea_fuze_tea_schwarzer_tee_pfirsich_12_x_0_4l_pet.jpeg"
+      },
+      {
+        "name": {
+          "de": "Durstlöscher Eistee Pfirsich-Geschmack 0,5 l",
+          "en": "Durstlöscher Iced Tea Peach Flavour 0.5 l",
+          "ar": "دورستلوشر شاي مثلج بنكهة الخوخ 0.5 لتر"
+        },
+        "description": {
+          "de": "Eisteegetränk mit Pfirsichgeschmack, Zucker, enthält Schwarzteeextrakt, mit Kohlensäure",
+          "en": "Iced tea drink with peach flavour, sugar, contains black tea extract, carbonated",
+          "ar": "مشروب شاي مثلج بنكهة الخوخ، يحتوي على سكر ومستخلص الشاي الأسود، مكربن"
+        },
+        "price": 2.5,
+        "sourceImage": "https://imageproxy.wolt.com/menu/menu-images/603795ccfb9c250e5dedc6c5/4b40e238-c2bd-11eb-9691-aaf99b2b1067_durstl_scher_eistee_pfirsich_geschmack_0_5l.jpeg"
+      },
+      {
+        "name": {
+          "de": "Haydi Ayran 0,25 l",
+          "en": "Haydi Ayran 0.25 l",
+          "ar": "هايدي عيران 0.25 لتر"
+        },
+        "description": {
+          "de": "Joghurtgetränk, naturbelassen, leicht gesalzen, ohne Zuckerzusatz, ohne Kohlensäure",
+          "en": "Yogurt drink, natural, lightly salted, no added sugar, still",
+          "ar": "مشروب لبن زبادي طبيعي، مملح قليلاً، بدون سكر مضاف، غير مكربن"
+        },
+        "price": 2.5,
+        "sourceImage": "https://imageproxy.wolt.com/menu/menu-images/60858d583d56dd6c946e63f3/31b064ce-a729-11eb-a711-628406f63608_haydi_ayran_0_25l.jpeg"
+      }
+    ]
+  }
+]

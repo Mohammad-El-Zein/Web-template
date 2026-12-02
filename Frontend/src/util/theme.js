@@ -26,7 +26,7 @@ const ACCENT_VARIANTS = {
 const ACCENT_PROPERTIES = ["--accent", "--accent-rgb", "--accent-glow-rgb", "--accent-shadow-rgb", "--on-accent", ...Object.keys(ACCENT_VARIANTS)];
 const PRIMARY_PROPERTIES = ["--primary", "--primary-rgb", "--on-primary", "--primary-text"];
 // Hintergrund der Seite (--fx-bg in index.css)
-const PAGE_BG = "#faf7f2";
+const PAGE_BG = "#ffffff";
 
 // Kontrast nach WCAG: weiße oder dunkle Schrift, je nachdem was besser lesbar ist
 const DARK_TEXT = "#121212";

@@ -248,9 +248,6 @@
     "rights": "All rights reserved."
   },
   "home": {
-    "kickerBoth": "Delivery & pickup",
-    "kickerDelivery": "Delivery",
-    "kickerPickup": "Pickup",
     "orderNow": "Order now",
     "seeMenu": "See the menu",
     "today": "Today",
@@ -263,6 +260,8 @@
     "categoriesTag": "Categories",
     "categoriesTitle": "What would you like?",
     "fullMenu": "View the full menu",
+    "allCategories": "Show all {{count}} categories",
+    "lessCategories": "Show less",
     "dishCount_one": "{{count}} dish",
     "dishCount_other": "{{count}} dishes",
     "aboutMore": "More about us",
@@ -287,5 +286,41 @@
     "accountTag": "Account",
     "legalTag": "Legal",
     "paymentTag": "Payment"
+  },
+  "chat": {
+    "open": "Ask us",
+    "close": "Close chat",
+    "title": "AI assistant",
+    "welcome": "Hi! 👋 I'm the digital assistant of {{name}}. Ask me about dishes, recommendations, calories, opening hours or ordering.",
+    "placeholder": "Your question …",
+    "send": "Send",
+    "thinking": "Writing a reply",
+    "note": "AI answers can be inaccurate. Calories are estimates. For allergies, please ask the restaurant.",
+    "error": "Sorry, that didn't work. Please try again in a moment.",
+    "errorLimit": "You've asked a lot of questions just now. Please try again later.",
+    "errorOff": "The assistant isn't available right now. Feel free to call us!",
+    "suggest": {
+      "popular": "What's popular here?",
+      "light": "Something light and low in calories?",
+      "sport": "What do you recommend for athletes?",
+      "hours": "When are you open?"
+    }
+  },
+  "builder": {
+    "tag": "Pizza builder",
+    "title": "Your pizza",
+    "lead": "Pick your toppings and watch your pizza come together live.",
+    "back": "Back to menu",
+    "base": "Base pizza",
+    "toppings": "Toppings",
+    "count": "{{count}} / {{max}}",
+    "limit": "Up to {{count}} toppings per pizza",
+    "reset": "Remove all toppings",
+    "total": "Total",
+    "add": "Add to cart",
+    "loading": "Loading …",
+    "teaserTitle": "Build your own pizza",
+    "teaserText": "Pick toppings and watch your pizza come together.",
+    "teaserCta": "Start building"
   }
 }

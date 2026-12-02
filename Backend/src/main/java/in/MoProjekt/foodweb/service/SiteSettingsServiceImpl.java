@@ -24,8 +24,11 @@ import in.MoProjekt.foodweb.entity.SiteSettingsEntity.Contact;
 import in.MoProjekt.foodweb.entity.SiteSettingsEntity.Feature;
 import in.MoProjekt.foodweb.entity.SiteSettingsEntity.OpeningHours;
 import in.MoProjekt.foodweb.entity.SiteSettingsEntity.Ordering;
+import in.MoProjekt.foodweb.entity.SiteSettingsEntity.PizzaBuilder;
 import in.MoProjekt.foodweb.entity.SiteSettingsEntity.TimeSlot;
+import in.MoProjekt.foodweb.entity.SiteSettingsEntity.Topping;
 import in.MoProjekt.foodweb.exception.SettingsValidationException;
+import in.MoProjekt.foodweb.repository.FoodRepository;
 import in.MoProjekt.foodweb.repository.SiteSettingsRepository;
 import in.MoProjekt.foodweb.util.UrlCheck;
 import lombok.AllArgsConstructor;
@@ -45,14 +48,24 @@ public class SiteSettingsServiceImpl implements SiteSettingsService {
     private static final int MAX_SLOTS_PER_DAY = 5;
     private static final int MAX_SOCIAL_LINKS = 10;
     private static final double MAX_AMOUNT = 1000;
+    private static final int MAX_TOPPINGS = 40;
+    private static final int MAX_TOPPINGS_PER_PIZZA = 15;
+    private static final int MAX_TOPPING_NAME = 40;
+    private static final double MAX_TOPPING_PRICE = 50;
+    private static final Set<String> TOPPING_LOOKS = Set.of(
+            "salami", "ham", "mushroom", "olive", "pepper", "onion", "corn", "tomato", "basil", "chili",
+            "pineapple", "tuna", "cheese", "spinach", "jalapeno", "egg", "shrimp", "sucuk", "chicken", "broccoli");
 
     private static final Pattern HEX_COLOR = Pattern.compile("^#[0-9a-fA-F]{6}$");
     private static final Pattern TIME = Pattern.compile("^([01]\\d|2[0-3]):[0-5]\\d$");
     private static final Pattern EMAIL = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
     private static final Pattern SOCIAL_KEY = Pattern.compile("^[a-z0-9_-]{1,30}$");
+    // Kein '.', '$', '~' oder '+': die Id ist Teil des Warenkorb-Schlüssels (MongoDB-Map-Key)
+    private static final Pattern TOPPING_ID = Pattern.compile("^[a-z0-9-]{1,30}$");
 
     private final SiteSettingsRepository siteSettingsRepository;
     private final Clock clock;
+    private final FoodRepository foodRepository;
 
     @Override
     public SiteSettingsEntity getSettings() {
@@ -64,6 +77,10 @@ public class SiteSettingsServiceImpl implements SiteSettingsService {
             settings.setAboutImages(notBlank(settings.getAboutImageUrl())
                     ? new ArrayList<>(List.of(settings.getAboutImageUrl().trim()))
                     : new ArrayList<>());
+        }
+        // Ältere Dokumente ohne Pizza-Baukasten -> deaktivierter Standard (nicht speichern)
+        if (settings.getPizzaBuilder() == null) {
+            settings.setPizzaBuilder(SiteSettingsDefaults.pizzaBuilder());
         }
         return settings;
     }
@@ -140,6 +157,11 @@ public class SiteSettingsServiceImpl implements SiteSettingsService {
             }
             s.getOpeningHours().setDays(days);
         }
+        if (s.getPizzaBuilder() != null) {
+            if (s.getPizzaBuilder().getToppings() == null) s.getPizzaBuilder().setToppings(new ArrayList<>());
+            if (s.getPizzaBuilder().getBaseFoodId() == null) s.getPizzaBuilder().setBaseFoodId("");
+            s.getPizzaBuilder().setBaseFoodId(s.getPizzaBuilder().getBaseFoodId().trim());
+        }
         if (s.getRestaurantName() != null) s.setRestaurantName(s.getRestaurantName().trim());
         normalizeAboutImages(s);
     }
@@ -203,6 +225,7 @@ public class SiteSettingsServiceImpl implements SiteSettingsService {
         validateOpeningHours(s.getOpeningHours());
         validateOrdering(s.getOrdering());
         validateLanguages(s.getEnabledLanguages(), s.getDefaultLanguage());
+        validatePizzaBuilder(s.getPizzaBuilder());
 
         texts("imprint", s.getImprint(), MAX_LEGAL_TEXT);
         texts("privacyPolicy", s.getPrivacyPolicy(), MAX_LEGAL_TEXT);
@@ -293,6 +316,52 @@ public class SiteSettingsServiceImpl implements SiteSettingsService {
         }
     }
 
+    // null = Baukasten deaktiviert
+    private void validatePizzaBuilder(PizzaBuilder builder) {
+        if (builder == null) {
+            return;
+        }
+        if (builder.getMaxToppings() < 1 || builder.getMaxToppings() > MAX_TOPPINGS_PER_PIZZA) {
+            fail("pizzaBuilder.maxToppings", "Max toppings must be between 1 and " + MAX_TOPPINGS_PER_PIZZA);
+        }
+        maxLength("pizzaBuilder.baseFoodId", builder.getBaseFoodId(), MAX_NAME_LENGTH);
+        if (builder.isEnabled()) {
+            if (!notBlank(builder.getBaseFoodId())) {
+                fail("pizzaBuilder.baseFoodId", "Base pizza is required");
+            }
+            if (!foodRepository.existsById(builder.getBaseFoodId())) {
+                fail("pizzaBuilder.baseFoodId", "Unknown food: " + builder.getBaseFoodId());
+            }
+        }
+        List<Topping> toppings = builder.getToppings();
+        if (toppings.size() > MAX_TOPPINGS) {
+            fail("pizzaBuilder.toppings", "At most " + MAX_TOPPINGS + " toppings are allowed");
+        }
+        Set<String> ids = new HashSet<>();
+        for (int i = 0; i < toppings.size(); i++) {
+            Topping topping = toppings.get(i);
+            String field = "pizzaBuilder.toppings[" + i + "]";
+            if (topping == null) {
+                fail(field, "Topping is missing");
+            }
+            if (topping.getId() == null || !TOPPING_ID.matcher(topping.getId()).matches()) {
+                fail(field + ".id", "Id may only contain a-z, 0-9 and - (max 30 characters)");
+            }
+            if (!ids.add(topping.getId())) {
+                fail(field + ".id", "Topping id must be unique: " + topping.getId());
+            }
+            if (topping.getName() == null || !notBlank(topping.getName().get("de"))) {
+                fail(field + ".name.de", "German name is required");
+            }
+            texts(field + ".name", topping.getName(), MAX_TOPPING_NAME);
+            amount(field + ".price", topping.getPrice(), MAX_TOPPING_PRICE);
+            if (topping.getLook() == null || !TOPPING_LOOKS.contains(topping.getLook())) {
+                fail(field + ".look", "Unknown look: " + topping.getLook());
+            }
+            url(field + ".imageUrl", topping.getImageUrl());
+        }
+    }
+
     // Mehrsprachiger Text: nur de/en/ar erlaubt, jede Sprache mit Höchstlänge
     private void texts(String field, Map<String, String> texts, int maxLength) {
         if (texts == null) {
@@ -326,8 +395,12 @@ public class SiteSettingsServiceImpl implements SiteSettingsService {
     }
 
     private void amount(String field, double value) {
-        if (Double.isNaN(value) || value < 0 || value > MAX_AMOUNT) {
-            fail(field, "Amount must be between 0 and " + (int) MAX_AMOUNT);
+        amount(field, value, MAX_AMOUNT);
+    }
+
+    private void amount(String field, double value, double max) {
+        if (Double.isNaN(value) || value < 0 || value > max) {
+            fail(field, "Amount must be between 0 and " + (int) max);
         }
     }
 
