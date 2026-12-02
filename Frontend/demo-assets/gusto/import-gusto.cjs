@@ -124,7 +124,8 @@ async function main() {
     imprint: { de: "", en: "", ar: "" }, privacyPolicy: { de: "", en: "", ar: "" }, footerText: {},
     pizzaBuilder: {
       enabled: Boolean(base), baseFoodId: base ? base._id.toHexString() : null, maxToppings: 8,
-      toppings: TOPPINGS.map(([id, de, en, ar, price, look]) => ({ id, name: { de, en, ar }, price, look, imageUrl: toppingUrls[id], active: true })),
+      // Spring Data speichert das Feld "id" eingebetteter Objekte als "_id"
+      toppings: TOPPINGS.map(([id, de, en, ar, price, look]) => ({ _id: id, name: { de, en, ar }, price, look, imageUrl: toppingUrls[id], active: true })),
     },
     updatedAt: new Date(),
     _class: "in.MoProjekt.foodweb.entity.SiteSettingsEntity",
