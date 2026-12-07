@@ -19,3 +19,9 @@ export const updateOrderStatus = async (orderId, orderStatus) => {
     throw error;
   }
 }
+
+// Offene Bestellungen für die Küche (PENDING, PREPARING, READY; nur bar oder bezahlt)
+export const getKitchenOrders = async () => {
+  const response = await api.get('/admin/kitchen/orders');
+  return response.data;
+}

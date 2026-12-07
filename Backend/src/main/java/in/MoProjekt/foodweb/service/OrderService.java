@@ -12,4 +12,7 @@ public interface OrderService {
     List<OrderEntity> getAllOrders();
 
     OrderEntity updateOrderStatus(String orderId, String orderStatus);
+
+    // Für die Küchenansicht (GET /api/admin/kitchen/orders)
+    List<OrderEntity> getKitchenOrders();
 }

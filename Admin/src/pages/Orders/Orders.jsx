@@ -109,6 +109,11 @@ const Orders = () => {
                     <td className="nowrap">
                       <p className="cell-title mono"><bdi>#{order.id.slice(-6).toUpperCase()}</bdi></p>
                       <p className="cell-sub">{formatDate(order.createdAt)}</p>
+                      {order.scheduledFor && (
+                        <p className="cell-preorder">
+                          <i className="bi bi-alarm"></i> {t('orders.scheduledFor', { time: formatDate(order.scheduledFor) })}
+                        </p>
+                      )}
                     </td>
                     <td>
                       <p className="cell-title"><bdi>{order.email}</bdi></p>
@@ -121,7 +126,14 @@ const Orders = () => {
                       ))}
                     </td>
                     <td className="nowrap fw-semibold">{formatPrice(order.amount)}</td>
-                    <td><PaymentBadge status={order.paymentStatus} /></td>
+                    <td>
+                      <PaymentBadge status={order.paymentStatus} />
+                      {/* Ohne Angabe (ältere Bestellungen) gilt Kartenzahlung */}
+                      <p className="cell-sub nowrap">
+                        <i className={`bi ${order.paymentMethod === 'CASH' ? 'bi-cash-coin' : 'bi-credit-card'}`}></i>{' '}
+                        {t(`paymentMethod.${order.paymentMethod === 'CASH' ? 'CASH' : 'CARD'}`)}
+                      </p>
+                    </td>
                     <td>
                       <select className="form-select status-select" value={order.orderStatus || 'PENDING'}
                         aria-label={t('orders.status')} onChange={(e) => changeStatus(order.id, e.target.value)}>

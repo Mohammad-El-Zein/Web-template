@@ -2,19 +2,32 @@
   display: block;
   height: 46px;
   width: auto;
-  max-width: 160px;
+  max-width: 170px;
   object-fit: contain;
 }
 
-/* Text-Logo, wenn kein Logo-Bild hochgeladen ist */
+/* Schriftzug, wenn kein Logo-Bild hochgeladen ist */
 .fx-logo-text {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  line-height: 1;
+}
+
+.fx-logo-mark {
+  flex: none;
+  width: 30px;
+  height: 20px;
+  color: var(--accent);
+}
+
+.fx-logo-name {
   overflow: hidden;
-  font-family: var(--fx-serif);
-  font-style: italic;
+  font-family: var(--fx-script);
   font-weight: 400;
-  font-size: 1.4rem;
-  line-height: 1.1;
+  font-size: 2rem;
+  line-height: 1.15;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -24,7 +37,12 @@
     height: 56px;
   }
 
-  .fx-logo-text {
-    font-size: 1.65rem;
+  .fx-logo-mark {
+    width: 34px;
+    height: 22px;
+  }
+
+  .fx-logo-name {
+    font-size: 2.3rem;
   }
 }

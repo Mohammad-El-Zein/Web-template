@@ -22,9 +22,11 @@ import org.springframework.stereotype.Service;
 import in.MoProjekt.foodweb.entity.SiteSettingsEntity;
 import in.MoProjekt.foodweb.entity.SiteSettingsEntity.Contact;
 import in.MoProjekt.foodweb.entity.SiteSettingsEntity.Feature;
+import in.MoProjekt.foodweb.entity.SiteSettingsEntity.GoogleReviews;
 import in.MoProjekt.foodweb.entity.SiteSettingsEntity.OpeningHours;
 import in.MoProjekt.foodweb.entity.SiteSettingsEntity.Ordering;
 import in.MoProjekt.foodweb.entity.SiteSettingsEntity.PizzaBuilder;
+import in.MoProjekt.foodweb.entity.SiteSettingsEntity.Reservations;
 import in.MoProjekt.foodweb.entity.SiteSettingsEntity.TimeSlot;
 import in.MoProjekt.foodweb.entity.SiteSettingsEntity.Topping;
 import in.MoProjekt.foodweb.exception.SettingsValidationException;
@@ -62,6 +64,9 @@ public class SiteSettingsServiceImpl implements SiteSettingsService {
     private static final Pattern SOCIAL_KEY = Pattern.compile("^[a-z0-9_-]{1,30}$");
     // Kein '.', '$', '~' oder '+': die Id ist Teil des Warenkorb-Schlüssels (MongoDB-Map-Key)
     private static final Pattern TOPPING_ID = Pattern.compile("^[a-z0-9-]{1,30}$");
+    // Google Place IDs bestehen nur aus Buchstaben, Ziffern, '_' und '-' (Teil der Places-URL)
+    private static final Pattern PLACE_ID = Pattern.compile("^[A-Za-z0-9_-]{0,300}$");
+    private static final Set<Integer> SLOT_MINUTES = Set.of(15, 30, 60);
 
     private final SiteSettingsRepository siteSettingsRepository;
     private final Clock clock;
@@ -82,6 +87,8 @@ public class SiteSettingsServiceImpl implements SiteSettingsService {
         if (settings.getPizzaBuilder() == null) {
             settings.setPizzaBuilder(SiteSettingsDefaults.pizzaBuilder());
         }
+        // Neue Felder (Vorbestellung, Zahlarten, Reservierungen, Google) fehlen in älteren Dokumenten
+        SiteSettingsDefaults.fillMissing(settings);
         return settings;
     }
 
@@ -164,6 +171,8 @@ public class SiteSettingsServiceImpl implements SiteSettingsService {
         }
         if (s.getRestaurantName() != null) s.setRestaurantName(s.getRestaurantName().trim());
         normalizeAboutImages(s);
+        // Fehlende neue Felder (ältere Admin-Versionen) = Standardwerte
+        SiteSettingsDefaults.fillMissing(s);
     }
 
     // Leere Einträge entfernen; ohne Liste gilt aboutImageUrl (ältere Clients); aboutImageUrl = erstes Foto
@@ -224,6 +233,8 @@ public class SiteSettingsServiceImpl implements SiteSettingsService {
         validateContact(s.getContact());
         validateOpeningHours(s.getOpeningHours());
         validateOrdering(s.getOrdering());
+        validateReservations(s.getReservations());
+        validateGoogleReviews(s.getGoogleReviews());
         validateLanguages(s.getEnabledLanguages(), s.getDefaultLanguage());
         validatePizzaBuilder(s.getPizzaBuilder());
 
@@ -297,6 +308,28 @@ public class SiteSettingsServiceImpl implements SiteSettingsService {
         }
         amount("ordering.deliveryFee", ordering.getDeliveryFee());
         amount("ordering.minOrderAmount", ordering.getMinOrderAmount());
+        range("ordering.preorderDaysAhead", ordering.getPreorderDaysAhead(), 0, 14);
+        range("ordering.preparationMinutes", ordering.getPreparationMinutes(), 10, 180);
+        if (!ordering.getCashEnabled() && !ordering.getCardEnabled()) {
+            fail("ordering.cashEnabled", "At least one payment method (cash or card) must be enabled");
+        }
+    }
+
+    private void validateReservations(Reservations r) {
+        if (!SLOT_MINUTES.contains(r.getSlotMinutes())) {
+            fail("reservations.slotMinutes", "Slot length must be 15, 30 or 60 minutes");
+        }
+        range("reservations.maxGuests", r.getMaxGuests(), 1, 50);
+        range("reservations.maxDaysAhead", r.getMaxDaysAhead(), 1, 180);
+        range("reservations.maxGuestsPerSlot", r.getMaxGuestsPerSlot(), 1, 500);
+        range("reservations.minLeadMinutes", r.getMinLeadMinutes(), 0, 1440);
+        range("reservations.lastSlotBeforeCloseMinutes", r.getLastSlotBeforeCloseMinutes(), 0, 240);
+    }
+
+    private void validateGoogleReviews(GoogleReviews g) {
+        if (!PLACE_ID.matcher(g.getPlaceId()).matches()) {
+            fail("googleReviews.placeId", "Place ID may only contain letters, digits, _ and - (max 300 characters)");
+        }
     }
 
     private void validateLanguages(List<String> enabled, String defaultLanguage) {
@@ -401,6 +434,12 @@ public class SiteSettingsServiceImpl implements SiteSettingsService {
     private void amount(String field, double value, double max) {
         if (Double.isNaN(value) || value < 0 || value > max) {
             fail(field, "Amount must be between 0 and " + (int) max);
+        }
+    }
+
+    private void range(String field, int value, int min, int max) {
+        if (value < min || value > max) {
+            fail(field, "Value must be between " + min + " and " + max);
         }
     }
 

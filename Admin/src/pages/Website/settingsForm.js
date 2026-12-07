@@ -2,7 +2,7 @@
 
 export const LANGS = ['de', 'en', 'ar'];
 export const DAYS = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
-export const PAGES = ['general', 'home', 'about', 'contact', 'ordering', 'pizza', 'legal'];
+export const PAGES = ['general', 'home', 'about', 'contact', 'ordering', 'reservations', 'pizza', 'legal'];
 
 // Gleiche Grenzen wie im Backend (SiteSettingsServiceImpl)
 export const LIMITS = { name: 100, short: 200, long: 5000, legal: 20000, url: 500, address: 300, phone: 50 };
@@ -14,6 +14,18 @@ export const MAX_TOPPINGS = 40;
 export const MAX_TOPPINGS_PER_PIZZA = 15;
 export const MAX_TOPPING_PRICE = 50;
 export const TOPPING_NAME_LIMIT = 40;
+// Ganzzahlige Felder mit erlaubtem Bereich [min, max], gleiche Grenzen wie im Backend
+export const NUMBER_LIMITS = {
+  'ordering.preorderDaysAhead': [0, 14],
+  'ordering.preparationMinutes': [10, 180],
+  'reservations.maxGuests': [1, 50],
+  'reservations.maxDaysAhead': [1, 180],
+  'reservations.maxGuestsPerSlot': [1, 500],
+  'reservations.minLeadMinutes': [0, 1440],
+  'reservations.lastSlotBeforeCloseMinutes': [0, 240],
+};
+// Erlaubte Länge eines Reservierungs-Zeitfensters in Minuten
+export const SLOT_MINUTES = [15, 30, 60];
 // Aussehen der Zutat auf der animierten Pizza
 export const TOPPING_LOOKS = [
   'salami', 'ham', 'mushroom', 'olive', 'pepper', 'onion', 'corn', 'tomato', 'basil', 'chili',
@@ -76,6 +88,8 @@ export const normalize = (s = {}) => {
   const ordering = s.ordering || {};
   // Fehlt in älteren Daten
   const pizza = s.pizzaBuilder || {};
+  const reservations = s.reservations || {};
+  const googleReviews = s.googleReviews || {};
   const enabled = (s.enabledLanguages || []).filter((l) => LANGS.includes(l));
   return {
     restaurantName: s.restaurantName || '',
@@ -116,6 +130,24 @@ export const normalize = (s = {}) => {
       pickupEnabled: ordering.pickupEnabled ?? true,
       deliveryEnabled: ordering.deliveryEnabled ?? true,
       ordersOnlyDuringOpeningHours: ordering.ordersOnlyDuringOpeningHours ?? false,
+      preorderEnabled: ordering.preorderEnabled ?? true,
+      preorderDaysAhead: ordering.preorderDaysAhead ?? 2,
+      preparationMinutes: ordering.preparationMinutes ?? 30,
+      cashEnabled: ordering.cashEnabled ?? true,
+      cardEnabled: ordering.cardEnabled ?? true,
+    },
+    reservations: {
+      enabled: reservations.enabled ?? true,
+      slotMinutes: reservations.slotMinutes ?? 30,
+      maxGuests: reservations.maxGuests ?? 10,
+      maxDaysAhead: reservations.maxDaysAhead ?? 30,
+      maxGuestsPerSlot: reservations.maxGuestsPerSlot ?? 30,
+      minLeadMinutes: reservations.minLeadMinutes ?? 60,
+      lastSlotBeforeCloseMinutes: reservations.lastSlotBeforeCloseMinutes ?? 60,
+    },
+    googleReviews: {
+      enabled: googleReviews.enabled ?? false,
+      placeId: googleReviews.placeId || '',
     },
     pizzaBuilder: {
       enabled: pizza.enabled ?? false,
@@ -158,7 +190,12 @@ export const toPayload = (d) => ({
     ...d.ordering,
     deliveryFee: toAmount(d.ordering.deliveryFee),
     minOrderAmount: toAmount(d.ordering.minOrderAmount),
+    preorderDaysAhead: toAmount(d.ordering.preorderDaysAhead),
+    preparationMinutes: toAmount(d.ordering.preparationMinutes),
   },
+  reservations: Object.fromEntries(Object.entries(d.reservations)
+    .map(([key, value]) => [key, typeof value === 'boolean' ? value : toAmount(value)])),
+  googleReviews: { ...d.googleReviews, placeId: d.googleReviews.placeId.trim() },
   pizzaBuilder: {
     ...d.pizzaBuilder,
     maxToppings: toAmount(d.pizzaBuilder.maxToppings),
@@ -189,6 +226,20 @@ export const withImageUrl = (d, key, url) => {
 // Wert über einen Pfad wie ['features', 2, 'title'] lesen
 export const getIn = (object, path) => path.reduce((value, key) => value?.[key], object);
 
+// Prüfung vor dem Speichern (das Backend prüft ebenfalls); liefert das erste ungültige Feld oder ''
+export const invalidField = (d) => {
+  const number = Object.keys(NUMBER_LIMITS).find((path) => {
+    const value = getIn(d, path.split('.'));
+    const [min, max] = NUMBER_LIMITS[path];
+    const n = Number(value);
+    return value === '' || !Number.isInteger(n) || n < min || n > max;
+  });
+  if (number) return number;
+  // Mindestens eine Zahlungsart muss eingeschaltet bleiben
+  if (!d.ordering.cashEnabled && !d.ordering.cardEnabled) return 'ordering.cashEnabled';
+  return '';
+};
+
 // Fehlerfeld vom Backend (z. B. "features[2].title.en") -> Seite und Sprache
 const PAGE_BY_FIELD = {
   restaurantName: 'general', slogan: 'general', logoUrl: 'general', faviconUrl: 'general',
@@ -196,6 +247,7 @@ const PAGE_BY_FIELD = {
   heroTitle: 'home', heroSubtitle: 'home', heroImageUrl: 'home', features: 'home',
   aboutTitle: 'about', aboutText: 'about', aboutImageUrl: 'about', aboutImages: 'about',
   contact: 'contact', openingHours: 'contact', ordering: 'ordering', pizzaBuilder: 'pizza',
+  reservations: 'reservations', googleReviews: 'contact',
   imprint: 'legal', privacyPolicy: 'legal', footerText: 'legal',
 };
 
@@ -215,6 +267,13 @@ export const settingsErrorText = (t, field = '', message = '') => {
   if (/^openingHours\.days\.[A-Z]+$/.test(field)) return t('website.errors.tooManySlots', { max: MAX_SLOTS });
   if (field === 'openingHours.timeZone') return t('website.errors.timeZone');
   if (field === 'contact.email') return t('website.errors.email');
+  if (NUMBER_LIMITS[field]) {
+    const [min, max] = NUMBER_LIMITS[field];
+    return t('website.errors.range', { min, max });
+  }
+  if (field === 'reservations.slotMinutes') return t('website.errors.slotMinutes');
+  if (/^ordering\.(cashEnabled|cardEnabled|payment)/.test(field)) return t('website.errors.paymentMethods');
+  if (field.startsWith('googleReviews.')) return t('website.errors.placeId');
   if (field.startsWith('ordering.')) return t('website.errors.amount');
   if (field === 'pizzaBuilder.baseFoodId') return t('website.errors.pizzaBaseFood');
   if (field === 'pizzaBuilder.maxToppings') return t('website.errors.pizzaMaxToppings', { max: MAX_TOPPINGS_PER_PIZZA });

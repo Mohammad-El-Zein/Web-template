@@ -1,0 +1,117 @@
+/* Bausteine des orientalischen Designs (Torbogen, Sternmuster, Arkaden-Kante, Trenner) */
+
+.fx-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Inhalt in Torbogen-Form */
+.fx-arch {
+  clip-path: url(#fx-arch);
+}
+
+/* Goldene Linie um den Bogen, 10px Abstand nach außen */
+.fx-archlines {
+  position: absolute;
+  inset: -10px -10px 0;
+  width: calc(100% + 20px);
+  height: calc(100% + 10px);
+  overflow: visible;
+  color: var(--accent);
+  pointer-events: none;
+}
+
+/* Sternmuster in der Akzentfarbe (Maske, damit es jede Markenfarbe annimmt) */
+.fx-star-pat {
+  background-color: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23000' stroke-width='1'%3E%3Crect x='24' y='24' width='40' height='40'/%3E%3Crect x='24' y='24' width='40' height='40' transform='rotate(45 44 44)'/%3E%3Ccircle cx='44' cy='44' r='10'/%3E%3Cpath d='M0 0l24 24M88 0L64 24M0 88l24-24M88 88L64 64'/%3E%3C/g%3E%3C/svg%3E") repeat 0 0 / 88px 88px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23000' stroke-width='1'%3E%3Crect x='24' y='24' width='40' height='40'/%3E%3Crect x='24' y='24' width='40' height='40' transform='rotate(45 44 44)'/%3E%3Ccircle cx='44' cy='44' r='10'/%3E%3Cpath d='M0 0l24 24M88 0L64 24M0 88l24-24M88 88L64 64'/%3E%3C/g%3E%3C/svg%3E") repeat 0 0 / 88px 88px;
+  pointer-events: none;
+}
+
+/* Kante aus kleinen Bögen zwischen zwei Flächen; Farbe über --c */
+.fx-arcade {
+  position: relative;
+  z-index: 2;
+  height: 34px;
+  margin-top: -34px;
+  background: var(--c, #fff);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='34' viewBox='0 0 56 34'%3E%3Cpath d='M0 34V20C0 11 15 6 28 0c13 6 28 11 28 20v14z'/%3E%3C/svg%3E") repeat-x bottom / 56px 34px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='34' viewBox='0 0 56 34'%3E%3Cpath d='M0 34V20C0 11 15 6 28 0c13 6 28 11 28 20v14z'/%3E%3C/svg%3E") repeat-x bottom / 56px 34px;
+}
+
+/* Stern mit zwei auslaufenden Linien unter einer Überschrift */
+.fx-orn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 22px;
+  color: var(--accent);
+}
+
+.fx-orn::before,
+.fx-orn::after {
+  content: "";
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent));
+}
+
+.fx-orn::after {
+  transform: scaleX(-1);
+}
+
+.fx-orn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Trenner zwischen zwei weißen Bereichen */
+.fx-sep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--accent);
+}
+
+.fx-sep::before,
+.fx-sep::after {
+  content: "";
+  width: min(38%, 420px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent));
+}
+
+.fx-sep::after {
+  transform: scaleX(-1);
+}
+
+.fx-sep svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Kopf eines Bereichs: Zierzeile, Überschrift, Text, Stern (zentriert) */
+.fx-title {
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.fx-title .fx-h2 {
+  margin: 8px 0 16px;
+}
+
+.fx-title .fx-sub {
+  margin: 0 auto;
+}
+
+.fx-sub {
+  max-width: 40em;
+  color: var(--fx-muted);
+  font-size: 1.1rem;
+}

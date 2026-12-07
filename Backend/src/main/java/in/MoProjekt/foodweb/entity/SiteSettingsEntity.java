@@ -56,6 +56,10 @@ public class SiteSettingsEntity {
     private Ordering ordering;
     // Pizza-Baukasten; null = deaktiviert
     private PizzaBuilder pizzaBuilder;
+    // Tischreservierungen; null (ältere Dokumente) = Standardwerte
+    private Reservations reservations;
+    // Google-Bewertungen über die Places API; null = Standard (aus)
+    private GoogleReviews googleReviews;
 
     private List<String> enabledLanguages;
     private String defaultLanguage;
@@ -123,6 +127,46 @@ public class SiteSettingsEntity {
         private boolean deliveryEnabled;
         // Nur wenn true werden Bestellungen außerhalb der Öffnungszeiten abgelehnt
         private boolean ordersOnlyDuringOpeningHours;
+        // Neue Felder: null (ältere Dokumente) = Standardwert aus SiteSettingsDefaults
+        private Boolean preorderEnabled;
+        // 0 = nur später am selben Tag
+        private Integer preorderDaysAhead;
+        // Frühester Abhol-/Lieferzeitpunkt = jetzt + diese Minuten
+        private Integer preparationMinutes;
+        // Barzahlung bei Abholung / Lieferung
+        private Boolean cashEnabled;
+        // Online-Zahlung mit Stripe
+        private Boolean cardEnabled;
+    }
+
+    // null-Felder (ältere Dokumente) = Standardwert aus SiteSettingsDefaults
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Reservations {
+        private Boolean enabled;
+        // 15, 30 oder 60
+        private Integer slotMinutes;
+        // Pro Reservierung
+        private Integer maxGuests;
+        private Integer maxDaysAhead;
+        // Summe der Gäste (PENDING + CONFIRMED) pro Datum + Uhrzeit
+        private Integer maxGuestsPerSlot;
+        // Zeitfenster muss frühestens jetzt + diese Minuten beginnen
+        private Integer minLeadMinutes;
+        // Letztes buchbares Zeitfenster = Schließzeit - diese Minuten
+        private Integer lastSlotBeforeCloseMinutes;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class GoogleReviews {
+        private Boolean enabled;
+        // Google Place ID, z. B. "ChIJ..."
+        private String placeId;
     }
 
     @Data

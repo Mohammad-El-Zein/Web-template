@@ -1,0 +1,137 @@
+/* Laufband der Bewertungen: weiße Karten mit Goldrand und Bogen oben */
+.fx-marquee {
+  overflow: hidden;
+  padding: 56px 0 20px;
+}
+
+.fx-marquee-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: fx-marquee var(--duration, 48s) linear infinite;
+}
+
+.fx-marquee:hover .fx-marquee-track,
+.fx-marquee:focus-within .fx-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes fx-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+html[dir="rtl"] .fx-marquee-track {
+  animation-name: fx-marquee-rtl;
+}
+
+@keyframes fx-marquee-rtl {
+  to {
+    transform: translateX(50%);
+  }
+}
+
+.fx-rev {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 360px;
+  margin: 0;
+  padding: 54px 30px 28px;
+  border: 1px solid rgba(var(--accent-rgb), 0.5);
+  border-radius: 200px 200px 22px 22px;
+  background: #fff;
+  box-shadow: 0 24px 40px -28px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.fx-rev-q {
+  display: block;
+  height: 30px;
+  font: 700 64px/0.6 var(--fx-serif);
+  color: var(--accent);
+}
+
+.fx-rev blockquote {
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 10px 0 16px;
+  font: italic 600 1.08rem/1.55 var(--fx-serif);
+  color: #1a1a1a;
+}
+
+html[lang="ar"] .fx-rev blockquote {
+  font-style: normal;
+}
+
+.fx-rev-stars {
+  margin-top: auto;
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+
+.fx-rev-stars span {
+  color: #ddd;
+}
+
+.fx-rev figcaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  text-align: start;
+}
+
+.fx-rev figcaption b {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.fx-rev figcaption small {
+  display: block;
+  color: var(--fx-muted);
+  font-size: 0.8rem;
+}
+
+.fx-rev-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--accent-on-dark);
+  font-weight: 700;
+  object-fit: cover;
+}
+
+.fx-marquee-note {
+  margin: 26px 0 0;
+  color: var(--fx-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .fx-rev {
+    width: 290px;
+    padding: 46px 22px 24px;
+  }
+}
+
+/* Ohne Bewegung: von Hand seitlich scrollen */
+@media (prefers-reduced-motion: reduce) {
+  .fx-marquee {
+    overflow-x: auto;
+  }
+
+  .fx-marquee-track {
+    animation: none;
+    padding-inline: var(--fx-gutter);
+  }
+}

@@ -1,4 +1,4 @@
-/* Sprachauswahl in der Menüleiste: dunkel auf der hellen Leiste, hell über dem Foto (siehe .on-photo) */
+/* Sprachauswahl in der Menüleiste (dunkle Leiste) */
 .lang-switcher {
   position: relative;
 }
@@ -20,16 +20,17 @@
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.fx-nav.on-photo .lang-trigger {
-  border-color: color-mix(in srgb, var(--fx-on-photo) 50%, transparent);
-  background: color-mix(in srgb, var(--fx-on-photo) 8%, transparent);
-  color: var(--fx-on-photo);
+/* Menüleiste ist immer dunkel: goldener Rand, helle Schrift */
+.fx-nav .lang-trigger {
+  border-color: rgba(var(--accent-rgb), 0.4);
+  background: transparent;
+  color: #e6e6e6;
 }
 
 .lang-trigger:hover,
 .lang-trigger.open,
-.fx-nav.on-photo .lang-trigger:hover,
-.fx-nav.on-photo .lang-trigger.open {
+.fx-nav .lang-trigger:hover,
+.fx-nav .lang-trigger.open {
   border-color: var(--accent);
 }
 

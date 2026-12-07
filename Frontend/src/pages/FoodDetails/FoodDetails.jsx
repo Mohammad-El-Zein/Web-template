@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import { fetchFoodDetails } from "../../service/foodService";
 import { toast } from "react-toastify";
 import { StoreContext } from "../../context/StoreContext";
+import { formatPrice } from "../../util/format";
 import "./FoodDetails.css";
 import { useTranslation } from "react-i18next";
 import FoodImage from "../../components/FoodImage/FoodImage";
@@ -66,7 +67,7 @@ const FoodDetails = () => {
           <div className="fx-detail-info">
             {categoryName(data) && <span className="fx-tag">{categoryName(data)}</span>}
             <h1 className="fx-h1">{name}</h1>
-            {data.price != null && <p className="fx-detail-price">{Number(data.price).toFixed(2)} €</p>}
+            {data.price != null && <p className="fx-detail-price">{formatPrice(data.price, lang)}</p>}
             {desc && <p className="fx-detail-desc">{desc}</p>}
 
             <div className="fx-detail-ai">

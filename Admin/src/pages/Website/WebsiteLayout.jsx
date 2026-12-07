@@ -9,7 +9,7 @@ import { apiErrorCode, apiErrorField, apiErrorMessage } from '../../utils/apiErr
 import ConfirmDialog from '../../components/common/ConfirmDialog';
 import { WebsiteContext } from './WebsiteContext';
 import {
-  fieldLocation, getIn, LANGS, normalize, settingsErrorText, toPayload, TRANSLATE_LIMIT, withImageUrl,
+  fieldLocation, getIn, invalidField, LANGS, normalize, settingsErrorText, toPayload, TRANSLATE_LIMIT, withImageUrl,
 } from './settingsForm';
 
 // Lädt die Einstellungen einmal und teilt sie mit allen Website-Seiten,
@@ -135,6 +135,11 @@ const WebsiteLayout = () => {
     const names = draft.contact.socialLinks.map((link) => link.name.trim()).filter(Boolean);
     if (new Set(names).size !== names.length) {
       showError('contact.socialLinks', t('website.contact.duplicateSocial'));
+      return;
+    }
+    const invalid = invalidField(draft);
+    if (invalid) {
+      showError(invalid, settingsErrorText(t, invalid));
       return;
     }
     setSaving(true);

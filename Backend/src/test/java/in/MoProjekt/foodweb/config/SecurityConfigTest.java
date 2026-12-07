@@ -37,6 +37,17 @@ import in.MoProjekt.foodweb.exception.CategoryException;
 import in.MoProjekt.foodweb.io.CategoryResponse;
 import in.MoProjekt.foodweb.service.CategoryService;
 import in.MoProjekt.foodweb.controller.AdminOrderController;
+import in.MoProjekt.foodweb.controller.AdminKitchenController;
+import in.MoProjekt.foodweb.controller.AdminReservationController;
+import in.MoProjekt.foodweb.controller.GoogleReviewsController;
+import in.MoProjekt.foodweb.controller.ReservationController;
+import in.MoProjekt.foodweb.entity.ReservationEntity;
+import in.MoProjekt.foodweb.exception.ReservationException;
+import in.MoProjekt.foodweb.io.GoogleReviewsResponse;
+import in.MoProjekt.foodweb.io.ReservationResponse;
+import in.MoProjekt.foodweb.io.ReservationSlotsResponse;
+import in.MoProjekt.foodweb.service.GoogleReviewsService;
+import in.MoProjekt.foodweb.service.ReservationService;
 import in.MoProjekt.foodweb.controller.AdminSettingsController;
 import in.MoProjekt.foodweb.controller.AiController;
 import in.MoProjekt.foodweb.controller.FoodController;
@@ -67,7 +78,8 @@ import in.MoProjekt.foodweb.util.JwtUtil;
 @WebMvcTest(controllers = { FoodController.class, AdminOrderController.class, AiController.class, AdminController.class, UserController.class,
         SiteSettingsController.class, AdminSettingsController.class, OrderController.class,
         CategoryController.class, AdminCategoryController.class, AdminImageController.class,
-        ReviewController.class, AdminReviewController.class })
+        ReviewController.class, AdminReviewController.class, ReservationController.class, AdminReservationController.class,
+        AdminKitchenController.class, GoogleReviewsController.class })
 @Import({ SecurityConfig.class, JwtAuthenticationFilter.class, JwtUtil.class, AppUserDetailsService.class, RateLimiter.class })
 @TestPropertySource(properties = {
         "jwt.secret.key=dGVzdFNlY3JldEtleUZvclVuaXRUZXN0c09ubHlOb3RQcm9kdWN0aW9uMTIzNDU2",
@@ -93,6 +105,8 @@ class SecurityConfigTest {
     @MockitoBean private CategoryService categoryService;
     @MockitoBean private ImageStorage imageStorage;
     @MockitoBean private ReviewService reviewService;
+    @MockitoBean private ReservationService reservationService;
+    @MockitoBean private GoogleReviewsService googleReviewsService;
 
     @BeforeEach
     void setUp() throws Exception {
@@ -425,5 +439,121 @@ class SecurityConfigTest {
                 .header("Origin", "https://evil.example.com")
                 .header("Access-Control-Request-Method", "GET"))
                 .andExpect(status().isForbidden());
+    }
+
+    private static final String RESERVATION = "{\"name\":\"Lena\",\"phone\":\"0231 12345\",\"date\":\"2025-01-16\","
+            + "\"time\":\"19:00\",\"guests\":4}";
+
+    @Test
+    void reservationsArePublic() throws Exception {
+        when(reservationService.getSlots("2025-01-16")).thenReturn(new ReservationSlotsResponse("2025-01-16", true, true,
+                List.of(new ReservationSlotsResponse.Slot("18:00", false), new ReservationSlotsResponse.Slot("18:30", true))));
+        when(reservationService.createReservation(any())).thenReturn(ReservationResponse.builder()
+                .id("r1").name("Lena").date("2025-01-16").time("19:00").guests(4).status("PENDING").build());
+
+        mvc.perform(get("/api/reservations/slots").param("date", "2025-01-16").header("Authorization", "Bearer kaputt"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.date").value("2025-01-16"))
+                .andExpect(jsonPath("$.enabled").value(true))
+                .andExpect(jsonPath("$.open").value(true))
+                .andExpect(jsonPath("$.slots[0].time").value("18:00"))
+                .andExpect(jsonPath("$.slots[0].available").value(false))
+                .andExpect(jsonPath("$.slots[1].available").value(true));
+        mvc.perform(post("/api/reservations").header("X-Real-IP", "10.0.0.1")
+                .contentType(MediaType.APPLICATION_JSON).content(RESERVATION))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").value("r1"))
+                .andExpect(jsonPath("$.status").value("PENDING"))
+                .andExpect(jsonPath("$.phone").doesNotExist());
+    }
+
+    @Test
+    void reservationErrorsReturnJson() throws Exception {
+        when(reservationService.createReservation(any()))
+                .thenThrow(new ReservationException(ReservationException.SLOT_FULL, "Not enough free seats at this time"));
+        mvc.perform(post("/api/reservations").header("X-Real-IP", "10.0.0.2")
+                .contentType(MediaType.APPLICATION_JSON).content(RESERVATION))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("SLOT_FULL"))
+                .andExpect(jsonPath("$.message").value("Not enough free seats at this time"));
+
+        org.mockito.Mockito.doThrow(ReservationException.invalidInput("phone", "Phone must have 5 to 30 characters"))
+                .when(reservationService).createReservation(any());
+        mvc.perform(post("/api/reservations").header("X-Real-IP", "10.0.0.2")
+                .contentType(MediaType.APPLICATION_JSON).content(RESERVATION))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("INVALID_INPUT"))
+                .andExpect(jsonPath("$.field").value("phone"));
+
+        when(reservationService.getSlots("gestern"))
+                .thenThrow(new ReservationException(ReservationException.INVALID_DATE, "Date is not bookable"));
+        mvc.perform(get("/api/reservations/slots").param("date", "gestern"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("INVALID_DATE"));
+    }
+
+    @Test
+    void reservationsAreRateLimitedPerIp() throws Exception {
+        for (int i = 0; i < 10; i++) {
+            mvc.perform(post("/api/reservations").header("X-Real-IP", "10.0.0.3")
+                    .contentType(MediaType.APPLICATION_JSON).content(RESERVATION)).andExpect(status().isCreated());
+        }
+        mvc.perform(post("/api/reservations").header("X-Real-IP", "10.0.0.3")
+                .contentType(MediaType.APPLICATION_JSON).content(RESERVATION)).andExpect(status().isTooManyRequests());
+        // Andere IP ist nicht betroffen
+        mvc.perform(post("/api/reservations").header("X-Real-IP", "10.0.0.4")
+                .contentType(MediaType.APPLICATION_JSON).content(RESERVATION)).andExpect(status().isCreated());
+    }
+
+    @Test
+    void onlyAdminsCanManageReservations() throws Exception {
+        when(reservationService.readReservations(null, null, "PENDING")).thenReturn(List.of(ReservationEntity.builder()
+                .id("r1").name("Lena").phone("0231 12345").date("2025-01-16").time("19:00").guests(4).status("PENDING").build()));
+        when(reservationService.updateStatus("r1", "CONFIRMED"))
+                .thenReturn(ReservationEntity.builder().id("r1").status("CONFIRMED").build());
+
+        mvc.perform(get("/api/admin/reservations")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/admin/reservations").header("Authorization", token("user@test.de"))).andExpect(status().isForbidden());
+        mvc.perform(get("/api/admin/reservations").param("status", "PENDING").header("Authorization", token("admin@test.de")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].phone").value("0231 12345"))
+                .andExpect(jsonPath("$[0].guests").value(4));
+
+        String body = "{\"status\":\"CONFIRMED\"}";
+        mvc.perform(patch("/api/admin/reservations/r1/status").header("Authorization", token("user@test.de"))
+                .contentType(MediaType.APPLICATION_JSON).content(body)).andExpect(status().isForbidden());
+        mvc.perform(patch("/api/admin/reservations/r1/status").header("Authorization", token("admin@test.de"))
+                .contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("CONFIRMED"));
+
+        mvc.perform(delete("/api/admin/reservations/r1")).andExpect(status().isUnauthorized());
+        mvc.perform(delete("/api/admin/reservations/r1").header("Authorization", token("admin@test.de")))
+                .andExpect(status().isNoContent());
+        verify(reservationService).deleteReservation("r1");
+    }
+
+    @Test
+    void onlyAdminsSeeTheKitchen() throws Exception {
+        when(orderService.getKitchenOrders()).thenReturn(List.of());
+        mvc.perform(get("/api/admin/kitchen/orders")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/admin/kitchen/orders").header("Authorization", token("user@test.de"))).andExpect(status().isForbidden());
+        mvc.perform(get("/api/admin/kitchen/orders").header("Authorization", token("admin@test.de"))).andExpect(status().isOk());
+    }
+
+    @Test
+    void googleReviewsArePublicAnd204WhenNotConfigured() throws Exception {
+        when(googleReviewsService.getReviews("de")).thenReturn(java.util.Optional.empty());
+        mvc.perform(get("/api/reviews/google")).andExpect(status().isNoContent());
+
+        when(googleReviewsService.getReviews("ar")).thenReturn(java.util.Optional.of(GoogleReviewsResponse.builder()
+                .rating(4.5).total(1234).mapsUrl("https://maps.google.com/?cid=1")
+                .reviews(List.of(GoogleReviewsResponse.Review.builder().author("Omar").rating(5).text("ممتاز").build()))
+                .build()));
+        mvc.perform(get("/api/reviews/google").param("lang", "ar").header("Authorization", "Bearer kaputt"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.rating").value(4.5))
+                .andExpect(jsonPath("$.total").value(1234))
+                .andExpect(jsonPath("$.reviews[0].author").value("Omar"));
     }
 }

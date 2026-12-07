@@ -54,3 +54,11 @@ export const getCartData = async (token) => {
     console.error("Fehler beim Abrufen des Warenkorbinhalts", error);
   }
 };
+// Warenkorb im Backend leeren (nach einer abgeschlossenen Bestellung)
+export const clearCartData = async (token) => {
+  try {
+    await axios.delete(API_URL, { headers: { Authorization: `Bearer ${token}` } });
+  } catch (error) {
+    console.error("Warenkorb konnte nicht geleert werden", error);
+  }
+};

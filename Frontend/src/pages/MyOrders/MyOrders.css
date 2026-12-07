@@ -52,9 +52,14 @@ html[lang="ar"] .fx-order-status {
   background: var(--fx-accent-soft);
 }
 
+.fx-order-status.is-ready {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
 .fx-order-status.is-delivered {
   background: var(--primary);
-  color: var(--on-primary);
+  color: var(--accent-on-dark);
 }
 
 .fx-order-status.is-cancelled {
@@ -86,4 +91,13 @@ html[lang="ar"] .fx-order-status {
   .fx-orders {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+.fx-order-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0 0 var(--s-3);
+  color: var(--fx-muted);
+  font-size: 0.9rem;
 }

@@ -1,8 +1,15 @@
-/* Footer: dunkler, warmer Ton, Spalten mit feinen Linien getrennt */
+/* Footer: schwarz mit Bogenkante oben, goldene Akzente, Spalten mit feinen Linien getrennt */
 .fx-footer {
+  position: relative;
   padding-block: var(--s-8) var(--s-6);
-  background: var(--fx-dark);
+  background: var(--primary);
   color: var(--fx-dark-ink);
+}
+
+.fx-footer > .fx-arcade {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
 }
 
 .fx-footer-grid {
@@ -26,16 +33,18 @@
 
 .fx-footer .fx-label {
   margin-bottom: var(--s-2);
-  color: color-mix(in srgb, var(--accent) 80%, var(--fx-dark-ink));
+  color: var(--accent-on-dark);
 }
 
 .fx-footer-name {
-  margin: 0;
-  font-family: var(--fx-serif);
-  font-style: italic;
-  font-size: 2.5rem;
-  line-height: 1.05;
-  overflow-wrap: anywhere;
+  display: inline-flex;
+  max-width: 100%;
+  color: #fff;
+  text-decoration: none;
+}
+
+.fx-footer-name:hover {
+  color: #fff;
 }
 
 .fx-footer-text {
@@ -65,16 +74,16 @@
 }
 
 .fx-social a:hover {
-  background: var(--fx-dark-ink);
-  border-color: var(--fx-dark-ink);
-  color: var(--fx-dark);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--primary);
 }
 
 .fx-footer-today {
   margin: 0;
-  font-family: var(--fx-cond);
+  font-family: var(--fx-serif);
   font-weight: 700;
-  font-size: 2rem;
+  font-size: 1.8rem;
   line-height: 1.1;
 }
 
@@ -89,7 +98,7 @@
 }
 
 .fx-footer-link:hover {
-  color: var(--fx-dark-ink);
+  color: var(--accent-on-dark);
 }
 
 .fx-footer a:focus-visible {

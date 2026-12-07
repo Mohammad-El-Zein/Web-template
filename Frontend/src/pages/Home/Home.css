@@ -1,717 +1,1000 @@
-/* Startseite (mobil zuerst, ab 901px Desktop) */
+/* Startseite im orientalischen Stil: schwarzer Start, darunter Weiß mit schwarzen Inseln */
 
-/* ---------- Startbild: echtes Pizzafoto, Text daneben ----------
-   Handy/Tablet: Foto oben (ganze Pizza sichtbar), Text darunter.
-   Ab 1024px: Foto rechts (wächst mit dem Bildschirm), Text links. */
+.fx-home {
+  overflow: hidden;
+}
+
+.fx-block {
+  position: relative;
+  padding-block: clamp(80px, 9vw, 110px);
+}
+
+/* ---------- Start (schwarz) ---------- */
 .fx-hero {
   position: relative;
   display: flex;
   flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: var(--fx-nav-h);
+  background:
+    radial-gradient(48% 62% at 73% 50%, rgba(var(--accent-rgb), 0.26), transparent 62%),
+    radial-gradient(40% 50% at 0% 100%, rgba(var(--accent-rgb), 0.08), transparent 70%),
+    var(--primary);
+  color: #fff;
   overflow: hidden;
-  background: #16110c;
-  color: var(--fx-on-photo);
 }
 
-.fx-hero-img {
-  display: block;
-  width: 100%;
-  max-width: none;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  max-height: 60svh;
-  object-fit: cover;
-  object-position: 72% 50%;
-  /* Unten weich in den dunklen Hintergrund auslaufen */
-  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+html[dir="rtl"] .fx-hero {
+  background:
+    radial-gradient(48% 62% at 27% 50%, rgba(var(--accent-rgb), 0.26), transparent 62%),
+    radial-gradient(40% 50% at 100% 100%, rgba(var(--accent-rgb), 0.08), transparent 70%),
+    var(--primary);
 }
 
-/* Abdunkeln oben, damit Logo und Menü lesbar bleiben */
-.fx-hero-shade {
+.fx-hero-pat {
   position: absolute;
-  inset: 0 0 auto;
-  height: 150px;
-  background: linear-gradient(180deg, rgba(12, 10, 8, 0.7), transparent);
-  pointer-events: none;
+  inset: 0;
+  opacity: 0.11;
+  -webkit-mask-image: radial-gradient(60% 75% at 70% 50%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(60% 75% at 70% 50%, #000 20%, transparent 75%);
 }
 
 .fx-hero-grid {
   position: relative;
-  width: min(var(--fx-max), 100% - 2 * var(--fx-gutter));
-  margin: -40px auto 0;
-  padding-block: 0 var(--s-7);
+  z-index: 2;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 30px;
+  padding-block: 40px 70px;
 }
 
-.fx-hero:not(.has-photo) .fx-hero-grid {
-  margin-top: 0;
-  padding-top: calc(var(--fx-nav-h) + var(--s-7));
-}
-
-.fx-hero-content {
-  max-width: 680px;
-}
-
-.fx-kicker {
+.fx-hero-hello {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin: 0 0 var(--s-4);
-  font-family: var(--fx-cond);
-  font-weight: 700;
-  font-size: clamp(0.78rem, 0.3vw + 0.7rem, 1rem);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--accent);
+  gap: 18px;
+  font-size: clamp(2.1rem, 3.4vw, 2.75rem);
+  justify-content: flex-start;
 }
 
-.fx-kicker::before {
+.fx-hero-hello::after {
   content: "";
-  width: 40px;
-  height: 2px;
-  background: currentColor;
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent);
 }
 
-/* Überschrift wächst mit dem Bildschirm: ~42px Handy, ~83px Laptop, ~100px+ Monitor */
+/* Zierzeile ist immer rechts-nach-links: Linie steht deshalb links vom Text */
+html[dir="ltr"] .fx-hero-hello {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+html[dir="ltr"] .fx-hero-hello::after {
+  background: linear-gradient(270deg, var(--accent), transparent);
+}
+
 .fx-hero-title {
-  margin: 0;
+  margin: 14px 0 24px;
   font-family: var(--fx-serif);
   font-weight: 800;
-  font-size: clamp(2.6rem, 4.2vw + 1.4rem, 8rem);
-  line-height: 0.98;
-  letter-spacing: -0.04em;
+  font-size: clamp(2.6rem, 5.3vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
   overflow-wrap: break-word;
-  hyphens: auto;
 }
 
-.fx-hero-accent {
-  color: var(--accent);
+.fx-hero-title em {
+  font-style: italic;
+  font-weight: 700;
+  color: var(--accent-on-dark);
+}
+
+html[lang="ar"] .fx-hero-title {
+  font-family: var(--fx-arabic);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+html[lang="ar"] .fx-hero-title em {
+  font-style: normal;
 }
 
 .fx-hero-lead {
-  max-width: 34ch;
-  margin: var(--s-4) 0 0;
-  font-size: clamp(1.05rem, 0.6vw + 0.85rem, 1.6rem);
-  line-height: 1.5;
-  opacity: 0.88;
+  max-width: 31em;
+  margin: 0;
+  color: #b3b3b3;
+  font-size: 1.15rem;
 }
 
 .fx-hero-actions {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: var(--s-3) var(--s-5);
-  margin-top: var(--s-6);
+  gap: 14px;
+  margin-top: 34px;
 }
 
-/* Telefon als weiße Pille (wie ein Bestell-Hotline-Knopf) */
-.fx-hero-phone {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 6px 22px 6px 6px;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #1a1a1a;
-  font-weight: 800;
-  font-size: 1.05rem;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+.fx-facts {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 46px;
+  border: 1px solid rgba(var(--accent-rgb), 0.32);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.02);
 }
 
-html[dir="rtl"] .fx-hero-phone {
-  padding: 6px 6px 6px 22px;
+.fx-facts > div {
+  padding: 16px 24px;
+  border-inline-start: 1px solid rgba(var(--accent-rgb), 0.32);
+  color: #9a9a9a;
+  font-size: 0.85rem;
 }
 
-.fx-hero-phone:hover {
-  color: #1a1a1a;
-  transform: translateY(-2px);
-  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.6);
+.fx-facts > div:first-child {
+  border-inline-start: 0;
 }
 
-.fx-hero-phone i {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--primary);
-  color: var(--on-primary);
-  font-size: 0.95rem;
+.fx-facts strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #fff;
+  font: 700 1.35rem var(--fx-serif);
 }
 
-.fx-link-light {
-  color: var(--fx-on-photo);
+.fx-hero-stars {
+  color: var(--accent-on-dark);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
 }
 
-.fx-link-light:hover {
-  color: var(--fx-on-photo);
+/* Torbogen mit Gericht */
+.fx-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 470px;
 }
 
-/* Heute geöffnet: kleine Zeile unter den Knöpfen */
-.fx-hero-hours {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: var(--s-5) 0 0;
-  font-size: 0.95rem;
-  opacity: 0.85;
+.fx-archbox {
+  position: relative;
+  width: 280px;
+  height: 380px;
 }
 
-.fx-hero-hours::before {
+.fx-archbox .fx-archlines {
+  inset: -16px -16px 0;
+  width: calc(100% + 32px);
+  height: calc(100% + 16px);
+}
+
+.fx-archbox .fx-lines-outer {
+  inset: -34px -34px 0;
+  width: calc(100% + 68px);
+  height: calc(100% + 34px);
+  opacity: 0.45;
+}
+
+.fx-archbox-in {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(55% 45% at 50% 62%, rgba(var(--accent-rgb), 0.36), #141414 60%, #0a0a0a 100%);
+}
+
+.fx-archbox-pat {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+}
+
+.fx-rosette {
+  position: absolute;
+  inset-inline-start: 50%;
+  top: 58%;
+  width: 320px;
+  height: 320px;
+  margin: -160px 0 0 -160px;
+  color: var(--accent);
+  opacity: 0.55;
+  animation: fx-spin 80s linear infinite;
+}
+
+html[dir="rtl"] .fx-rosette {
+  margin: -160px -160px 0 0;
+}
+
+@keyframes fx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fx-lantern {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 46px;
+  margin-left: -23px;
+  filter: drop-shadow(0 0 18px rgba(255, 190, 90, 0.65));
+}
+
+.fx-plate {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: -30px;
+  width: 390px;
+  max-width: none;
+  margin-left: -195px;
+  filter: drop-shadow(0 40px 40px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 50px rgba(var(--accent-rgb), 0.18));
+  animation: fx-float 6s ease-in-out infinite;
+}
+
+@keyframes fx-float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.fx-hero-tag {
+  position: absolute;
+  z-index: 3;
+  padding: 12px 16px;
+  border: 1px solid rgba(var(--accent-rgb), 0.32);
+  border-radius: 18px;
+  background: rgba(10, 10, 10, 0.85);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #eee;
+}
+
+.fx-hero-tag b {
+  display: block;
+  font: 700 1.1rem var(--fx-serif);
+  line-height: 1.2;
+  color: #fff;
+}
+
+.fx-hero-tag span {
+  font-size: 0.82rem;
+  color: #a6a6a6;
+}
+
+.fx-tag-open {
+  inset-inline-end: -8px;
+  bottom: 40px;
+}
+
+.fx-tag-open b::before {
   content: "";
+  display: inline-block;
   width: 8px;
   height: 8px;
+  margin-inline-end: 8px;
   border-radius: 50%;
-  background: var(--fx-muted);
+  background: #8a8a8a;
+  vertical-align: middle;
 }
 
-.fx-hero-hours.is-open::before {
-  background: #43c463;
-  box-shadow: 0 0 0 4px rgba(67, 196, 99, 0.22);
+.fx-tag-open b.is-open::before {
+  background: var(--accent-on-dark);
+  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.22);
 }
 
-/* Handy: Knöpfe volle Breite, gut mit dem Daumen erreichbar */
-@media (max-width: 599px) {
-  .fx-hero-actions .fx-btn,
-  .fx-hero-phone {
-    flex: 1 1 100%;
-    justify-content: center;
-  }
-
-  .fx-hero-phone {
-    padding-inline: 6px;
-  }
+.fx-tag-badge {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  inset-inline-start: -46px;
+  top: 140px;
 }
 
-/* Tablet: breiteres Foto */
-@media (min-width: 600px) and (max-width: 1023px) {
-  .fx-hero-img {
-    aspect-ratio: 16 / 10;
-    max-height: 58svh;
-  }
-
-  .fx-hero-grid {
-    margin-top: -64px;
-    padding-bottom: var(--s-8);
-  }
+.fx-tag-badge b {
+  font: 600 1rem var(--fx-sans);
 }
 
-/* Laptop & Monitor: Foto rechts in voller Höhe, Text links */
-@media (min-width: 1024px) {
-  .fx-hero {
-    flex-direction: row;
-    align-items: center;
-    min-height: max(640px, 100svh);
-  }
-
-  .fx-hero-img {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-end: 0;
-    width: 64%;
-    height: 100%;
-    aspect-ratio: auto;
-    max-height: none;
-    object-position: 62% 50%;
-    /* Linker Rand läuft weich in den dunklen Hintergrund aus */
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 34%);
-  }
-
-  /* Arabisch: Foto links, gespiegelt (der Verlauf spiegelt sich mit) */
-  html[dir="rtl"] .fx-hero-img {
-    transform: scaleX(-1);
-  }
-
-  .fx-hero-grid {
-    margin-top: 0;
-    padding-block: calc(var(--fx-nav-h) + var(--s-7)) var(--s-9);
-  }
-
-  .fx-hero-content {
-    max-width: min(50%, 820px);
-  }
-
-  .fx-hero-phone {
-    min-height: 54px;
-    font-size: 1.12rem;
-  }
+.fx-tag-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(var(--accent-rgb), 0.16);
+  color: var(--accent-on-dark) !important;
+  font-size: 1.1rem !important;
 }
 
-/* Auftritt beim Laden: Foto zoomt sanft heraus, Text gleitet hoch */
-@media (prefers-reduced-motion: no-preference) {
-  .fx-hero-img {
-    animation: fx-hero-zoom 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
-  .fx-hero-content > * {
-    animation: fx-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
-  .fx-hero-content > :nth-child(2) { animation-delay: 0.08s; }
-  .fx-hero-content > :nth-child(3) { animation-delay: 0.16s; }
-  .fx-hero-content > :nth-child(4) { animation-delay: 0.24s; }
-  .fx-hero-content > :nth-child(5) { animation-delay: 0.32s; }
+/* Einblenden beim Laden */
+.fx-enter {
+  animation: fx-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-@keyframes fx-hero-zoom {
-  from {
-    scale: 1.08;
-  }
+.fx-d2 {
+  animation-delay: 0.12s;
 }
 
-@keyframes fx-rise {
+.fx-d3 {
+  animation-delay: 0.24s;
+}
+
+.fx-d4 {
+  animation-delay: 0.36s;
+}
+
+@keyframes fx-up {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(22px);
   }
 }
 
-/* ---------- Vorteile ---------- */
-.fx-features {
-  border-bottom: var(--fx-hairline);
-  background: var(--fx-surface);
-}
-
-.fx-features-grid {
+/* ---------- Bestellarten ---------- */
+.fx-modes {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  gap: 34px;
+  max-width: 1080px;
+  margin: 56px auto 0;
 }
 
-.fx-feature {
+.fx-mode-wrap {
+  position: relative;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.1));
+  transition: transform 0.3s ease;
+}
+
+.fx-mode-wrap:hover {
+  transform: translateY(-4px);
+  color: inherit;
+}
+
+.fx-mode-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 8px;
+  border-radius: 12px;
+}
+
+.fx-mode {
   display: flex;
-  align-items: flex-start;
-  gap: var(--s-4);
-  padding-block: var(--s-5);
-  border-top: var(--fx-hairline);
+  flex-direction: column;
+  align-items: center;
+  min-height: 360px;
+  padding: 58px 30px 34px;
+  background: #fff;
+  text-align: center;
 }
 
-.fx-feature:first-child {
-  border-top: 0;
+.fx-mode-icon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin-top: 36px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--accent-on-dark);
+  font-size: 1.9rem;
+  box-shadow: 0 0 0 6px #fff, 0 0 0 7px rgba(var(--accent-rgb), 0.32);
 }
 
-.fx-feature-img {
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
+.fx-mode h3 {
+  margin: 24px 0 8px;
+  font: 700 1.8rem var(--fx-serif);
 }
 
-.fx-feature-title {
-  margin: 0 0 2px;
-  font-family: var(--fx-cond);
-  font-weight: 600;
-  font-size: 1rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.fx-feature-text {
+.fx-mode p {
+  max-width: 20em;
   margin: 0;
   color: var(--fx-muted);
-  font-size: 0.95rem;
-  line-height: 1.5;
+  font-size: 0.97rem;
 }
 
-/* ---------- Beliebte Gerichte ---------- */
-.fx-popular {
-  overflow: hidden;
-}
-
-/* ---------- Kategorien ---------- */
-.fx-home .fx-categories {
-  padding-top: var(--s-4);
-}
-
-/* Handy/Tablet: alle Kategorien auf einen Blick, 2 (ab 600px 3) Spalten, die erste breit */
-.fx-tiles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.fx-tile {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 150px;
-  padding: 18px 20px;
-  overflow: hidden;
-  border-radius: var(--fx-radius);
-  background: var(--fx-tile);
-  color: var(--fx-ink);
-  text-decoration: none;
-  transition: background-color 0.25s ease;
-}
-
-.fx-tile:hover {
-  background: var(--fx-tile-hover);
-  color: var(--fx-ink);
-}
-
-.fx-tile:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
-}
-
-.fx-tile img {
-  position: absolute;
-  inset-inline-end: -6%;
-  inset-block-start: 14%;
-  width: 62%;
-  transition: transform 0.35s ease;
-}
-
-.fx-tile:hover img {
-  transform: scale(1.05) rotate(-3deg);
-}
-
-.fx-tile.is-feature,
-.fx-tile.is-feature:hover {
-  background: var(--primary);
-  color: var(--on-primary);
-}
-
-.fx-tile-count {
-  position: relative;
-  font-family: var(--fx-cond);
+.fx-mode-meta {
+  margin-top: auto;
+  padding-top: 22px;
   font-weight: 600;
-  font-size: 0.85rem;
-  letter-spacing: 0.16em;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  opacity: 0.75;
+  color: var(--accent-text);
 }
 
-.fx-tile-name {
-  position: relative;
-  font-family: var(--fx-serif);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  font-size: 1.75rem;
-  line-height: 1.05;
-  overflow-wrap: anywhere;
-}
-
-.fx-tile.is-feature .fx-tile-name {
-  font-size: 2.4rem;
-}
-
-@media (max-width: 900px) {
-  .fx-tile {
-    padding: 14px 16px;
-  }
-
-  /* Kleine Kacheln: Foto rechts unten, Name gut lesbar darüber */
-  .fx-tiles .fx-tile img {
-    inset-block-start: 16%;
-    inset-inline-end: -12%;
-    width: 68%;
-  }
-
-  .fx-tile-count {
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-  }
-
-  .fx-tile-name {
-    font-size: 1.2rem;
-    overflow-wrap: normal;
-    hyphens: auto;
-  }
-
-  /* Erste Kachel über die ganze Breite */
-  .fx-tile.is-feature {
-    grid-column: 1 / -1;
-    height: 190px;
-  }
-
-  .fx-tiles .fx-tile.is-feature img {
-    inset-block-start: 50%;
-    inset-inline-end: 2%;
-    translate: 0 -50%;
-    width: auto;
-    height: 112%;
-  }
-
-  .fx-tile.is-feature .fx-tile-name {
-    font-size: 2.2rem;
-  }
-}
-
-/* Eingeklappt: Handy 1 große + 4 Kacheln, Tablet 1 große + 6 Kacheln; Knopf nur bis 900px */
-.fx-btn.fx-tiles-more {
-  display: flex;
-  gap: 8px;
-  width: 100%;
-  margin-top: var(--s-5);
-}
-
-@media (max-width: 599px) {
-  .fx-tiles.is-collapsed .fx-tile:nth-child(n + 6) {
-    display: none;
-  }
-}
-
-@media (min-width: 901px) {
-  .fx-btn.fx-tiles-more {
-    display: none;
-  }
-}
-
-@media (min-width: 600px) and (max-width: 900px) {
-  .fx-tiles.is-collapsed .fx-tile:nth-child(n + 8) {
-    display: none;
-  }
-
-  .fx-btn.fx-tiles-more {
-    width: fit-content;
-    margin-inline: auto;
-  }
-
-  .fx-tiles {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .fx-tile {
-    height: 170px;
-  }
-
-  .fx-tile-name {
-    font-size: 1.4rem;
-  }
-}
-
-/* ---------- Über uns ---------- */
-.fx-about {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.fx-about-photo {
-  aspect-ratio: 4 / 3;
-}
-
-.fx-about-panel {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: var(--s-5);
-  padding: var(--s-8) var(--fx-gutter);
-  background: var(--primary);
-  color: var(--on-primary);
-}
-
-.fx-about-panel .fx-tag {
-  margin-bottom: 0;
-}
-
-.fx-about-panel p {
-  max-width: 40ch;
-  margin: 0;
-  font-size: 1.12rem;
-  opacity: 0.92;
-}
-
-.fx-about-panel .fx-signature {
-  font-family: var(--fx-serif);
-  font-style: italic;
-  font-size: 1.25rem;
-  opacity: 1;
-}
-
-.fx-about-panel .fx-link:hover {
-  color: inherit;
-}
-
-/* ---------- Öffnungszeiten & Kontakt ---------- */
-.fx-visit-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--s-7);
-  align-items: start;
-}
-
-.fx-today {
-  margin: 0 0 var(--s-5);
-  font-family: var(--fx-cond);
-  font-weight: 800;
-  font-size: clamp(2.8rem, 12vw, 6.2rem);
-  line-height: 0.95;
-  overflow-wrap: anywhere;
-}
-
-/* Zeitspannen nie umbrechen (Cairo ist breiter als die lateinische Schrift), mehrere untereinander */
-.fx-today span {
-  display: block;
-  white-space: nowrap;
-}
-
-html[dir="rtl"] .fx-today[dir="ltr"] {
-  text-align: end;
-}
-
-.fx-contact-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  margin-top: var(--s-8);
-  border-top: var(--fx-hairline);
-}
-
-.fx-contact-row > * {
-  display: flex;
-  flex-direction: column;
-  padding-block: var(--s-5);
-  border-bottom: var(--fx-hairline);
-  color: inherit;
-  text-decoration: none;
-}
-
-.fx-contact-row .fx-label {
-  margin-bottom: var(--s-2);
-}
-
-.fx-contact-row strong {
-  align-self: flex-start;
-  font-weight: 500;
-  font-size: 1.15rem;
-  overflow-wrap: anywhere;
-}
-
-.fx-contact-row a:hover strong {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-html[lang="ar"] .fx-kicker,
-html[lang="ar"] .fx-feature-title,
-html[lang="ar"] .fx-tile-count {
+html[lang="ar"] .fx-mode-meta {
   letter-spacing: 0;
 }
 
-@media (min-width: 901px) {
-  /* So viele gleich breite Spalten wie Vorteile */
-  .fx-features-grid {
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    grid-template-columns: none;
+.fx-mode.is-dark {
+  background: var(--primary);
+  color: #fff;
+}
+
+.fx-mode.is-dark p {
+  color: #a6a6a6;
+}
+
+.fx-mode.is-dark .fx-mode-icon {
+  background: var(--accent);
+  color: var(--primary);
+  box-shadow: 0 0 0 6px var(--primary), 0 0 0 7px rgba(var(--accent-rgb), 0.32);
+}
+
+.fx-mode.is-dark .fx-mode-meta {
+  color: var(--accent-on-dark);
+}
+
+.fx-pay {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 54px;
+  color: var(--fx-muted);
+  font-size: 0.9rem;
+}
+
+.fx-pay-badge {
+  padding: 8px 14px;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  background: #fff;
+  color: #111;
+  font-weight: 700;
+}
+
+/* ---------- Speisekarte ---------- */
+.fx-menu-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.fx-menu-head .fx-h2 {
+  margin-top: 6px;
+}
+
+.fx-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fx-chips button {
+  padding: 10px 20px;
+  border: 1px solid #e6e6e6;
+  border-radius: 999px;
+  background: #fff;
+  color: #333;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.fx-chips button:hover {
+  border-color: var(--primary);
+}
+
+.fx-chips button.is-on {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--accent-on-dark);
+}
+
+.fx-dishes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 26px;
+  margin-top: 54px;
+}
+
+.fx-window {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 3.4;
+  filter: drop-shadow(0 28px 30px rgba(0, 0, 0, 0.16));
+}
+
+.fx-window-in {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 50% at 50% 66%, rgba(var(--accent-rgb), 0.3), #181818 62%, #111);
+}
+
+.fx-window .fx-archlines {
+  inset: -8px -8px 0;
+  width: calc(100% + 16px);
+  height: calc(100% + 8px);
+}
+
+.fx-window img {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: 92%;
+  max-height: 76%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 22px 22px rgba(0, 0, 0, 0.55));
+  transition: transform 0.4s ease;
+}
+
+.fx-dish:hover .fx-window img {
+  transform: translateX(-50%) scale(1.04);
+}
+
+.fx-dish h3 {
+  margin: 28px 0 0;
+  font: 700 1.4rem var(--fx-serif);
+}
+
+.fx-dish h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.fx-dish p {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.9em;
+  margin: 4px 0 0;
+  color: var(--fx-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.fx-dish-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #e6e6e6;
+}
+
+.fx-dish-price {
+  font: 700 1.35rem var(--fx-serif);
+}
+
+.fx-dish-add {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--accent-on-dark);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.fx-dish-add:hover {
+  transform: scale(1.08);
+}
+
+.fx-dish-add:active {
+  transform: scale(0.95);
+}
+
+.fx-dish-add:focus-visible,
+.fx-chips button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.fx-more {
+  margin-top: 60px;
+  text-align: center;
+}
+
+.fx-res {
+  padding-top: 10px;
+}
+
+/* ---------- Bewertungen ---------- */
+.fx-reviews {
+  padding-bottom: 80px;
+}
+
+.fx-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 10px;
+  padding: 10px 26px 10px 12px;
+  padding-inline: 12px 26px;
+  border: 1px solid rgba(var(--accent-rgb), 0.32);
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  text-align: start;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.fx-score:hover {
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+.fx-score-g {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.fx-score b {
+  font: 800 2rem/1 var(--fx-serif);
+}
+
+.fx-score-stars {
+  display: block;
+  color: var(--accent-on-dark);
+  letter-spacing: 2px;
+}
+
+.fx-score small {
+  display: block;
+  color: #a6a6a6;
+  font-size: 0.8rem;
+}
+
+/* ---------- Besuch ---------- */
+.fx-visit {
+  padding-bottom: clamp(110px, 12vw, 150px);
+}
+
+.fx-visit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 70px;
+  align-items: center;
+}
+
+.fx-visit .fx-h2 {
+  margin: 8px 0 14px;
+}
+
+.fx-visit-text {
+  margin: 0;
+}
+
+.fx-info {
+  margin: 30px 0 0;
+  border-top: 1px solid rgba(var(--accent-rgb), 0.32);
+}
+
+.fx-info > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.32);
+}
+
+.fx-info dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+html[lang="ar"] .fx-info dt {
+  letter-spacing: 0;
+}
+
+.fx-info dd {
+  margin: 0;
+  font: 600 1.3rem var(--fx-serif);
+}
+
+.fx-info dd a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.fx-visit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.fx-hungry-wrap {
+  position: relative;
+  display: block;
+  max-width: 460px;
+  width: 100%;
+  margin-inline: auto;
+  color: #fff;
+  text-decoration: none;
+}
+
+.fx-hungry-wrap:hover {
+  color: #fff;
+}
+
+.fx-hungry-wrap .fx-archlines {
+  inset: -14px -14px 0;
+  width: calc(100% + 28px);
+  height: calc(100% + 14px);
+}
+
+.fx-hungry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 480px;
+  padding: 50px 30px 40px;
+  background: var(--primary);
+  text-align: center;
+}
+
+.fx-hungry img {
+  width: 96%;
+  max-height: 250px;
+  object-fit: contain;
+  filter: drop-shadow(0 26px 26px rgba(0, 0, 0, 0.7));
+  transition: transform 0.4s ease;
+}
+
+.fx-hungry-wrap:hover .fx-hungry img {
+  transform: scale(1.03);
+}
+
+.fx-hungry h3 {
+  margin: 10px 0 4px;
+  font: 700 1.8rem var(--fx-serif);
+}
+
+.fx-hungry p {
+  margin: 0;
+  color: #a6a6a6;
+}
+
+.fx-hungry .fx-btn {
+  margin-top: 20px;
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 641px) {
+  .fx-stage {
+    height: 540px;
   }
 
-  .fx-feature {
-    padding: var(--s-6) var(--s-5);
-    border-top: 0;
-    border-inline-start: var(--fx-hairline);
+  .fx-archbox {
+    width: 340px;
+    height: 460px;
   }
 
-  .fx-feature:first-child {
-    padding-inline-start: 0;
-    border-inline-start: 0;
+  .fx-plate {
+    width: 480px;
+    margin-left: -240px;
+    bottom: -40px;
   }
 
-  .fx-popular-note {
-    text-align: end;
+  .fx-tag-badge {
+    display: flex;
   }
 
-  .fx-tiles {
-    display: grid;
-    grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr));
-    grid-auto-rows: 230px;
-    grid-auto-flow: dense;
-    margin-inline: 0;
-    padding-inline: 0;
-    overflow: visible;
+  .fx-modes.count-2,
+  .fx-modes.count-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .fx-tile {
-    height: auto;
+  .fx-info > div {
+    grid-template-columns: 170px minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 981px) {
+  .fx-hero-grid {
+    grid-template-columns: 1.02fr 1fr;
+    gap: 40px;
+    padding-block: 30px 60px;
   }
 
-  .fx-tile.is-feature {
-    grid-row: span 2;
+  .fx-stage {
+    height: 640px;
   }
 
-  .fx-tile.is-feature img {
-    width: 84%;
-    inset-inline-end: -8%;
-    inset-block-start: 18%;
+  .fx-archbox {
+    width: 420px;
+    height: 580px;
   }
 
-  .fx-tile.is-feature .fx-tile-name {
-    font-size: 3.2rem;
+  .fx-rosette {
+    width: 420px;
+    height: 420px;
+    margin: -210px 0 0 -210px;
   }
 
-  .fx-about {
-    grid-template-columns: 1.15fr 1fr;
-    min-height: 620px;
+  html[dir="rtl"] .fx-rosette {
+    margin: -210px -210px 0 0;
   }
 
-  .fx-about.no-photo {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
+  .fx-lantern {
+    width: 54px;
+    margin-left: -27px;
   }
 
-  .fx-about-photo {
-    aspect-ratio: auto;
-    height: 100%;
-    min-height: 620px;
+  .fx-plate {
+    width: 600px;
+    margin-left: -300px;
+    bottom: -44px;
   }
 
-  .fx-about-panel {
-    padding: clamp(40px, 7vw, 110px);
+  .fx-tag-open {
+    inset-inline-end: -40px;
+    bottom: 110px;
   }
 
-  .fx-visit-grid {
-    grid-template-columns: 1fr 1.1fr;
-    gap: clamp(32px, 6vw, 96px);
-  }
-
-  .fx-contact-row {
+  .fx-modes.count-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .fx-contact-row > * {
-    padding-block: var(--s-5) 0;
-    padding-inline-end: var(--s-5);
-    border-bottom: 0;
+  .fx-dishes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .fx-visit-grid {
+    grid-template-columns: 1.1fr 0.9fr;
   }
 }
 
-/* ---------- Kacheln: 3D-Neigung zur Maus (--rx/--ry aus util/tilt.js) ---------- */
-.fx-tile {
-  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transform-style: preserve-3d;
-  transition:
-    background-color 0.25s ease,
-    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-    box-shadow 0.35s ease,
-    opacity 0.8s ease,
-    translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+@media (max-width: 640px) {
+  .fx-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fx-facts {
+    width: 100%;
+  }
+
+  .fx-facts > div {
+    flex: 1;
+    padding: 12px 12px;
+  }
+
+  .fx-facts strong {
+    font-size: 1.1rem;
+  }
+
+  /* Bestellarten als flache Zeilen statt hoher Bögen */
+  .fx-modes {
+    gap: 14px;
+    margin-top: 36px;
+  }
+
+  .fx-mode-wrap {
+    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.08));
+  }
+
+  .fx-mode-wrap .fx-archlines {
+    display: none;
+  }
+
+  .fx-mode.fx-arch {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: center;
+    min-height: 0;
+    padding: 18px;
+    clip-path: none;
+    border: 1px solid rgba(var(--accent-rgb), 0.35);
+    border-radius: 18px;
+    text-align: start;
+  }
+
+  .fx-mode-icon {
+    grid-row: 1 / span 3;
+    width: 56px;
+    height: 56px;
+    margin: 0;
+    font-size: 1.4rem;
+  }
+
+  .fx-mode h3 {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+
+  .fx-mode p {
+    font-size: 0.9rem;
+  }
+
+  .fx-mode-meta {
+    margin-top: 6px;
+    padding-top: 0;
+    font-size: 0.72rem;
+  }
+
+  /* Kategorien in einer wischbaren Zeile */
+  .fx-chips {
+    align-self: stretch;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--fx-gutter));
+    padding: 2px var(--fx-gutter) 6px;
+    scrollbar-width: none;
+  }
+
+  .fx-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fx-chips button {
+    flex: none;
+  }
+
+  /* Gerichte zweispaltig */
+  .fx-dishes {
+    gap: 28px 14px;
+    margin-top: 30px;
+  }
+
+  .fx-window .fx-archlines {
+    inset: -5px -5px 0;
+    width: calc(100% + 10px);
+    height: calc(100% + 5px);
+  }
+
+  .fx-dish h3 {
+    margin-top: 16px;
+    font-size: 1.05rem;
+  }
+
+  .fx-dish p {
+    display: none;
+  }
+
+  .fx-dish-row {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+
+  .fx-dish-price {
+    font-size: 1.05rem;
+  }
+
+  .fx-dish-add {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+
+  .fx-hungry {
+    min-height: 400px;
+  }
 }
 
-.fx-tile:hover {
-  box-shadow: 0 26px 50px -28px rgba(0, 0, 0, 0.45);
-}
-
-/* Fotos mit weißem Hintergrund verschmelzen mit der grauen Kachel */
-.fx-tile img {
-  mix-blend-mode: multiply;
-}
-
-/* Große Kachel (dunkel/Marke): rundes Foto ohne weißen Rand, das "herausragt" */
-.fx-tile.is-feature img {
-  mix-blend-mode: normal;
-  width: 72%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  clip-path: circle(46% at 50% 50%);
-  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45));
-  transform: translateZ(40px);
-}
-
-.fx-tile.is-feature:hover img {
-  transform: translateZ(60px) scale(1.05) rotate(-8deg);
+@media (prefers-reduced-motion: reduce) {
+  .fx-enter,
+  .fx-rosette,
+  .fx-plate {
+    animation: none;
+  }
 }

@@ -294,4 +294,91 @@ class SiteSettingsServiceImplTest {
 
         assertEquals("p1", service.updateSettings(settings).getPizzaBuilder().getBaseFoodId());
     }
+
+    @Test
+    void defaultsContainNewFields() {
+        SiteSettingsEntity defaults = valid();
+        assertTrue(defaults.getOrdering().getPreorderEnabled());
+        assertEquals(2, defaults.getOrdering().getPreorderDaysAhead());
+        assertEquals(30, defaults.getOrdering().getPreparationMinutes());
+        assertTrue(defaults.getOrdering().getCashEnabled());
+        assertTrue(defaults.getOrdering().getCardEnabled());
+        assertTrue(defaults.getReservations().getEnabled());
+        assertEquals(30, defaults.getReservations().getSlotMinutes());
+        assertFalse(defaults.getGoogleReviews().getEnabled());
+        assertEquals("", defaults.getGoogleReviews().getPlaceId());
+    }
+
+    @Test
+    void oldDocumentWithoutNewFieldsIsReadWithDefaults() {
+        SiteSettingsEntity stored = valid();
+        stored.getOrdering().setPreorderEnabled(null);
+        stored.getOrdering().setPreorderDaysAhead(null);
+        stored.getOrdering().setPreparationMinutes(null);
+        stored.getOrdering().setCashEnabled(null);
+        stored.getOrdering().setCardEnabled(null);
+        stored.setReservations(null);
+        stored.setGoogleReviews(null);
+        when(repository.findById("main")).thenReturn(Optional.of(stored));
+
+        SiteSettingsEntity settings = service.getSettings();
+
+        assertTrue(settings.getOrdering().getPreorderEnabled());
+        assertEquals(2, settings.getOrdering().getPreorderDaysAhead());
+        assertEquals(30, settings.getOrdering().getPreparationMinutes());
+        assertTrue(settings.getOrdering().getCashEnabled());
+        assertTrue(settings.getOrdering().getCardEnabled());
+        SiteSettingsEntity.Reservations reservations = settings.getReservations();
+        assertTrue(reservations.getEnabled());
+        assertEquals(30, reservations.getSlotMinutes());
+        assertEquals(10, reservations.getMaxGuests());
+        assertEquals(30, reservations.getMaxDaysAhead());
+        assertEquals(30, reservations.getMaxGuestsPerSlot());
+        assertEquals(60, reservations.getMinLeadMinutes());
+        assertEquals(60, reservations.getLastSlotBeforeCloseMinutes());
+        assertFalse(settings.getGoogleReviews().getEnabled());
+        assertEquals("", settings.getGoogleReviews().getPlaceId());
+        verify(repository, never()).save(any());
+    }
+
+    @Test
+    void missingNewFieldsAreSavedWithDefaults() {
+        when(repository.save(any())).thenAnswer(inv -> inv.getArgument(0));
+        SiteSettingsEntity settings = valid();
+        settings.getOrdering().setPreparationMinutes(null);
+        settings.setReservations(new SiteSettingsEntity.Reservations());
+        settings.getReservations().setMaxGuests(8);
+        settings.setGoogleReviews(SiteSettingsEntity.GoogleReviews.builder().enabled(true).placeId(" ChIJ_ab-12 ").build());
+
+        SiteSettingsEntity saved = service.updateSettings(settings);
+
+        assertEquals(30, saved.getOrdering().getPreparationMinutes());
+        assertEquals(8, saved.getReservations().getMaxGuests());
+        assertEquals(30, saved.getReservations().getSlotMinutes());
+        assertEquals("ChIJ_ab-12", saved.getGoogleReviews().getPlaceId());
+    }
+
+    @Test
+    void newOrderingFieldsAreChecked() {
+        assertInvalid("ordering.preorderDaysAhead", s -> s.getOrdering().setPreorderDaysAhead(15));
+        assertInvalid("ordering.preorderDaysAhead", s -> s.getOrdering().setPreorderDaysAhead(-1));
+        assertInvalid("ordering.preparationMinutes", s -> s.getOrdering().setPreparationMinutes(9));
+        assertInvalid("ordering.preparationMinutes", s -> s.getOrdering().setPreparationMinutes(181));
+        assertInvalid("ordering.cashEnabled", s -> {
+            s.getOrdering().setCashEnabled(false);
+            s.getOrdering().setCardEnabled(false);
+        });
+    }
+
+    @Test
+    void reservationAndGoogleSettingsAreChecked() {
+        assertInvalid("reservations.slotMinutes", s -> s.getReservations().setSlotMinutes(20));
+        assertInvalid("reservations.maxGuests", s -> s.getReservations().setMaxGuests(0));
+        assertInvalid("reservations.maxGuests", s -> s.getReservations().setMaxGuests(51));
+        assertInvalid("reservations.maxDaysAhead", s -> s.getReservations().setMaxDaysAhead(181));
+        assertInvalid("reservations.maxGuestsPerSlot", s -> s.getReservations().setMaxGuestsPerSlot(501));
+        assertInvalid("reservations.minLeadMinutes", s -> s.getReservations().setMinLeadMinutes(1441));
+        assertInvalid("reservations.lastSlotBeforeCloseMinutes", s -> s.getReservations().setLastSlotBeforeCloseMinutes(241));
+        assertInvalid("googleReviews.placeId", s -> s.getGoogleReviews().setPlaceId("../admin"));
+    }
 }

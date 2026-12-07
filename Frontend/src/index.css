@@ -1,26 +1,29 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@500;600;700;800&family=Tajawal:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Inter:wght@400;500;600;700&family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@500;600;700;800&family=Tajawal:wght@400;500;700&display=swap');
 
-/* Markenfarben: Standardwerte = bisherige FlavorHaus-Töne (exakt).
+/* Markenfarben: Standard = Schwarz und Gold (orientalisches Template).
    Andere Farben aus den Einstellungen setzt util/theme.js auf <html>. */
 :root {
-  --primary: #9a401c;
-  --primary-rgb: 154, 64, 28;
-  --accent: #f6ba20;
-  --accent-rgb: 246, 186, 32;
-  --accent-dark: #e3a619;
-  --accent-dark-2: #e0a218;
-  --accent-medium: #eab11e;
-  --accent-strong: #e9b000;
-  --accent-strong-dark: #c99300;
-  --accent-light: #ffd37a;
-  --accent-soft: #fdf3e1;
-  --accent-soft-2: #fbe7c0;
-  --accent-tint: #fff2d9;
-  --accent-glow-rgb: 255, 200, 0;
-  --accent-shadow-rgb: 255, 165, 0;
+  --primary: #0a0a0a;
+  --primary-rgb: 10, 10, 10;
+  --accent: #d4a440;
+  --accent-rgb: 212, 164, 64;
+  --accent-dark: #c3973b;
+  --accent-dark-2: #c1953a;
+  --accent-medium: #c99c3d;
+  --accent-strong: #c79a3c;
+  --accent-strong-dark: #ac8534;
+  --accent-light: #e6c991;
+  --accent-soft: #f9f3e8;
+  --accent-soft-2: #f2e4c6;
+  --accent-tint: #f8efdc;
+  --accent-glow-rgb: 212, 164, 64;
+  --accent-shadow-rgb: 212, 164, 64;
+  /* Gold als Schrift auf Weiß (dunkler, gut lesbar) und auf Schwarz (heller) */
+  --accent-text: #8a6a24;
+  --accent-on-dark: #f1d084;
   /* Schrift auf Flächen in Haupt-/Akzentfarbe (bei hellen eigenen Farben dunkel, siehe theme.js) */
   --on-primary: #fff;
-  --on-accent: #fff;
+  --on-accent: #121212;
   /* Aktiver/Hover-Link in der Menüleiste (bei schlechtem Kontrast setzt theme.js die Schriftfarbe) */
   --nav-active: var(--accent);
   --nav-hover: var(--accent-light);
@@ -35,22 +38,25 @@
   --fx-ink: #1a1a1a;
   --fx-muted: #666666;
   --fx-line: rgba(0, 0, 0, 0.1);
-  --fx-dark: #1a1a1a;
+  --fx-dark: #0a0a0a;
+  --fx-dark-2: #151515;
   --fx-dark-ink: #f2f2f2;
   --fx-dark-muted: rgba(242, 242, 242, 0.62);
   --fx-dark-line: rgba(242, 242, 242, 0.14);
   --fx-scrim: rgba(10, 10, 10, 0.78);
   --fx-scrim-light: rgba(10, 10, 10, 0.25);
   --fx-on-photo: #ffffff;
-  --fx-ok: #3f8a52;
+  --fx-ok: var(--accent);
   --fx-error: #b3261e;
-  --fx-accent-soft: color-mix(in srgb, var(--accent) 18%, #ffffff);
+  --fx-accent-soft: #f3f3f3;
   --fx-primary-soft: color-mix(in srgb, var(--primary) 8%, #ffffff);
 
-  /* Schriften: alles Plus Jakarta Sans (Überschriften fett, Labels in Großbuchstaben, Text normal) */
-  --fx-serif: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
-  --fx-cond: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
-  --fx-sans: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+  /* Schriften: Playfair Display (Überschriften), Inter (Text), Great Vibes (Schriftzug), Aref Ruqaa (arabische Zierzeilen) */
+  --fx-serif: "Playfair Display", Georgia, serif;
+  --fx-cond: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --fx-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --fx-script: "Great Vibes", cursive;
+  --fx-arabic: "Aref Ruqaa", "Amiri", serif;
 
   /* Abstände (8er-Raster), Radien, Linien */
   --s-1: 4px;
@@ -62,14 +68,14 @@
   --s-7: 48px;
   --s-8: 64px;
   --s-9: 96px;
-  --fx-radius: 18px;
+  --fx-radius: 22px;
   --fx-radius-sm: 12px;
   --fx-hairline: 1px solid var(--fx-line);
   --fx-shadow: 0 2px 6px rgba(0, 0, 0, 0.05), 0 24px 48px -22px rgba(0, 0, 0, 0.25);
   --fx-nav-h: 68px;
   --fx-gutter: 20px;
   /* Maximale Inhaltsbreite (Menü, Seiten, Startbild) */
-  --fx-max: 1200px;
+  --fx-max: 1240px;
 }
 
 @media (min-width: 901px) {

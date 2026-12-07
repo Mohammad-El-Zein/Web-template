@@ -8,10 +8,10 @@ import Logo from "../Logo/Logo";
 import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher";
 import "./Menubar.css";
 
-// Menüleiste: auf der Startseite transparent über dem Foto, sonst (und nach dem Scrollen) fest mit hellem Hintergrund
+// Menüleiste: immer dunkel; auf der Startseite oben transparent über dem schwarzen Startbereich
 const Menubar = () => {
   const { t } = useTranslation();
-  const { name, hasAbout } = useRestaurant();
+  const { name, hasAbout, settings } = useRestaurant();
   const { quantities, token, setToken, setQuantities } = useContext(StoreContext);
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -24,6 +24,7 @@ const Menubar = () => {
   const onPhoto = pathname === "/" && !scrolled && !open;
   const links = [
     { to: "/explore", label: t("navbar.menu") },
+    settings.reservations?.enabled && { to: "/reservieren", label: t("navbar.reserve") },
     hasAbout && { to: "/about", label: t("navbar.about") },
     { to: "/contact", label: t("navbar.contact") },
   ].filter(Boolean);
@@ -115,7 +116,7 @@ const Menubar = () => {
             {cartCount > 0 && <span className="fx-nav-badge">{cartCount}</span>}
           </Link>
 
-          <Link to="/explore" className="fx-btn fx-btn-outline fx-btn-small fx-nav-cta" onClick={close}>
+          <Link to="/explore" className="fx-btn fx-btn-gold fx-btn-small fx-nav-cta" onClick={close}>
             {t("navbar.order")}
           </Link>
 

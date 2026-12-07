@@ -5,6 +5,7 @@ import in.MoProjekt.foodweb.io.OrderRequest;
 import in.MoProjekt.foodweb.io.OrderResponse;
 import in.MoProjekt.foodweb.io.PaymentResponse;
 import in.MoProjekt.foodweb.service.OrderService;
+import in.MoProjekt.foodweb.service.PaymentMethod;
 import in.MoProjekt.foodweb.service.PaymentService;
 import lombok.AllArgsConstructor;
 
@@ -31,6 +32,12 @@ public class OrderController {
     @PostMapping("/create")
     public PaymentResponse createOrder(@RequestBody OrderRequest request) throws Exception{
         OrderEntity order = orderService.createOrderWithPayment(request);
+        // Barzahlung: keine Stripe-Sitzung, paymentUrl bleibt leer, Bestellung geht direkt in die Küche
+        if (PaymentMethod.CASH.equals(order.getPaymentMethod())) {
+            PaymentResponse response = new PaymentResponse();
+            response.setOrderId(order.getId());
+            return response;
+        }
         PaymentResponse paymentLink = paymentService.createPaymentLink(order);
 
         return paymentLink;

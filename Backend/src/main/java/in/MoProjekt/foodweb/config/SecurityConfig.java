@@ -58,7 +58,10 @@ public class SecurityConfig {
                         // Kategorien lesen darf jeder, verwalten nur Admins (/api/admin/categories)
                         .requestMatchers(HttpMethod.GET, "/api/categories", "/api/categories/**").permitAll()
                         // Bewertungen lesen darf jeder, verwalten nur Admins (/api/admin/reviews)
-                        .requestMatchers(HttpMethod.GET, "/api/reviews").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/reviews", "/api/reviews/google").permitAll()
+                        // Tischreservierung ohne Login, verwalten nur Admins (/api/admin/reservations)
+                        .requestMatchers(HttpMethod.GET, "/api/reservations/slots").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/reservations").permitAll()
                         // Gerichte anlegen/löschen und Admin-Endpunkte nur für Admins
                         .requestMatchers("/api/foods/**").hasRole("ADMIN")
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")

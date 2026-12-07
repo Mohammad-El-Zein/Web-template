@@ -5,7 +5,7 @@ import LangTabs from '../../components/common/LangTabs';
 import ImageDropzone from '../../components/common/ImageDropzone';
 import Switch from '../../components/common/Switch';
 import { useWebsite } from './WebsiteContext';
-import { LANGS } from './settingsForm';
+import { LANGS, NUMBER_LIMITS } from './settingsForm';
 
 // Fehler vom Backend direkt am Feld; scrollt beim Erscheinen ins Bild
 export const FieldError = ({ path }) => {
@@ -89,3 +89,22 @@ export const SwitchRow = ({ id, label, hint, checked, onChange, disabled }) => (
     <Switch id={id} checked={checked} onChange={onChange} label={label} disabled={disabled} />
   </div>
 );
+
+// Ganzzahl mit Einheit (z. B. Minuten), Grenzen aus NUMBER_LIMITS; path = Feld im Backend, z. B. "reservations.maxGuests"
+export const NumberField = ({ id, label, hint, path, value, onChange, unit }) => {
+  const { hasError } = useWebsite();
+  const [min, max] = NUMBER_LIMITS[path];
+  return (
+    <div className="mb-3">
+      <label htmlFor={id} className="form-label">{label}</label>
+      <div className="unit-input">
+        <input id={id} type="number" inputMode="numeric" min={min} max={max} step="1" dir="ltr"
+          className={`form-control ${hasError(path) ? 'invalid' : ''}`} value={value}
+          onChange={(e) => onChange(e.target.value === '' ? '' : Number(e.target.value))} />
+        {unit && <span>{unit}</span>}
+      </div>
+      {hint && <p className="form-hint">{hint}</p>}
+      <FieldError path={path} />
+    </div>
+  );
+};

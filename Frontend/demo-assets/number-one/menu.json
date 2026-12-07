@@ -1,0 +1,242 @@
+[
+  {
+    "slug": "tellergerichte",
+    "name": { "de": "Tellergerichte", "en": "Plates", "ar": "الأطباق" },
+    "items": [
+      {
+        "image": "foods/dish-16.webp",
+        "price": 15,
+        "name": { "de": "Shawarma-Teller", "en": "Shawarma Plate", "ar": "صحن شاورما" },
+        "description": {
+          "de": "Shawarma vom Spieß mit Pommes frites, Salat und Soße",
+          "en": "Shawarma from the spit with fries, salad and sauce",
+          "ar": "شاورما على السيخ مع بطاطا مقلية وسلطة وصوص"
+        }
+      },
+      {
+        "image": "foods/dish-17.webp",
+        "price": 11,
+        "name": { "de": "Falafel-Teller", "en": "Falafel Plate", "ar": "صحن فلافل" },
+        "description": {
+          "de": "8 Stück Falafel mit Hummus, Salat und Pommes frites",
+          "en": "8 falafel with hummus, salad and fries",
+          "ar": "8 حبات فلافل مع حمص وسلطة وبطاطا مقلية"
+        }
+      },
+      {
+        "image": "foods/dish-15.webp",
+        "price": 11,
+        "name": { "de": "Shawarma-Arabi-Teller", "en": "Shawarma Arabi Plate", "ar": "صحن شاورما عربي" },
+        "description": {
+          "de": "Shawarma-Sandwich in Stücken mit Pommes frites, Salat und Soße",
+          "en": "Sliced shawarma wrap with fries, salad and sauce",
+          "ar": "سندويشة شاورما مقطعة مع بطاطا مقلية وسلطة وصوص"
+        }
+      },
+      {
+        "image": "foods/dish-19.webp",
+        "price": 11,
+        "name": { "de": "Falafel-Arabi-Teller", "en": "Falafel Arabi Plate", "ar": "صحن فلافل عربي" },
+        "description": {
+          "de": "Falafel-Sandwich in Stücken mit Hummus, Salat und Pommes frites",
+          "en": "Sliced falafel wrap with hummus, salad and fries",
+          "ar": "سندويشة فلافل مقطعة مع حمص وسلطة وبطاطا مقلية"
+        }
+      },
+      {
+        "image": "foods/dish-20.webp",
+        "price": 12,
+        "name": { "de": "Mexican-Teller", "en": "Mexican Plate", "ar": "صحن مكسيكي" },
+        "description": {
+          "de": "Hähnchenbrust mit Salat, Soße und Pommes frites",
+          "en": "Chicken breast with salad, sauce and fries",
+          "ar": "صدر دجاج مع سلطة وصوص وبطاطا مقلية"
+        }
+      },
+      {
+        "image": "foods/dish-21.webp",
+        "price": 11.5,
+        "name": { "de": "Crispy-Chicken-Teller", "en": "Crispy Chicken Plate", "ar": "صحن كريسبي" },
+        "description": {
+          "de": "4 Stück frittiertes Hähnchen mit Pommes frites und Soße",
+          "en": "4 pieces of fried chicken with fries and sauce",
+          "ar": "4 قطع دجاج مقلي مع بطاطا مقلية وصوص"
+        }
+      },
+      {
+        "image": "",
+        "price": 12,
+        "name": { "de": "Hamburger-Teller", "en": "Hamburger Plate", "ar": "صحن همبرغر" },
+        "description": {
+          "de": "Hamburger mit Pommes frites und Soße",
+          "en": "Hamburger with fries and sauce",
+          "ar": "همبرغر مع بطاطا مقلية وصوص"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "sandwiches",
+    "name": { "de": "Sandwiches", "en": "Sandwiches", "ar": "السندويشات" },
+    "items": [
+      {
+        "image": "foods/dish-08.webp",
+        "price": 5.5,
+        "name": { "de": "Shawarma Sandwich", "en": "Shawarma Sandwich", "ar": "سندويشة شاورما" },
+        "description": {
+          "de": "mit Krautsalat, Shawarma, Eisbergsalat, sauren Gurken und Knoblauchsoße",
+          "en": "with coleslaw, shawarma, iceberg lettuce, pickles and garlic sauce",
+          "ar": "مع سلطة ملفوف وشاورما وخس ومخلل وصوص ثوم"
+        }
+      },
+      {
+        "image": "foods/dish-09.webp",
+        "price": 5.5,
+        "name": { "de": "Falafel Sandwich", "en": "Falafel Sandwich", "ar": "سندويشة فلافل" },
+        "description": {
+          "de": "mit Krautsalat, Falafel, Eisbergsalat, sauren Gurken und Knoblauchsoße",
+          "en": "with coleslaw, falafel, iceberg lettuce, pickles and garlic sauce",
+          "ar": "مع سلطة ملفوف وفلافل وخس ومخلل وصوص ثوم"
+        }
+      },
+      {
+        "image": "foods/dish-11.webp",
+        "price": 6.5,
+        "name": { "de": "Shawarma Baguette", "en": "Shawarma Baguette", "ar": "باغيت شاورما" },
+        "description": {
+          "de": "mit Krautsalat, Shawarma, Eisbergsalat, sauren Gurken und Knoblauchsoße",
+          "en": "with coleslaw, shawarma, iceberg lettuce, pickles and garlic sauce",
+          "ar": "مع سلطة ملفوف وشاورما وخس ومخلل وصوص ثوم"
+        }
+      },
+      {
+        "image": "foods/dish-10.webp",
+        "price": 7,
+        "name": { "de": "Crispy Sandwich", "en": "Crispy Sandwich", "ar": "سندويشة كريسبي" },
+        "description": {
+          "de": "mit Krautsalat, Hähnchen, Eisbergsalat, sauren Gurken und Knoblauchsoße",
+          "en": "with coleslaw, chicken, iceberg lettuce, pickles and garlic sauce",
+          "ar": "مع سلطة ملفوف ودجاج وخس ومخلل وصوص ثوم"
+        }
+      },
+      {
+        "image": "foods/dish-12.webp",
+        "price": 6.5,
+        "name": { "de": "Crispy Baguette", "en": "Crispy Baguette", "ar": "باغيت كريسبي" },
+        "description": {
+          "de": "mit Krautsalat, Hähnchen, Eisbergsalat, sauren Gurken und Knoblauchsoße",
+          "en": "with coleslaw, chicken, iceberg lettuce, pickles and garlic sauce",
+          "ar": "مع سلطة ملفوف ودجاج وخس ومخلل وصوص ثوم"
+        }
+      },
+      {
+        "image": "foods/dish-13.webp",
+        "price": 7.5,
+        "name": { "de": "Mexican Sandwich", "en": "Mexican Sandwich", "ar": "سندويشة مكسيكي" },
+        "description": {
+          "de": "mit Salat, Soße und Hähnchenbrust",
+          "en": "with salad, sauce and chicken breast",
+          "ar": "مع سلطة وصوص وصدر دجاج"
+        }
+      },
+      {
+        "image": "foods/dish-14.webp",
+        "price": 7,
+        "name": { "de": "Hamburger", "en": "Hamburger", "ar": "همبرغر" },
+        "description": { "de": "", "en": "", "ar": "" }
+      }
+    ]
+  },
+  {
+    "slug": "hauptgerichte",
+    "name": { "de": "Hähnchen & Boxen", "en": "Chicken & Boxes", "ar": "دجاج وبوكسات" },
+    "items": [
+      {
+        "image": "foods/dish-22.webp",
+        "price": 12,
+        "name": { "de": "Halbes Hähnchen", "en": "Half Chicken", "ar": "نصف فروج" },
+        "description": {
+          "de": "paniert und geschnitten, mit frittierten Kartoffelscheiben",
+          "en": "breaded and sliced, with fried potato slices",
+          "ar": "مقرمش ومقطّع مع شرائح بطاطا مقلية"
+        }
+      },
+      {
+        "image": "foods/dish-23.webp",
+        "price": 7,
+        "name": { "de": "Shawarma Box", "en": "Shawarma Box", "ar": "بوكس شاورما" },
+        "description": {
+          "de": "mit Pommes frites und Shawarma",
+          "en": "with fries and shawarma",
+          "ar": "مع بطاطا مقلية وشاورما"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "vorspeisen",
+    "name": { "de": "Vorspeisen & Beilagen", "en": "Starters & Sides", "ar": "المقبلات" },
+    "items": [
+      {
+        "image": "foods/dish-00.webp",
+        "price": 9,
+        "name": { "de": "Kebbeh-Teller", "en": "Kibbeh Plate", "ar": "صحن كبة" },
+        "description": {
+          "de": "Bulgurklöße gefüllt mit Hackfleisch, mit Soße",
+          "en": "Bulgur dumplings filled with minced meat, with sauce",
+          "ar": "كبة برغل محشوة باللحم المفروم مع صوص"
+        }
+      },
+      {
+        "image": "foods/dish-01.webp",
+        "price": 5,
+        "name": { "de": "Hummus-Teller", "en": "Hummus Plate", "ar": "صحن حمص" },
+        "description": { "de": "", "en": "", "ar": "" }
+      },
+      {
+        "image": "foods/dish-03.webp",
+        "price": 6,
+        "name": { "de": "Fattoush", "en": "Fattoush", "ar": "فتوش" },
+        "description": {
+          "de": "gemischter Salat mit Tomaten, Gurken, Zwiebeln, Petersilie, Minze und Rotkohl",
+          "en": "mixed salad with tomatoes, cucumber, onions, parsley, mint and red cabbage",
+          "ar": "سلطة مشكلة مع بندورة وخيار وبصل وبقدونس ونعناع وملفوف أحمر"
+        }
+      },
+      {
+        "image": "foods/dish-07.webp",
+        "price": 6,
+        "name": { "de": "Tabbouleh", "en": "Tabbouleh", "ar": "تبولة" },
+        "description": {
+          "de": "Petersiliensalat",
+          "en": "Parsley salad",
+          "ar": "سلطة البقدونس"
+        }
+      },
+      {
+        "image": "foods/dish-04.webp",
+        "price": 6,
+        "name": { "de": "Gemischter Salat", "en": "Mixed Salad", "ar": "سلطة مشكلة" },
+        "description": { "de": "", "en": "", "ar": "" }
+      },
+      {
+        "image": "foods/dish-02.webp",
+        "price": 4,
+        "name": { "de": "Pommes frites", "en": "French Fries", "ar": "بطاطا مقلية" },
+        "description": { "de": "", "en": "", "ar": "" }
+      },
+      {
+        "image": "foods/dish-05.webp",
+        "price": 3,
+        "name": { "de": "Knoblauchsoße", "en": "Garlic Sauce", "ar": "صوص ثوم" },
+        "description": { "de": "", "en": "", "ar": "" }
+      },
+      {
+        "image": "foods/dish-06.webp",
+        "price": 3,
+        "name": { "de": "Coleslaw", "en": "Coleslaw", "ar": "سلطة ملفوف" },
+        "description": { "de": "", "en": "", "ar": "" }
+      }
+    ]
+  }
+]

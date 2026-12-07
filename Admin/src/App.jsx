@@ -18,9 +18,12 @@ import Home from './pages/Website/Home';
 import About from './pages/Website/About';
 import Contact from './pages/Website/Contact';
 import Ordering from './pages/Website/Ordering';
+import ReservationSettings from './pages/Website/ReservationSettings';
 import PizzaBuilder from './pages/Website/PizzaBuilder';
 import Legal from './pages/Website/Legal';
 import Orders from './pages/Orders/Orders';
+import Reservations from './pages/Reservations/Reservations';
+import Kitchen from './pages/Kitchen/Kitchen';
 import Profile from './pages/Profile/Profile';
 import Login from './pages/Login/Login';
 import { AdminContext } from './context/AdminContext';
@@ -28,7 +31,7 @@ import { clearToken, getToken } from './services/api';
 import { getProfile } from './services/authService';
 
 const pageTitleKey = (path) => {
-  const websitePage = path.match(/^\/website\/(general|home|about|contact|ordering|pizza|legal)/);
+  const websitePage = path.match(/^\/website\/(general|home|about|contact|ordering|reservations|pizza|legal)/);
   if (websitePage) return `website.${websitePage[1]}.title`;
   if (path.startsWith('/website')) return 'nav.websiteSection';
   if (path.startsWith('/foods/new')) return 'form.addTitle';
@@ -41,6 +44,7 @@ const pageTitleKey = (path) => {
   if (path.match(/^\/reviews\/[^/]+\/edit/)) return 'reviewForm.editTitle';
   if (path.startsWith('/reviews')) return 'reviews.title';
   if (path.startsWith('/orders')) return 'orders.title';
+  if (path.startsWith('/reservations')) return 'reservations.title';
   if (path.startsWith('/profile')) return 'profile.title';
   return 'nav.dashboard';
 };
@@ -90,6 +94,16 @@ const App = () => {
     );
   }
 
+  // Küchenansicht im Vollbild, ohne Seitenleiste und Kopfzeile (Anmeldung trotzdem nötig)
+  if (location.pathname.startsWith('/kitchen')) {
+    return (
+      <AdminContext.Provider value={contextValue}>
+        <Kitchen />
+        <ToastContainer position={toastPosition} rtl={i18n.dir() === 'rtl'} theme="dark" />
+      </AdminContext.Provider>
+    );
+  }
+
   return (
     <AdminContext.Provider value={contextValue}>
       <div className="admin-shell">
@@ -111,6 +125,7 @@ const App = () => {
               <Route path="/reviews/new" element={<ReviewForm />} />
               <Route path="/reviews/:id/edit" element={<ReviewForm />} />
               <Route path="/orders" element={<Orders />} />
+              <Route path="/reservations" element={<Reservations />} />
               {/* Website-Inhalte: gemeinsamer Zustand im Layout, eine Seite pro Bereich */}
               <Route path="/website" element={<WebsiteLayout />}>
                 <Route index element={<Navigate to="general" replace />} />
@@ -119,6 +134,7 @@ const App = () => {
                 <Route path="about" element={<About />} />
                 <Route path="contact" element={<Contact />} />
                 <Route path="ordering" element={<Ordering />} />
+                <Route path="reservations" element={<ReservationSettings />} />
                 <Route path="pizza" element={<PizzaBuilder />} />
                 <Route path="legal" element={<Legal />} />
               </Route>

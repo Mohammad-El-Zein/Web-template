@@ -1,4 +1,5 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./PlaceOrder.css";
 import { StoreContext } from "../../context/StoreContext";
 import { buildCartItems, calculateCartTotals } from "../../util/cartUtils";
@@ -9,6 +10,9 @@ import { useSettings } from "../../context/settingsContext";
 import { orderErrorCode, orderErrorMessage } from "../../util/orderErrors";
 import OrderNotice from "../../components/OrderNotice/OrderNotice";
 import { useOrderAvailability } from "../../components/OrderNotice/useOrderAvailability";
+import { clearCartData } from "../../service/cartService";
+import { preorderDays, preorderInstant, preorderTimes } from "../../util/preorder";
+import { addDays, formatDay, formatPrice, localDate } from "../../util/format";
 
 const ORDER_TYPES = ["DELIVERY", "PICKUP"];
 
@@ -22,11 +26,13 @@ const safeText = (value) => {
 };
 
 const PlaceOrder = () => {
-  const { foodList, quantities, token } = useContext(StoreContext);
-  const { t } = useTranslation();
-  const { settings, reloadSettings } = useSettings();
+  const { foodList, quantities, token, setQuantities } = useContext(StoreContext);
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language;
+  const navigate = useNavigate();
+  const { settings, reloadSettings, now } = useSettings();
   const { ordering } = settings;
-  const { blocked } = useOrderAvailability();
+  const { blocked, reason } = useOrderAvailability();
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -39,10 +45,35 @@ const PlaceOrder = () => {
   // Lieferung oder Abholung; Auswahl nur, wenn beides möglich ist
   const [chosenType, setChosenType] = useState("DELIVERY");
   const [submitting, setSubmitting] = useState(false);
+  // Sofort oder Vorbestellung (Tag + Uhrzeit in Ortszeit des Restaurants)
+  const [wantsLater, setWantsLater] = useState(false);
+  const [preDay, setPreDay] = useState("");
+  const [preTime, setPreTime] = useState("");
+  // Bezahlung: online (Stripe) oder bar
+  const [chosenPayment, setChosenPayment] = useState("CARD");
 
   const showTypeChoice = ordering.deliveryEnabled && ordering.pickupEnabled;
   const orderType = showTypeChoice ? chosenType : ordering.deliveryEnabled ? "DELIVERY" : "PICKUP";
   const isDelivery = orderType === "DELIVERY";
+
+  // Geschlossen, aber Vorbestellung möglich: dann nur "Später"
+  const days = useMemo(() => (ordering.preorderEnabled ? preorderDays(settings, now) : []), [settings, now, ordering.preorderEnabled]);
+  const closedButPreorder = blocked && reason === "closed" && days.length > 0;
+  const later = closedButPreorder || (wantsLater && days.length > 0);
+  const day = days.includes(preDay) ? preDay : days[0] || "";
+  const times = useMemo(() => (day ? preorderTimes(settings, day, now) : []), [settings, day, now]);
+  const time = times.includes(preTime) ? preTime : times[0] || "";
+  const today = localDate(settings.openingHours.timeZone, now);
+  const dayLabel = (d) => {
+    const text = formatDay(d, lang, { weekday: "short", day: "numeric", month: "short" });
+    if (d === today) return `${t("reservation.today")} · ${text}`;
+    if (d === addDays(today, 1)) return `${t("reservation.tomorrow")} · ${text}`;
+    return text;
+  };
+
+  const paymentMethods = [ordering.cardEnabled && "CARD", ordering.cashEnabled && "CASH"].filter(Boolean);
+  const paymentMethod = paymentMethods.includes(chosenPayment) ? chosenPayment : paymentMethods[0] || "CARD";
+  const orderBlocked = blocked && !closedButPreorder;
 
   // Normale Gerichte und selbst gebaute Pizzen
   const cartItems = buildCartItems(foodList, quantities, settings.pizzaBuilder);
@@ -82,12 +113,19 @@ const PlaceOrder = () => {
         phoneNumber,
         orderStatus: "PENDING",
         orderType,
+        paymentMethod,
+        scheduledFor: later && day && time ? preorderInstant(settings, day, time) : null,
       };
 
       const response = await createOrder(orderRequest, token);
 
       if (response.paymentUrl) {
         window.location.href = response.paymentUrl;
+      } else if (paymentMethod === "CASH") {
+        // Barzahlung: keine Zahlungsseite, Warenkorb leeren und Bestätigung zeigen
+        await clearCartData(token);
+        setQuantities({});
+        navigate(`/payment/success/${response.orderId}?cash=1`);
       }
     } catch (error) {
       toast.error(orderErrorMessage(error, t));
@@ -109,7 +147,7 @@ const PlaceOrder = () => {
         <div className="fx-checkout">
           {/* FORMULAR */}
           <div>
-            <OrderNotice />
+            {!closedButPreorder && <OrderNotice />}
             <form onSubmit={handleSubmit} className="fx-card fx-checkout-form">
               <h2 className="fx-h3">{t("placeOrder.detailsTitle")}</h2>
 
@@ -256,6 +294,68 @@ const PlaceOrder = () => {
                   </>
                 )}
 
+                {/* WANN: sofort oder Vorbestellung */}
+                {days.length > 0 && (
+                  <div className="fx-field fx-span-6">
+                    <span className="fx-field-label">{t("checkout.whenTitle")}</span>
+                    {closedButPreorder ? (
+                      <p className="order-type-hint">{t("checkout.closedNowPreorder")}</p>
+                    ) : (
+                      <div className="fx-choice" role="radiogroup" aria-label={t("checkout.whenTitle")}>
+                        <button type="button" role="radio" aria-checked={!later} className={!later ? "is-on" : ""} onClick={() => setWantsLater(false)}>
+                          <i className="bi bi-lightning-charge" aria-hidden="true"></i>
+                          <span><b>{t("checkout.asap")}</b><small>{t("checkout.asapHint", { minutes: ordering.preparationMinutes })}</small></span>
+                        </button>
+                        <button type="button" role="radio" aria-checked={later} className={later ? "is-on" : ""} onClick={() => setWantsLater(true)}>
+                          <i className="bi bi-clock" aria-hidden="true"></i>
+                          <span><b>{t("checkout.later")}</b><small>{t("checkout.laterHint")}</small></span>
+                        </button>
+                      </div>
+                    )}
+                    {later && (
+                      <div className="fx-preorder">
+                        <label className="fx-field">
+                          <span className="fx-field-label">{t("checkout.pickDay")}</span>
+                          <select className="form-select" value={day} onChange={(e) => setPreDay(e.target.value)}>
+                            {days.map((d) => <option key={d} value={d}>{dayLabel(d)}</option>)}
+                          </select>
+                        </label>
+                        <label className="fx-field">
+                          <span className="fx-field-label">{t("checkout.pickTime")}</span>
+                          <select className="form-select" value={time} onChange={(e) => setPreTime(e.target.value)} dir="ltr">
+                            {times.map((tm) => <option key={tm} value={tm}>{tm}</option>)}
+                          </select>
+                        </label>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* BEZAHLUNG */}
+                {paymentMethods.length > 0 && (
+                  <div className="fx-field fx-span-6">
+                    <span className="fx-field-label">{t("checkout.paymentTitle")}</span>
+                    <div className="fx-choice" role="radiogroup" aria-label={t("checkout.paymentTitle")}>
+                      {paymentMethods.map((method) => (
+                        <button
+                          key={method}
+                          type="button"
+                          role="radio"
+                          aria-checked={paymentMethod === method}
+                          className={paymentMethod === method ? "is-on" : ""}
+                          onClick={() => setChosenPayment(method)}
+                        >
+                          <i className={`bi ${method === "CARD" ? "bi-credit-card" : "bi-cash-coin"}`} aria-hidden="true"></i>
+                          <span>
+                            <b>{method === "CARD" ? t("checkout.payCard") : t("checkout.payCash")}</b>
+                            <small>{method === "CARD" ? t("checkout.payCardHint") : isDelivery ? t("checkout.payCashDelivery") : t("checkout.payCashPickup")}</small>
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {/* ABSCHICKEN */}
                 <div className="fx-span-6 fx-checkout-submit">
                   {cartItems.length > 0 && !minReached && (
@@ -263,8 +363,8 @@ const PlaceOrder = () => {
                       <i className="bi bi-info-circle" aria-hidden="true"></i>
                       <span>
                         {t("cart.minOrderMissing", {
-                          min: `${ordering.minOrderAmount.toFixed(2)} €`,
-                          missing: `${missing.toFixed(2)} €`,
+                          min: formatPrice(ordering.minOrderAmount, lang),
+                          missing: formatPrice(missing, lang),
                         })}
                       </span>
                     </p>
@@ -272,9 +372,9 @@ const PlaceOrder = () => {
                   <button
                     className="fx-btn fx-btn-primary fx-btn-block placeorder-btn"
                     type="submit"
-                    disabled={cartItems.length === 0 || !minReached || blocked || submitting}
+                    disabled={cartItems.length === 0 || !minReached || orderBlocked || submitting || (later && !time)}
                   >
-                    {t("placeOrder.submit")}
+                    {paymentMethod === "CASH" ? t("checkout.submitCash") : t("placeOrder.submit")}
                   </button>
                 </div>
               </div>
@@ -295,7 +395,7 @@ const PlaceOrder = () => {
                     <span className="fx-checkout-name">{safeText(item.name)}</span>
                     <small>{t("cart.quantity")}: {quantities[item.id]}</small>
                   </div>
-                  <span className="fx-num">{(item.price * quantities[item.id]).toFixed(2)} €</span>
+                  <span className="fx-num">{formatPrice(item.price * quantities[item.id], lang)}</span>
                 </li>
               ))}
             </ul>
@@ -303,11 +403,11 @@ const PlaceOrder = () => {
             <dl className="fx-summary-lines">
               <div>
                 <dt>{t("cart.shipping")}</dt>
-                <dd className="fx-num">{subtotal === 0 ? "0.00" : shipping.toFixed(2)} €</dd>
+                <dd className="fx-num">{formatPrice(subtotal === 0 ? 0 : shipping, lang)}</dd>
               </div>
               <div className="fx-summary-total">
                 <dt>{t("cart.total")}</dt>
-                <dd className="fx-num">{total.toFixed(2)} €</dd>
+                <dd className="fx-num">{formatPrice(total, lang)}</dd>
               </div>
             </dl>
           </aside>

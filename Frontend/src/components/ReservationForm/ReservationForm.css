@@ -1,0 +1,326 @@
+/* Reservierungsformular auf dunklem Grund (Startseite und Seite /reservieren) */
+.fx-rf {
+  color: #fff;
+}
+
+.fx-rf-label {
+  margin: 26px 0 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-on-dark);
+}
+
+html[lang="ar"] .fx-rf-label {
+  letter-spacing: 0;
+}
+
+.fx-rf-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fx-rf-pick > button,
+.fx-rf-other {
+  position: relative;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #eee;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.fx-rf-pick > button small {
+  display: block;
+  font-weight: 500;
+  font-size: 0.75rem;
+  color: #9a9a9a;
+}
+
+.fx-rf-pick > button:hover:not(:disabled),
+.fx-rf-other:hover {
+  border-color: rgba(var(--accent-rgb), 0.7);
+}
+
+.fx-rf-pick > button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.fx-rf-pick > button.is-on,
+.fx-rf-other.is-on {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.fx-rf-pick > button.is-on small {
+  color: color-mix(in srgb, var(--on-accent) 75%, var(--accent));
+}
+
+.fx-rf-pick > button.is-off {
+  opacity: 0.35;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.fx-rf-pick > button:focus-visible,
+.fx-rf-other:focus-within,
+.fx-rf-step button:focus-visible,
+.fx-rf-change:focus-visible {
+  outline: 2px solid var(--accent-on-dark);
+  outline-offset: 2px;
+}
+
+.fx-rf-times > button {
+  min-width: 72px;
+  padding: 9px 12px;
+  text-align: center;
+}
+
+/* Kalender-Knopf: das Datumsfeld liegt unsichtbar darüber */
+.fx-rf-other {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  font-size: 1.1rem;
+}
+
+.fx-rf-other input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.fx-rf-other input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.fx-rf-info {
+  margin: 0;
+  color: #a6a6a6;
+}
+
+.fx-rf-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.fx-rf-grow {
+  flex: 1;
+}
+
+.fx-rf-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 7px;
+  padding-inline-start: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fx-rf-step span {
+  margin-inline-end: 8px;
+}
+
+.fx-rf-step button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--accent-on-dark);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fx-rf-step button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.fx-rf-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 26px 0 0;
+  padding: 14px 18px;
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  border-radius: 14px;
+  color: #eee;
+}
+
+.fx-rf-summary i {
+  color: var(--accent-on-dark);
+}
+
+.fx-rf-change {
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: var(--accent-on-dark);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.fx-rf-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.fx-rf-field {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.fx-rf-wide {
+  grid-column: 1 / -1;
+}
+
+.fx-rf-field > span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #cfcfcf;
+}
+
+.fx-rf-field small {
+  font-weight: 400;
+  color: #8a8a8a;
+}
+
+.fx-rf-field input,
+.fx-rf-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font: inherit;
+}
+
+.fx-rf-field input:focus,
+.fx-rf-field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.25);
+}
+
+.fx-rf-field textarea::placeholder {
+  color: #777;
+}
+
+.fx-rf-error {
+  margin: 18px 0 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(179, 38, 30, 0.18);
+  color: #ffb4ab;
+}
+
+.fx-rf-done {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.fx-rf-check {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 2rem;
+}
+
+.fx-rf-done-title {
+  margin: 0 0 8px;
+  font-family: var(--fx-serif);
+  font-size: 1.8rem;
+}
+
+.fx-rf-done p {
+  margin: 0 auto 22px;
+  max-width: 30em;
+  color: #bdbdbd;
+}
+
+@media (max-width: 640px) {
+  .fx-rf-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fx-rf-step {
+    justify-content: space-between;
+  }
+
+  .fx-rf-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fx-rf-pick > button {
+    padding: 9px 12px;
+  }
+
+  /* Tage in einer wischbaren Zeile, Uhrzeiten vierspaltig */
+  .fx-rf-pick:not(.fx-rf-times) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .fx-rf-pick:not(.fx-rf-times)::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fx-rf-pick:not(.fx-rf-times) > * {
+    flex: none;
+  }
+
+  .fx-rf-times {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .fx-rf-times > button {
+    min-width: 0;
+    padding: 9px 4px;
+    text-align: center;
+  }
+}

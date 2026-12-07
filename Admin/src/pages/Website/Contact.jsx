@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
 import Switch from '../../components/common/Switch';
 import { useWebsite } from './WebsiteContext';
-import { FieldError } from './WebsiteFields';
+import { FieldError, SwitchRow } from './WebsiteFields';
 import { DAYS, emptySocialLink, LIMITS, MAX_SLOTS, MAX_SOCIAL_LINKS } from './settingsForm';
 
 // Netzwerk-Namen wie im Backend erlaubt: a-z, 0-9, "_" und "-"
@@ -29,7 +29,7 @@ const TextField = ({ id, label, path, value, onChange, type = 'text', maxLength,
 const Contact = () => {
   const { t } = useTranslation();
   const { draft, change, hasError } = useWebsite();
-  const { contact, openingHours } = draft;
+  const { contact, openingHours, googleReviews } = draft;
 
   // Alle Zeitzonen des Browsers, aktuelle immer dabei
   const zones = useMemo(() => {
@@ -86,39 +86,60 @@ const Contact = () => {
           </div>
         </section>
 
-        <section className="card-x">
-          <div className="card-x-header"><h2>{t('website.contact.socialTitle')}</h2></div>
-          <div className="card-x-body">
-            <p className="form-hint mt-0 mb-3">{t('website.contact.socialHint')}</p>
-            <FieldError path="contact.socialLinks" />
-            {contact.socialLinks.length === 0 && (
-              <div className="empty-state"><i className="bi bi-share"></i>{t('website.contact.noSocial')}</div>
-            )}
-            {contact.socialLinks.map((link, index) => (
-              <div key={link._key} className="mb-2">
-                <div className="social-row">
-                  <input type="text" className="form-control" dir="ltr" aria-label={t('website.contact.socialName')}
-                    placeholder="instagram" value={link.name}
-                    onChange={(e) => change((d) => { d.contact.socialLinks[index].name = socialName(e.target.value); })} />
-                  <input type="url" dir="ltr" aria-label={t('website.contact.socialUrl')} maxLength={LIMITS.url}
-                    className={`form-control ${hasError(`contact.socialLinks.${link.name}`) ? 'invalid' : ''}`}
-                    placeholder="https://..." value={link.url}
-                    onChange={(e) => change((d) => { d.contact.socialLinks[index].url = e.target.value; })} />
-                  <button type="button" className="action-btn danger" title={t('website.contact.removeSocial')}
-                    aria-label={t('website.contact.removeSocial')}
-                    onClick={() => change((d) => { d.contact.socialLinks.splice(index, 1); })}>
-                    <i className="bi bi-trash3"></i>
-                  </button>
+        <div>
+          <section className="card-x">
+            <div className="card-x-header"><h2>{t('website.contact.socialTitle')}</h2></div>
+            <div className="card-x-body">
+              <p className="form-hint mt-0 mb-3">{t('website.contact.socialHint')}</p>
+              <FieldError path="contact.socialLinks" />
+              {contact.socialLinks.length === 0 && (
+                <div className="empty-state"><i className="bi bi-share"></i>{t('website.contact.noSocial')}</div>
+              )}
+              {contact.socialLinks.map((link, index) => (
+                <div key={link._key} className="mb-2">
+                  <div className="social-row">
+                    <input type="text" className="form-control" dir="ltr" aria-label={t('website.contact.socialName')}
+                      placeholder="instagram" value={link.name}
+                      onChange={(e) => change((d) => { d.contact.socialLinks[index].name = socialName(e.target.value); })} />
+                    <input type="url" dir="ltr" aria-label={t('website.contact.socialUrl')} maxLength={LIMITS.url}
+                      className={`form-control ${hasError(`contact.socialLinks.${link.name}`) ? 'invalid' : ''}`}
+                      placeholder="https://..." value={link.url}
+                      onChange={(e) => change((d) => { d.contact.socialLinks[index].url = e.target.value; })} />
+                    <button type="button" className="action-btn danger" title={t('website.contact.removeSocial')}
+                      aria-label={t('website.contact.removeSocial')}
+                      onClick={() => change((d) => { d.contact.socialLinks.splice(index, 1); })}>
+                      <i className="bi bi-trash3"></i>
+                    </button>
+                  </div>
+                  <FieldError path={`contact.socialLinks.${link.name}`} />
                 </div>
-                <FieldError path={`contact.socialLinks.${link.name}`} />
+              ))}
+              <button type="button" className="btn btn-soft mt-2" disabled={contact.socialLinks.length >= MAX_SOCIAL_LINKS}
+                onClick={() => change((d) => { d.contact.socialLinks.push(emptySocialLink()); })}>
+                <i className="bi bi-plus-lg"></i>{t('website.contact.addSocial')}
+              </button>
+            </div>
+          </section>
+
+          {/* Google-Bewertungen auf der Website (Places API, Schlüssel nur auf dem Server) */}
+          <section className="card-x mt-3">
+            <div className="card-x-header"><h2>{t('website.contact.googleTitle')}</h2></div>
+            <div className="card-x-body">
+              <SwitchRow id="google-enabled" label={t('website.contact.googleEnabled')} hint={t('website.contact.googleEnabledHint')}
+                checked={googleReviews.enabled} onChange={(on) => change((d) => { d.googleReviews.enabled = on; })} />
+              <div className="mt-3">
+                <TextField id="google-place" label={t('website.contact.googlePlaceId')} path="googleReviews.placeId" ltr
+                  maxLength={LIMITS.short} value={googleReviews.placeId} placeholder="ChIJ..."
+                  onChange={(value) => change((d) => { d.googleReviews.placeId = value; })} />
               </div>
-            ))}
-            <button type="button" className="btn btn-soft mt-2" disabled={contact.socialLinks.length >= MAX_SOCIAL_LINKS}
-              onClick={() => change((d) => { d.contact.socialLinks.push(emptySocialLink()); })}>
-              <i className="bi bi-plus-lg"></i>{t('website.contact.addSocial')}
-            </button>
-          </div>
-        </section>
+              <p className="form-hint mb-0">
+                <i className="bi bi-key"></i> {t('website.contact.googleKeyHint')}{' '}
+                <a href="https://developers.google.com/maps/documentation/places/web-service/place-id" target="_blank"
+                  rel="noreferrer" className="link-btn">{t('website.contact.googleFindId')}</a>
+              </p>
+            </div>
+          </section>
+        </div>
       </div>
 
       <section className="card-x mt-3">

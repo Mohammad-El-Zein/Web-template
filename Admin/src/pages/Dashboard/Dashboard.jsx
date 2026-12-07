@@ -35,7 +35,9 @@ const Dashboard = () => {
     const revenueToday = paid.filter((o) => o.createdAt && isSameDay(new Date(o.createdAt), today))
       .reduce((sum, o) => sum + (o.amount || 0), 0);
     const ordersToday = orders.filter((o) => o.createdAt && isSameDay(new Date(o.createdAt), today)).length;
-    const open = paid.filter((o) => ['PREPARING', 'OUT_FOR_DELIVERY'].includes(o.orderStatus)).length;
+    // Barzahlungen sind bis zur Übergabe noch nicht bezahlt, zählen aber als offen
+    const open = orders.filter((o) => ['PREPARING', 'READY', 'OUT_FOR_DELIVERY'].includes(o.orderStatus)
+      && (o.paymentStatus === 'PAID' || o.paymentMethod === 'CASH')).length;
 
     const days = Array.from({ length: 7 }, (_, i) => {
       const date = new Date(today);

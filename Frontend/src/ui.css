@@ -59,7 +59,7 @@
   font-size: 0.82rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--primary-text);
+  color: var(--accent-text);
 }
 
 html[lang="ar"] .fx-label {
@@ -76,7 +76,7 @@ html[lang="ar"] .fx-label {
   padding: 6px 14px;
   border-radius: 999px;
   background: var(--primary);
-  color: var(--on-primary);
+  color: var(--accent-on-dark);
   font-family: var(--fx-cond);
   font-weight: 600;
   font-size: 0.8rem;
@@ -95,10 +95,27 @@ html[lang="ar"] .fx-label {
 .fx-h2 {
   margin: 0;
   font-family: var(--fx-serif);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
   overflow-wrap: break-word;
+}
+
+/* Zweiter Teil einer Überschrift: kursiv in Gold */
+.fx-h1 em,
+.fx-h2 em {
+  font-style: italic;
+  color: var(--accent-text);
+}
+
+/* Arabische Zierzeile über Überschriften (in allen Sprachen) */
+.fx-arabic {
+  display: block;
+  font-family: var(--fx-arabic);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  line-height: 1.25;
+  color: var(--accent);
 }
 
 .fx-h1 {
@@ -138,45 +155,67 @@ html[lang="ar"] .fx-label {
   align-items: center;
   justify-content: center;
   gap: var(--s-2);
-  min-height: 48px;
-  padding: 12px 28px;
-  border: 1px solid transparent;
+  min-height: 50px;
+  padding: 13px 28px;
+  border: 1.5px solid transparent;
   border-radius: 999px;
   background: none;
   color: inherit;
-  font-family: var(--fx-cond);
+  font-family: var(--fx-sans);
   font-weight: 600;
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   line-height: 1.2;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease,
+    transform 0.2s ease, box-shadow 0.25s ease;
 }
 
-html[lang="ar"] .fx-btn {
-  letter-spacing: 0;
+.fx-btn:hover {
+  transform: translateY(-2px);
 }
 
+.fx-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Schwarz mit goldener Schrift (Standard auf Weiß) */
 .fx-btn-primary {
   background: var(--primary);
   border-color: var(--primary);
-  color: var(--on-primary);
+  color: var(--accent-on-dark);
 }
 
 .fx-btn-primary:hover {
-  background: var(--fx-ink);
-  border-color: var(--fx-ink);
-  color: var(--fx-surface);
+  background: color-mix(in srgb, var(--primary) 85%, #fff);
+  border-color: color-mix(in srgb, var(--primary) 85%, #fff);
+  color: var(--accent-on-dark);
 }
 
-/* Auf dem Foto oben: Hover in Weiß */
-.fx-btn-primary.on-photo:hover {
-  background: var(--fx-surface);
-  border-color: var(--fx-surface);
-  color: var(--fx-ink);
+/* Gold mit Verlauf (Hauptaktion auf Schwarz) */
+.fx-btn-gold {
+  background: linear-gradient(180deg, var(--accent-on-dark), var(--accent));
+  border-color: transparent;
+  color: var(--on-accent);
+  box-shadow: 0 12px 30px -12px rgba(var(--accent-rgb), 0.8);
+}
+
+.fx-btn-gold:hover {
+  color: var(--on-accent);
+  box-shadow: 0 16px 34px -12px rgba(var(--accent-rgb), 0.95);
+}
+
+/* Goldene Linie (auf Schwarz) */
+.fx-btn-line {
+  border-color: var(--accent);
+  color: var(--accent-on-dark);
+}
+
+.fx-btn-line:hover {
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent-on-dark);
 }
 
 .fx-btn-outline {

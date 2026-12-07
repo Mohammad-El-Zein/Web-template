@@ -1,0 +1,94 @@
+{
+  "restaurantName": "Number One",
+  "slogan": {
+    "de": "Shawarma, Falafel, Kebbeh und Hummus – online bestellen, abholen, liefern lassen oder einen Tisch reservieren.",
+    "en": "Shawarma, falafel, kibbeh and hummus – order online for pickup or delivery, or book a table.",
+    "ar": "شاورما وفلافل وكبة وحمص – اطلب أونلاين للاستلام أو التوصيل، أو احجز طاولتك."
+  },
+  "primaryColor": "#0a0a0a",
+  "accentColor": "#d4a440",
+  "heroTitle": {
+    "de": "Syrisches Shawarma, frisch vom Spieß.",
+    "en": "Syrian shawarma, fresh from the spit.",
+    "ar": "شاورما سورية، طازجة من السيخ."
+  },
+  "heroSubtitle": {
+    "de": "Direkt bei uns bestellen, ohne Lieferportal. Du wählst – wir kochen.",
+    "en": "Order directly from us, no delivery app. You choose – we cook.",
+    "ar": "اطلب مباشرة منا بدون تطبيقات التوصيل. أنت تختار ونحن نطبخ."
+  },
+  "features": [
+    {
+      "title": { "de": "ab 5,50 €", "en": "from €5.50", "ar": "من 5.50 €" },
+      "text": { "de": "Sandwiches", "en": "sandwiches", "ar": "السندويشات" },
+      "imageUrl": ""
+    },
+    {
+      "title": { "de": "20 Min.", "en": "20 min", "ar": "20 دقيقة" },
+      "text": { "de": "bis zur Abholung", "en": "until pickup", "ar": "حتى الاستلام" },
+      "imageUrl": ""
+    },
+    {
+      "title": { "de": "Frisch vom Spieß", "en": "Fresh from the spit", "ar": "طازج من السيخ" },
+      "text": { "de": "jeden Tag ab 11 Uhr", "en": "every day from 11 am", "ar": "يومياً من الساعة 11" },
+      "imageUrl": ""
+    }
+  ],
+  "aboutTitle": {
+    "de": "Syrische Küche mitten in der City",
+    "en": "Syrian cooking in the heart of the city",
+    "ar": "المطبخ السوري في قلب المدينة"
+  },
+  "aboutText": {
+    "de": "Number One liegt am Westenhellweg in der Dortmunder Innenstadt. Bei uns gibt es Shawarma vom Spieß, Falafel, Kebbeh, Hummus und knusprige Hähnchen – zum Mitnehmen, geliefert oder bei uns am Tisch.",
+    "en": "Number One is on Westenhellweg in Dortmund's city centre. We serve shawarma from the spit, falafel, kibbeh, hummus and crispy chicken – to take away, delivered or at our tables.",
+    "ar": "يقع مطعم نمبر ون في شارع فيستنهيلفيغ في وسط مدينة دورتموند. نقدم الشاورما على السيخ والفلافل والكبة والحمص والدجاج المقرمش – سفري أو توصيل أو على طاولاتنا."
+  },
+  "contact": {
+    "address": "Westenhellweg 134\n44137 Dortmund",
+    "phone": "0231 13787244",
+    "email": "",
+    "whatsapp": "",
+    "googleMapsUrl": "https://maps.app.goo.gl/mxmL4zNhuY4Mce8S7",
+    "socialLinks": {}
+  },
+  "openingHours": {
+    "timeZone": "Europe/Berlin",
+    "days": {
+      "MONDAY": [{ "open": "11:00", "close": "23:00" }],
+      "TUESDAY": [{ "open": "11:00", "close": "23:00" }],
+      "WEDNESDAY": [{ "open": "11:00", "close": "23:00" }],
+      "THURSDAY": [{ "open": "11:00", "close": "23:00" }],
+      "FRIDAY": [{ "open": "11:00", "close": "23:00" }],
+      "SATURDAY": [{ "open": "11:00", "close": "23:00" }],
+      "SUNDAY": [{ "open": "11:00", "close": "23:00" }]
+    }
+  },
+  "ordering": {
+    "deliveryFee": 3,
+    "minOrderAmount": 15,
+    "pickupEnabled": true,
+    "deliveryEnabled": true,
+    "ordersOnlyDuringOpeningHours": true,
+    "preorderEnabled": true,
+    "preorderDaysAhead": 2,
+    "preparationMinutes": 20,
+    "cashEnabled": true,
+    "cardEnabled": true
+  },
+  "reservations": {
+    "enabled": true,
+    "slotMinutes": 30,
+    "maxGuests": 10,
+    "maxDaysAhead": 30,
+    "maxGuestsPerSlot": 30,
+    "minLeadMinutes": 60,
+    "lastSlotBeforeCloseMinutes": 60
+  },
+  "googleReviews": {
+    "enabled": false,
+    "placeId": ""
+  },
+  "enabledLanguages": ["de", "en", "ar"],
+  "defaultLanguage": "de"
+}

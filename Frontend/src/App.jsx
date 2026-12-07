@@ -19,6 +19,8 @@ import About from "./pages/About/About";
 import Legal from "./pages/Legal/Legal";
 import Footer from "./components/Footer/Footer";
 import ChatAssistant from "./components/ChatAssistant/ChatAssistant";
+import Reservation from "./pages/Reservation/Reservation";
+import { OrientDefs } from "./components/Orient/Orient";
 
 const App = () => {
   const { pathname } = useLocation();
@@ -31,6 +33,7 @@ const App = () => {
 
   return (
     <div className="fx-app">
+      <OrientDefs />
       <Menubar />
 
       <ToastContainer autoClose={2000} position="bottom-center" hideProgressBar rtl={i18n.dir() === "rtl"} />
@@ -48,6 +51,7 @@ const App = () => {
         <Route path="/payment/fail/:orderId" element={<PaymentFailure />} />
         <Route path="/myorders" element={<MyOrders />} />
         <Route path="/about" element={<About />} />
+        <Route path="/reservieren" element={<Reservation />} />
         <Route path="/impressum" element={<Legal field="imprint" />} />
         <Route path="/datenschutz" element={<Legal field="privacyPolicy" />} />
         {/* alte Entwickler-Seite (Groß-/Kleinschreibung egal) -> Über uns */}

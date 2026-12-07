@@ -1,0 +1,92 @@
+/* Schwarze Reservierungskarte mit Foto im Torbogen (Startseite und /reservieren) */
+.fx-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 44px;
+  padding: 30px 18px 34px;
+  border-radius: 24px;
+  background: var(--primary);
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 50px 90px -50px rgba(0, 0, 0, 0.55);
+}
+
+.fx-panel > * {
+  position: relative;
+}
+
+.fx-panel > .fx-panel-pat {
+  position: absolute;
+  inset: 0;
+  opacity: 0.09;
+}
+
+.fx-panel .fx-h2 {
+  margin: 8px 0 14px;
+}
+
+.fx-panel .fx-h2 em {
+  color: var(--accent-on-dark);
+}
+
+.fx-panel .fx-sub {
+  margin: 0;
+  color: #a6a6a6;
+}
+
+.fx-photo {
+  position: relative;
+  height: 340px;
+  margin: 20px 10px 0;
+}
+
+.fx-photo .fx-archlines {
+  inset: -14px -14px 0;
+  width: calc(100% + 28px);
+  height: calc(100% + 14px);
+  color: var(--accent-on-dark);
+}
+
+.fx-photo-in {
+  position: absolute;
+  inset: 0;
+}
+
+.fx-photo-in img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 641px) {
+  .fx-panel {
+    gap: 50px;
+    padding: 44px 32px;
+    border-radius: 36px;
+  }
+
+  .fx-photo {
+    height: 420px;
+  }
+}
+
+@media (min-width: 981px) {
+  .fx-panel {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 70px;
+    align-items: center;
+    padding: 72px;
+  }
+
+  .fx-panel.no-photo {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 860px;
+    margin-inline: auto;
+  }
+
+  .fx-photo {
+    height: 560px;
+    margin: 20px 0 0;
+  }
+}

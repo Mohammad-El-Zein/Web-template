@@ -32,11 +32,9 @@
   border-radius: 999px;
   background: var(--fx-surface);
   color: var(--fx-ink);
-  font-family: var(--fx-cond);
+  font-family: var(--fx-sans);
   font-weight: 600;
   font-size: 1rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   cursor: pointer;
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
@@ -52,7 +50,7 @@ html[lang="ar"] .order-type-option {
 .order-type-option.active {
   border-color: var(--primary);
   background: var(--primary);
-  color: var(--on-primary);
+  color: var(--accent-on-dark);
 }
 
 .order-type-option:focus-visible {
@@ -127,4 +125,74 @@ html[lang="ar"] .order-type-option {
   .fx-checkout-form {
     padding: var(--s-6);
   }
+}
+
+/* Zwei Auswahlkarten (Sofort/Später, Online/Bar) */
+.fx-choice {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--s-3);
+}
+
+.fx-choice button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--fx-line);
+  border-radius: 14px;
+  background: var(--fx-surface);
+  color: var(--fx-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fx-choice button i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--fx-tile);
+  font-size: 1.15rem;
+}
+
+.fx-choice button b {
+  display: block;
+  font-weight: 600;
+}
+
+.fx-choice button small {
+  display: block;
+  color: var(--fx-muted);
+  font-size: 0.85rem;
+}
+
+.fx-choice button:hover {
+  border-color: var(--fx-ink);
+}
+
+.fx-choice button.is-on {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.fx-choice button.is-on i {
+  background: var(--primary);
+  color: var(--accent-on-dark);
+}
+
+.fx-choice button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.fx-preorder {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+  margin-top: var(--s-3);
 }

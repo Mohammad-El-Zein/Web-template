@@ -1,6 +1,6 @@
 import { DEFAULT_ACCENT, DEFAULT_PRIMARY } from "./settings";
 
-// Setzt die Markenfarben als CSS-Variablen. Bei den FlavorHaus-Standardfarben bleibt alles wie in index.css
+// Setzt die Markenfarben als CSS-Variablen. Bei den Standardfarben (Schwarz/Gold) bleibt alles wie in index.css
 // (dort stehen die exakten bisherigen Farbtöne), sonst werden die Varianten aus den zwei Grundfarben berechnet.
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
@@ -23,7 +23,7 @@ const ACCENT_VARIANTS = {
   "--accent-tint": 0.82,         // #fff2d9 (KI-Ergebnis)
 };
 
-const ACCENT_PROPERTIES = ["--accent", "--accent-rgb", "--accent-glow-rgb", "--accent-shadow-rgb", "--on-accent", ...Object.keys(ACCENT_VARIANTS)];
+const ACCENT_PROPERTIES = ["--accent", "--accent-rgb", "--accent-glow-rgb", "--accent-shadow-rgb", "--on-accent", "--accent-text", "--accent-on-dark", ...Object.keys(ACCENT_VARIANTS)];
 const PRIMARY_PROPERTIES = ["--primary", "--primary-rgb", "--on-primary", "--primary-text"];
 // Hintergrund der Seite (--fx-bg in index.css)
 const PAGE_BG = "#ffffff";
@@ -73,6 +73,8 @@ export const applyTheme = (primaryColor, accentColor) => {
     style.setProperty("--accent-shadow-rgb", rgb.join(", "));
     style.setProperty("--on-accent", readableTextOn(accent));
     Object.entries(ACCENT_VARIANTS).forEach(([property, amount]) => style.setProperty(property, toHex(mix(rgb, amount))));
+    style.setProperty("--accent-text", readablePrimaryText(accent));
+    style.setProperty("--accent-on-dark", toHex(mix(rgb, 0.35)));
   } else {
     ACCENT_PROPERTIES.forEach((p) => style.removeProperty(p));
   }

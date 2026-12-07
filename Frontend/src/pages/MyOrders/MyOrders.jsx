@@ -2,6 +2,7 @@ import React, { useCallback, useContext, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { StoreContext } from "../../context/StoreContext";
 import { getMyOrders } from "../../service/orderService";
+import { formatPrice } from "../../util/format";
 import "./MyOrders.css";
 import { useTranslation } from "react-i18next";
 
@@ -9,7 +10,7 @@ const MyOrders = () => {
   const { token } = useContext(StoreContext);
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const fetchOrders = useCallback(async () => {
     setLoading(true);
@@ -71,9 +72,22 @@ const MyOrders = () => {
                 <p className="fx-order-items">
                   {order.orderedItems.map((item) => `${item.name} × ${item.quantity}`).join(", ")}
                 </p>
+                {(order.scheduledFor || order.paymentMethod) && (
+                  <p className="fx-order-meta">
+                    {order.scheduledFor && (
+                      <span><i className="bi bi-clock" aria-hidden="true"></i> {t("checkout.scheduledFor", { time: formatDate(order.scheduledFor) })}</span>
+                    )}
+                    {order.paymentMethod && (
+                      <span>
+                        <i className={`bi ${order.paymentMethod === "CASH" ? "bi-cash-coin" : "bi-credit-card"}`} aria-hidden="true"></i>{" "}
+                        {order.paymentMethod === "CASH" ? t("checkout.paidCash") : t("checkout.paidCard")}
+                      </span>
+                    )}
+                  </p>
+                )}
                 <div className="fx-order-foot">
                   <span className="fx-order-count">{order.orderedItems.length} {t("myorders.c")}</span>
-                  <span className="fx-order-amount fx-num">{order.amount.toFixed(2)} €</span>
+                  <span className="fx-order-amount fx-num">{formatPrice(order.amount, i18n.language)}</span>
                 </div>
               </li>
             ))}

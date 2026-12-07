@@ -1,19 +1,22 @@
-/* Feste Menüleiste: hell (Standard) oder transparent über dem Foto der Startseite */
+/* Feste Menüleiste: immer dunkel mit goldenen Akzenten; oben auf der Startseite transparent */
 .fx-nav {
   position: fixed;
   inset-block-start: 0;
   inset-inline: 0;
   z-index: 1030;
-  background: var(--fx-bg);
-  color: var(--fx-ink);
-  box-shadow: 0 1px 0 var(--fx-line), 0 10px 30px rgba(34, 28, 24, 0.06);
-  transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+  background: rgba(10, 10, 10, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(var(--accent-rgb), 0.22);
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .fx-nav.on-photo {
   background: transparent;
-  color: var(--fx-on-photo);
-  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 1px 0 rgba(var(--accent-rgb), 0.14);
 }
 
 .fx-nav-inner {
@@ -40,13 +43,17 @@
 
 .fx-nav-link {
   position: relative;
-  color: inherit;
+  color: #e6e6e6;
   text-decoration: none;
-  font-family: var(--fx-cond);
-  font-weight: 600;
-  font-size: 0.98rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-family: var(--fx-sans);
+  font-weight: 500;
+  font-size: 0.97rem;
+  transition: color 0.2s ease;
+}
+
+.fx-nav-link:hover,
+.fx-nav-link.active {
+  color: var(--accent-on-dark);
 }
 
 .fx-nav-link::after {
@@ -55,7 +62,7 @@
   inset-inline: 0;
   inset-block-end: -6px;
   height: 1px;
-  background: currentColor;
+  background: var(--accent);
   transform: scaleX(0);
   transition: transform 0.25s ease;
 }
@@ -109,8 +116,8 @@
   height: 19px;
   padding: 0 5px;
   border-radius: 999px;
-  background: var(--primary);
-  color: var(--on-primary);
+  background: var(--accent);
+  color: var(--on-accent);
   font-family: var(--fx-cond);
   font-weight: 700;
   font-size: 0.75rem;
@@ -201,9 +208,9 @@
   max-height: calc(100vh - var(--fx-nav-h));
   overflow-y: auto;
   padding: var(--s-2) var(--fx-gutter) var(--s-5);
-  border-top: var(--fx-hairline);
-  background: var(--fx-bg);
-  color: var(--fx-ink);
+  border-top: 1px solid rgba(var(--accent-rgb), 0.2);
+  background: #0a0a0a;
+  color: #fff;
 }
 
 .fx-nav-panel a,
@@ -212,20 +219,18 @@
   width: 100%;
   padding: 14px 0;
   border: 0;
-  border-bottom: var(--fx-hairline);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   background: none;
   color: inherit;
   text-align: start;
   text-decoration: none;
-  font-family: var(--fx-cond);
+  font-family: var(--fx-serif);
   font-weight: 600;
-  font-size: 1.05rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 1.3rem;
 }
 
 .fx-nav-panel a.active {
-  color: var(--primary-text);
+  color: var(--accent-on-dark);
 }
 
 .fx-nav-panel-account a,
@@ -233,8 +238,9 @@
   font-family: var(--fx-sans);
   font-weight: 500;
   letter-spacing: 0;
+  font-size: 1rem;
   text-transform: none;
-  color: var(--fx-muted);
+  color: #a6a6a6;
 }
 
 html[lang="ar"] .fx-nav-link,
