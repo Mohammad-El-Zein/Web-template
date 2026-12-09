@@ -2,13 +2,16 @@
 
 /* ---------- Design-Tokens (wie die Website: --fx-* im Frontend) ---------- */
 :root {
-  /* Hauptfarbe; --admin-primary kann von außen gesetzt werden (Standard: Gusto-Rot) */
-  --brand: var(--admin-primary, #c8202f);
+  /* Hauptfarbe Gold wie auf der Website; --admin-primary kann von außen gesetzt werden.
+     Gold nur als Fläche, Linie oder Symbol – Text auf Weiß bleibt schwarz. Keine getönten Cremeflächen. */
+  --brand: var(--admin-primary, #d4a440);
+  --on-brand: #0a0a0a;
   --brand-dark: color-mix(in srgb, var(--brand) 80%, #000000);
-  --brand-soft: color-mix(in srgb, var(--brand) 8%, #ffffff);
-  --brand-ring: color-mix(in srgb, var(--brand) 18%, transparent);
-  --accent: var(--admin-accent, #f5c542);
-  --accent-soft: color-mix(in srgb, var(--accent) 18%, #ffffff);
+  --brand-soft: #f3f3f3;
+  --brand-ring: color-mix(in srgb, var(--brand) 35%, transparent);
+  --accent: var(--admin-accent, #d4a440);
+  --accent-soft: #f3f3f3;
+  --ink: #0a0a0a;
 
   --bg: #ffffff;
   --surface: #ffffff;
@@ -21,15 +24,15 @@
   --text-secondary: #666666;
   --text-muted: #8a8a8a;
 
-  --sidebar-bg: #1a1a1a;
+  --sidebar-bg: var(--ink);
   --sidebar-text: rgba(242, 242, 242, 0.78);
   --sidebar-muted: rgba(242, 242, 242, 0.45);
   --sidebar-active: var(--brand);
 
   --success: #1f8a4c;
   --success-soft: #e5f5ec;
-  --warning: #9a6b00;
-  --warning-soft: #fff4d6;
+  --warning: #7a5c14;
+  --warning-soft: #f3f3f3;
   --danger: #c0392b;
   --danger-soft: #fdecea;
   --info: #2563a8;
@@ -99,14 +102,18 @@ body {
   box-shadow: none;
 }
 
-/* Hover dunkel wie .fx-btn-primary */
+/* Gold mit schwarzer Schrift, Hover schwarz wie .fx-btn-primary */
 .btn-primary {
+  --bs-btn-color: var(--on-brand);
   --bs-btn-bg: var(--brand);
   --bs-btn-border-color: var(--brand);
-  --bs-btn-hover-bg: var(--text);
-  --bs-btn-hover-border-color: var(--text);
-  --bs-btn-active-bg: var(--text);
-  --bs-btn-active-border-color: var(--text);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--ink);
+  --bs-btn-hover-border-color: var(--ink);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: var(--ink);
+  --bs-btn-active-border-color: var(--ink);
+  --bs-btn-disabled-color: var(--on-brand);
   --bs-btn-disabled-bg: var(--brand);
   --bs-btn-disabled-border-color: var(--brand);
 }
@@ -272,10 +279,10 @@ html[lang='ar'] .sidebar-section {
   color: #fff;
 }
 
-/* Aktiver Punkt als Pille in der Hauptfarbe */
+/* Aktiver Punkt als goldene Pille mit schwarzer Schrift */
 .sidebar-link.active {
   background: var(--sidebar-active);
-  color: #fff;
+  color: var(--on-brand);
 }
 
 .sidebar-link:focus-visible {
@@ -452,7 +459,11 @@ html[lang='ar'] .card-x-header h2 {
 .link-btn {
   background: none;
   border: none;
-  color: var(--brand);
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--brand);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
   font-weight: 500;
   font-size: 0.88rem;
   text-decoration: none;
@@ -461,8 +472,8 @@ html[lang='ar'] .card-x-header h2 {
 }
 
 .link-btn:hover {
-  color: var(--brand-dark);
-  text-decoration: underline;
+  color: var(--text);
+  text-decoration-color: var(--text);
 }
 
 /* ---------- Kennzahlen ---------- */
@@ -491,10 +502,11 @@ html[lang='ar'] .card-x-header h2 {
   flex-shrink: 0;
 }
 
-.stat-icon.brand { background: var(--brand-soft); color: var(--brand); }
-.stat-icon.accent { background: var(--accent-soft); color: #9a6b00; }
-.stat-icon.info { background: var(--info-soft); color: var(--info); }
-.stat-icon.success { background: var(--success-soft); color: var(--success); }
+/* Alle Kennzahl-Symbole schwarz mit Gold */
+.stat-icon.brand,
+.stat-icon.accent,
+.stat-icon.info,
+.stat-icon.success { background: var(--ink); color: var(--brand); }
 
 .stat-label {
   font-size: 0.85rem;
@@ -850,7 +862,7 @@ html[lang='ar'] .table-x th {
 .badge-x.warning { background: var(--warning-soft); color: var(--warning); }
 .badge-x.danger { background: var(--danger-soft); color: var(--danger); }
 .badge-x.info { background: var(--info-soft); color: var(--info); }
-.badge-x.brand { background: var(--brand-soft); color: var(--brand); }
+.badge-x.brand { background: var(--brand); color: var(--on-brand); }
 .badge-x.neutral { background: var(--neutral-soft); color: var(--text-secondary); }
 
 .lang-chips {
@@ -941,7 +953,7 @@ html[lang='ar'] .table-x th {
 
 .filter-pill:hover {
   border-color: var(--brand);
-  color: var(--brand);
+  color: var(--text);
 }
 
 /* Aktiver Filter dunkel wie die Chips der Website */
@@ -971,7 +983,7 @@ html[lang='ar'] .table-x th {
 
 .action-btn:hover {
   border-color: var(--brand);
-  color: var(--brand);
+  color: var(--text);
   background: var(--brand-soft);
 }
 
@@ -1293,7 +1305,7 @@ html[dir='rtl'] .dropdown-trigger {
   height: 32px;
   border-radius: 50%;
   background: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
   font-weight: 600;
   font-size: 0.8rem;
   display: flex;
@@ -1546,7 +1558,7 @@ html[dir='rtl'] .dropdown-trigger {
 .lang-option-card.active {
   border-color: var(--brand);
   background: var(--brand-soft);
-  color: var(--brand);
+  color: var(--text);
 }
 
 /* ---------- Login ---------- */
@@ -1558,11 +1570,8 @@ html[dir='rtl'] .dropdown-trigger {
 }
 
 .login-brand {
-  /* Dunkler Block wie auf der Website, Hauptfarbe als Leuchten */
-  background:
-    radial-gradient(circle at 15% 10%, color-mix(in srgb, var(--brand) 55%, transparent), transparent 45%),
-    radial-gradient(circle at 90% 95%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 40%),
-    var(--sidebar-bg);
+  /* Reines Schwarz wie auf der Website (kein Leuchten, das wirkt braun) */
+  background: var(--sidebar-bg);
   color: #fff;
   display: flex;
   flex-direction: column;
@@ -2036,7 +2045,7 @@ html[dir='rtl'] .dropdown-trigger {
 .photo-main {
   inset-inline-start: 8px;
   background: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
 }
 
 .photo-new {
@@ -2158,7 +2167,7 @@ html[dir='rtl'] .dropdown-trigger {
 }
 
 /* Status „Abholbereit“: dunkel mit Gold */
-.badge-x.gold { background: #1a1a1a; color: #f1d084; }
+.badge-x.gold { background: var(--ink); color: #f1d084; }
 
 /* Zahl mit Einheit (Website-Einstellungen) */
 .unit-input {
