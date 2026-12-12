@@ -24,7 +24,12 @@ public class RateLimiter {
     private long windowStart = System.currentTimeMillis();
 
     public synchronized boolean tryAcquire(String clientKey) {
-        resetIfWindowExpired();
+        long now = System.currentTimeMillis();
+        if (now - windowStart >= WINDOW_MILLIS) {
+            counters.clear();
+            globalCounter.set(0);
+            windowStart = now;
+        }
         if (globalCounter.get() >= globalLimit) {
             return false;
         }
@@ -35,25 +40,5 @@ public class RateLimiter {
         counter.incrementAndGet();
         globalCounter.incrementAndGet();
         return true;
-    }
-
-    // Eigenes Limit pro Client (z. B. Reservierungen), zählt nicht zum KI-Gesamtlimit
-    public synchronized boolean tryAcquire(String clientKey, int limit) {
-        resetIfWindowExpired();
-        AtomicInteger counter = counters.computeIfAbsent(clientKey, key -> new AtomicInteger());
-        if (counter.get() >= limit) {
-            return false;
-        }
-        counter.incrementAndGet();
-        return true;
-    }
-
-    private void resetIfWindowExpired() {
-        long now = System.currentTimeMillis();
-        if (now - windowStart >= WINDOW_MILLIS) {
-            counters.clear();
-            globalCounter.set(0);
-            windowStart = now;
-        }
     }
 }

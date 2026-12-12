@@ -5,10 +5,9 @@ import { localized } from "../../util/settings";
 import { useRestaurant } from "../../util/useRestaurant";
 import { SITE_CREDIT } from "../../config";
 import SocialLinks from "../SocialLinks/SocialLinks";
-import Logo from "../Logo/Logo";
 import "./Footer.css";
 
-// Footer auf allen Seiten (schwarz, Bogenkante oben): Logo + Slogan + Social Media, heute geöffnet, Kontakt, Links
+// Footer auf allen Seiten: Name + Slogan + Social Media, heute geöffnet, Kontakt, Links; leere Angaben fallen weg
 const Footer = () => {
   const { t } = useTranslation();
   const { settings, lang, name, slogan, todaySlots, hasHours, contact, phoneHref, hasAbout } = useRestaurant();
@@ -17,11 +16,9 @@ const Footer = () => {
 
   return (
     <footer className="fx-footer">
-      {/* Bogenkante vom weißen Inhalt in den schwarzen Footer */}
-      <div className="fx-arcade" style={{ "--c": "var(--primary)" }} aria-hidden="true"></div>
       <div className="fx-wrap fx-footer-grid">
         <div className="fx-footer-brand">
-          <Link to="/" className="fx-footer-name" aria-label={name}><Logo /></Link>
+          <p className="fx-footer-name">{name}</p>
           {slogan && <p className="fx-footer-text">{slogan}</p>}
           <SocialLinks links={contact.socialLinks} className="fx-social" />
         </div>
@@ -46,7 +43,6 @@ const Footer = () => {
         <nav aria-label={t("footer.links")}>
           <p className="fx-label">{t("footer.links")}</p>
           <Link to="/explore" className="fx-footer-link">{t("navbar.menu")}</Link>
-          {settings.reservations?.enabled && <Link to="/reservieren" className="fx-footer-link">{t("navbar.reserve")}</Link>}
           {hasAbout && <Link to="/about" className="fx-footer-link">{t("navbar.about")}</Link>}
           <Link to="/contact" className="fx-footer-link">{t("navbar.contact")}</Link>
           <Link to="/impressum" className="fx-footer-link">{t("legal.imprint")}</Link>

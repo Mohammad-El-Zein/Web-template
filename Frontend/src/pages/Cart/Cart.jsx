@@ -1,7 +1,6 @@
 import React, { useContext } from "react";
 import "./Cart.css";
 import { StoreContext } from "../../context/StoreContext";
-import { formatPrice } from "../../util/format";
 import { Link, useNavigate } from "react-router-dom";
 import { buildCartItems, calculateCartTotals } from "../../util/cartUtils";
 import { useTranslation } from "react-i18next";
@@ -100,7 +99,7 @@ const Cart = () => {
                       </div>
 
                       <div className="fx-cart-price">
-                        <span className="fx-num">{formatPrice(food.price * quantities[food.id], i18n.language)}</span>
+                        <span className="fx-num">{(food.price * quantities[food.id]).toFixed(2)} €</span>
                         <button
                           type="button"
                           className="fx-cart-remove"
@@ -130,15 +129,15 @@ const Cart = () => {
             <dl className="fx-summary-lines">
               <div>
                 <dt>{t("cart.subtotal")}</dt>
-                <dd className="fx-num">{formatPrice(subtotal, i18n.language)}</dd>
+                <dd className="fx-num">{subtotal.toFixed(2)} €</dd>
               </div>
               <div>
                 <dt>{t("cart.shipping")}</dt>
-                <dd className="fx-num">{formatPrice(subtotal === 0 ? 0 : shipping, i18n.language)}</dd>
+                <dd className="fx-num">{subtotal === 0 ? "0.00" : shipping.toFixed(2)} €</dd>
               </div>
               <div className="fx-summary-total">
                 <dt>{t("cart.total")}</dt>
-                <dd className="fx-num">{formatPrice(subtotal === 0 ? 0 : total, i18n.language)}</dd>
+                <dd className="fx-num">{subtotal === 0 ? "0.00" : total.toFixed(2)} €</dd>
               </div>
             </dl>
 
@@ -147,8 +146,8 @@ const Cart = () => {
                 <i className="bi bi-info-circle" aria-hidden="true"></i>
                 <span>
                   {t("cart.minOrderMissing", {
-                    min: formatPrice(ordering.minOrderAmount, i18n.language),
-                    missing: formatPrice(missing, i18n.language),
+                    min: `${ordering.minOrderAmount.toFixed(2)} €`,
+                    missing: `${missing.toFixed(2)} €`,
                   })}
                 </span>
               </p>

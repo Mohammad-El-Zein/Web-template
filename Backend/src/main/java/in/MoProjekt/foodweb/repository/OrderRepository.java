@@ -1,6 +1,5 @@
 package in.MoProjekt.foodweb.repository;
 
-import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -14,5 +13,4 @@ public interface OrderRepository extends MongoRepository<OrderEntity, String>{
     List<OrderEntity> findByUserId(String userId);
     Optional<OrderEntity> findByStripeOrderId(String stripeOrderId);
     Optional<OrderEntity> findByStripeSessionId(String stripeSessionId);
-    List<OrderEntity> findByOrderStatusIn(Collection<String> orderStatuses);
 }

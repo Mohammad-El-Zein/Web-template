@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
 import { StoreContext } from "../../context/StoreContext";
-import { formatPrice } from "../../util/format";
 import FoodImage from "../FoodImage/FoodImage";
 import AiNutrition from "../AiNutrition/AiNutrition";
 import QuantityStepper from "../QuantityStepper/QuantityStepper";
@@ -12,7 +11,7 @@ import "./FoodItem.css";
 // Karte eines Gerichts auf der Speisekarte (name, description, category = Texte in der aktuellen Sprache)
 const FoodItem = ({ name = "", description = "", category = "", id, imageUrl, price }) => {
   const { increaseQty, quantities } = useContext(StoreContext);
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const qty = quantities[id] || 0;
 
   const handleAdd = () => {
@@ -38,7 +37,7 @@ const FoodItem = ({ name = "", description = "", category = "", id, imageUrl, pr
         </div>
 
         <div className="fx-food-foot">
-          <span className="fx-price">{formatPrice(price, i18n.language)}</span>
+          <span className="fx-price">{Number(price).toFixed(2)} {t("card.priceSuffix")}</span>
           {qty > 0 ? (
             <QuantityStepper id={id} />
           ) : (

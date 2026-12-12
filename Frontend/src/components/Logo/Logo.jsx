@@ -1,21 +1,15 @@
 import React from "react";
 import { useSettings } from "../../context/settingsContext";
-import { Crown } from "../Orient/Orient";
 import "./Logo.css";
 
-// Logo aus den Einstellungen, sonst Schriftzug: Krone + Restaurantname in Schreibschrift
+// Logo aus den Einstellungen, sonst der Restaurantname als Text-Logo (Serifenschrift, Farbe vom Umfeld)
 const Logo = ({ className = "" }) => {
   const { settings } = useSettings();
 
   if (settings.logoUrl) {
     return <img src={settings.logoUrl} alt={settings.restaurantName} className={`fx-logo-img ${className}`} />;
   }
-  return (
-    <span className={`fx-logo-text ${className}`}>
-      <Crown className="fx-logo-mark" />
-      <span className="fx-logo-name">{settings.restaurantName}</span>
-    </span>
-  );
+  return <span className={`fx-logo-text ${className}`}>{settings.restaurantName}</span>;
 };
 
 export default Logo;

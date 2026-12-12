@@ -25,7 +25,7 @@
 
 .fx-result-icon.is-success {
   background: var(--fx-ok);
-  color: var(--on-accent);
+  color: var(--fx-surface);
 }
 
 .fx-result-icon.is-error {

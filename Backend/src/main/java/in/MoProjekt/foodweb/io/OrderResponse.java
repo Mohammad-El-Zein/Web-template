@@ -18,7 +18,4 @@ public class OrderResponse {
     private String stripeOrderId;
     private String orderStatus;
     private List<OrderItem> orderedItems;
-    // null = so schnell wie möglich
-    private java.util.Date scheduledFor;
-    private String paymentMethod;
 }
